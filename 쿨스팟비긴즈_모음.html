@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쿨스팟 비긴즈 모음</title>
+<meta name="claude:search" content="쿨스팟 비긴즈 프로젝트의 기획서, 발표자료, 웹 시안을 한곳에 모은 표지 페이지. 밤하늘색 바탕에 무지갯빛 비눗방울이 떠 있고, 카드 세 장을 누르면 각 자료가 열린다. 프로젝트 허브, 포트폴리오 목차, 링크 모음 페이지.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#1B2340;--ink:#F5F8FC;--soft:#C9D3E6;--sky:#8FD3FF;--card:#FCFDFE;--cink:#1B2340;--csoft:#4A5370}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Gowun Dodum',sans-serif;overflow-x:clip}
+main{position:relative;max-width:1240px;margin:0 auto;padding:72px 24px 56px}
+.bub{position:absolute;right:-40px;top:-20px;width:min(520px,70vw);height:auto;pointer-events:none;opacity:.95}
+.eye{margin:0 0 12px;color:var(--sky);font-size:15px}
+h1{position:relative;margin:0;font:400 clamp(44px,8vw,84px)/1.05 'Black Han Sans',sans-serif;letter-spacing:.01em}
+.sub{position:relative;margin:16px 0 0;font-size:clamp(19px,2.6vw,26px);color:var(--ink)}
+.q{position:relative;margin:10px 0 0;color:var(--soft)}
+.grid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:64px}
+a.card{display:flex;flex-direction:column;background:var(--card);color:var(--cink);border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 24px 48px -24px rgba(0,0,0,.5);transition:transform .2s,box-shadow .2s}
+a.card:hover{transform:translateY(-4px);box-shadow:0 32px 56px -24px rgba(0,0,0,.6)}
+a.card:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+.pic{position:relative;aspect-ratio:16/10;background:#CFEAFB}
+.pic img,.pic svg{display:block;width:100%;height:100%;object-fit:cover}
+.cr{position:absolute;right:10px;bottom:8px;color:#fff;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kind{font-size:14px;color:#1F6AAE}
+.body h2{margin:0;font:400 28px/1.2 'Black Han Sans',sans-serif;color:var(--cink)}
+.body p{margin:0;color:var(--csoft)}
+.go{margin-top:auto;padding-top:14px;font-size:15px;color:var(--cink)}
+.note{position:relative;margin:40px 0 0;font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){a.card{transition:none}a.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<svg class="bub" viewBox="0 0 520 420" aria-hidden="true"><defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9AD5"/><stop offset=".35" stop-color="#FFE98A"/><stop offset=".65" stop-color="#8FF0FF"/><stop offset="1" stop-color="#B9A2FF"/></linearGradient></defs><g fill="rgba(255,255,255,.07)" stroke="url(#rb)"><circle cx="340" cy="170" r="130" stroke-width="4"/><circle cx="150" cy="300" r="64" stroke-width="3"/><circle cx="470" cy="340" r="40" stroke-width="2.5"/><circle cx="110" cy="90" r="30" stroke-width="2"/></g><g fill="#fff"><ellipse cx="290" cy="105" rx="30" ry="14" opacity=".65"/><circle cx="410" cy="250" r="5" opacity=".9"/><ellipse cx="128" cy="272" rx="14" ry="7" opacity=".55"/></g></svg>
+<p class="eye">제주 콘텐츠 AI 부트캠프 3기 · 자율 프로젝트</p>
+<h1>쿨스팟 비긴즈</h1>
+<p class="sub">지나치던 제주를 다시 비추는 아카이브</p>
+<p class="q">“여기서 제일 쿨한 것 같아”</p>
+
+<div class="grid">
+<a class="card" href="https://claude.ai/artifact/XH6RVFCHQnAbpRU3QZRur4" target="_blank" rel="noopener">
+<div class="pic"><img src="img/gwandeokjeong.jpg" alt="기와지붕을 얹은 관덕정과 앞마당의 돌하르방"><span class="cr">국가유산포털</span></div>
+<div class="body"><span class="kind">기획서</span><h2>쿨스팟 비긴즈 기획서</h2><p>왜, 누구를 위해, 무엇을, 어떻게 보여주는지 정리한 문서</p><span class="go">문서 열기 →</span></div>
+</a>
+<a class="card" href="https://claude.ai/artifact/V3sqiR2UPgJAAdvv3X6HE3" target="_blank" rel="noopener">
+<div class="pic"><img src="img/yongyeon.jpg" alt="푸른 계곡물 위 바위 언덕에 선 붉은 정자"><span class="cr">웰로</span></div>
+<div class="body"><span class="kind">발표자료</span><h2>쿨스팟 비긴즈 발표자료</h2><p>기획서를 12장으로 옮긴 발표 슬라이드</p><span class="go">슬라이드 열기 →</span></div>
+</a>
+<a class="card" href="https://claude.ai/artifact/2F1xgm5nyKXqoLG8eJx16P" target="_blank" rel="noopener">
+<div class="pic"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="하늘과 초록 언덕 위에 떠 있는 비눗방울"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC8F5"/><stop offset="1" stop-color="#D6F0FF"/></linearGradient><linearGradient id="rb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9AD5"/><stop offset=".5" stop-color="#8FF0FF"/><stop offset="1" stop-color="#B9A2FF"/></linearGradient></defs><rect width="320" height="200" fill="url(#sk)"/><circle cx="262" cy="42" r="20" fill="#FFE07A"/><path d="M0 150 Q90 120 180 142 T320 135 V200 H0Z" fill="#A6DE7E"/><path d="M0 172 Q110 150 220 170 T320 165 V200 H0Z" fill="#6CC456"/><g fill="rgba(255,255,255,.18)" stroke="url(#rb2)" stroke-width="2"><circle cx="90" cy="80" r="26"/><circle cx="170" cy="105" r="18"/><circle cx="215" cy="70" r="14"/></g><g fill="#fff" opacity=".8"><ellipse cx="82" cy="70" rx="7" ry="4"/><ellipse cx="165" cy="98" rx="5" ry="3"/></g></svg></div>
+<div class="body"><span class="kind">웹 시안</span><h2>쿨스팟 비긴즈</h2><p>비눗방울을 골라 터뜨리면 장소 카드가 열리는 웹페이지</p><span class="go">시안 열기 →</span></div>
+</a>
+</div>
+<p class="note">카드를 누르면 새 창에서 열린다. 함께 공유하려면 세 자료도 같은 범위로 공개해야 한다.</p>
+</main>
+</body>
+</html>

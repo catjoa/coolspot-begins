@@ -1,0 +1,5 @@
+# 윈도우·원드라이브가 자동으로 만드는 파일
+Thumbs.db
+desktop.ini
+~$*
+*.tmp

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿨스팟 비긴즈</title>
+<meta name="claude:search" content="동화책 같은 초록 언덕과 해, 뭉게구름이 있는 하늘 위로 무지갯빛 비눗방울 다섯 개가 일렁이며 떠다니는 장소 아카이브 시안. 별가루가 쏟아지는 별 모양 요술봉으로 비눗방울을 가리키면 글귀가 뜨고, 누르면 톡 터지며 실루엣으로 장소를 맞혀 본 뒤 짜잔 하고 장소와 짧은 에세이, 지도 바로가기가 열린다. 시작할 때 별이 뜬 검은 화면에 노란 글자가 뒤로 눕혀진 채 위로 흘러가는 오프닝 자막이 나온다. 어린이 플래시 게임, 동화 그림책, 블라인드 뽑기를 닮았다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.0/dist/galmuri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+:root{color-scheme:light;--sky1:#7fcbff;--sky2:#dff4ff;--ink:#3b3566;--pink:#ff7eb0;--acc:#ffd23f;--wand:#4b4fc4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky2);color:var(--ink);font:17px/1.6 'Jua',sans-serif;overflow:hidden}
+#field{position:fixed;inset:0;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 70%);cursor:none}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.cloud{animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(1860px)}}
+header{position:absolute;top:0;left:0;right:0;text-align:center;padding:clamp(16px,4vh,40px) 16px 0;pointer-events:none;z-index:2}
+h1{margin:0;font:clamp(40px,8vw,76px)/1.05 'Jua',sans-serif;color:#fff;letter-spacing:.02em;
+  text-shadow:0 3px 0 var(--pink),3px 0 0 var(--pink),-3px 0 0 var(--pink),0 -3px 0 var(--pink),3px 3px 0 var(--pink),-3px 3px 0 var(--pink),3px -3px 0 var(--pink),-3px -3px 0 var(--pink),0 9px 0 #d9568d}
+header p{display:inline-block;margin:12px 0 0;padding:4px 16px;border-radius:999px;background:rgba(255,255,255,.85);color:var(--ink);font-size:clamp(14px,2.2vw,17px)}
+.mb{position:absolute;left:0;top:0;width:var(--s);height:var(--s);z-index:3;transition:scale .25s}
+.mb.on{scale:1.12}
+.bub{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 42% 62%,var(--tint),transparent 62%),radial-gradient(circle,transparent 66%,rgba(255,255,255,.18) 84%,rgba(255,255,255,.55) 99%);
+  box-shadow:inset 0 0 10px rgba(255,255,255,.35),0 0 0 1px rgba(255,255,255,.35)}
+.film{position:absolute;inset:0;border-radius:50%;opacity:1;
+  background:conic-gradient(from var(--fa),#ff9ad5,#ffe98a,var(--hue),#8ff0ff,#b9a2ff,#ff9ad5);
+  -webkit-mask:radial-gradient(circle,transparent 55%,#000 80%,#000 99%,transparent 100%);mask:radial-gradient(circle,transparent 55%,#000 80%,#000 99%,transparent 100%);
+  animation:swirl var(--sw) linear infinite}
+@keyframes swirl{to{transform:rotate(360deg)}}
+.glint{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(ellipse var(--gw) var(--gh) at var(--gx) var(--gy),rgba(255,255,255,.95),rgba(255,255,255,.35) 45%,transparent 72%),radial-gradient(circle at var(--hx) var(--hy),#fff 0 2.2%,rgba(255,255,255,.4) 3.5%,transparent 6%)}
+.arc{position:absolute;inset:9%;border-radius:50%;border:2px solid transparent;border-top-color:rgba(255,255,255,.8);border-left-color:rgba(255,255,255,.25);transform:rotate(var(--ar))}
+.mb.pop .bub{animation:pop .34s ease-out forwards}
+@keyframes pop{0%{scale:1;opacity:1}45%{scale:1.22;opacity:.85}100%{scale:1.5;opacity:0}}
+.mb.grow .bub{animation:grow .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes grow{from{scale:0;opacity:0}to{scale:1;opacity:1}}
+#tip{position:absolute;left:0;top:0;z-index:4;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);white-space:nowrap;padding:11px 20px 12px;border-radius:14px;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px -8px rgba(40,60,110,.35),inset 0 1px 0 #fff;
+  color:#26304a;font:15px/1.4 'Gowun Dodum',sans-serif;letter-spacing:.01em;
+  transform:translate(var(--tx,-50%),calc(-100% - 16px)) translateY(6px);opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.3,1.2)}
+#tip::after{content:'';position:absolute;left:var(--ax,50%);bottom:-6px;width:12px;height:12px;margin-left:-6px;background:rgba(255,255,255,.85);border-right:1px solid rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.9);transform:rotate(45deg);border-bottom-right-radius:3px}
+#tip.on{opacity:1;transform:translate(var(--tx,-50%),calc(-100% - 16px))}
+@media(max-width:420px){#tip{white-space:normal;word-break:keep-all;text-align:center}}
+footer{position:absolute;left:0;right:0;bottom:16px;text-align:center;z-index:2;pointer-events:none;padding:0 16px}
+footer span{display:inline-block;padding:10px 20px 11px;border-radius:14px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 30px -10px rgba(40,60,110,.35),inset 0 1px 0 #fff;color:#26304a;font:15px/1.4 'Gowun Dodum',sans-serif;letter-spacing:.01em}
+#wand{position:fixed;left:0;top:0;width:104px;height:104px;pointer-events:none;z-index:6;opacity:0;transform:translate(-18px,-20px)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+#ov{position:fixed;inset:0;background:rgba(28,38,70,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px;z-index:7;cursor:auto}
+#ov.on{display:grid;animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0}}
+#card{width:min(480px,100%);max-height:calc(100% - 8px);overflow:auto;color:#26304a;padding:30px 30px 26px;border-radius:24px;
+  background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.95);box-shadow:0 30px 60px -20px rgba(28,38,70,.45),inset 0 1px 0 #fff;
+  font-family:'Gowun Dodum',sans-serif;animation:rise .35s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes rise{from{transform:translateY(14px) scale(.98);opacity:0}}
+#card.flip{animation:swap .4s ease-out}
+@keyframes swap{from{opacity:.2;transform:translateY(6px)}}
+#card h2{display:flex;align-items:center;gap:10px;font:26px/1.2 'Gowun Dodum',sans-serif;letter-spacing:-.01em;margin:0 0 8px;color:#1b2340}
+#card h2::before{content:'';flex:none;width:12px;height:12px;border-radius:50%;background:var(--pc,#9fb4d8);box-shadow:0 0 0 4px color-mix(in srgb,var(--pc,#9fb4d8) 22%,transparent)}
+#card .q{color:#5d6886;margin:0 0 20px;font-size:15px;line-height:1.6;word-break:keep-all}
+#ph{position:relative;aspect-ratio:4/3;margin:0 0 22px;border-radius:16px;overflow:hidden;background:#eef2f8;box-shadow:inset 0 0 0 1px rgba(38,48,74,.06)}
+#pic{display:block;width:100%;height:100%;object-fit:cover;filter:blur(18px) saturate(1.1);transform:scale(1.25);transition:filter .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+#ph.show #pic{filter:none;transform:none}
+#ph::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(0,0,0,.42));pointer-events:none}
+#cr{position:absolute;z-index:1;right:12px;bottom:9px;color:#fff;font:12px/1.2 'Gowun Dodum',sans-serif;letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.6);pointer-events:none}
+#essay p{margin:0;font-size:16px;line-height:1.85;word-break:keep-all;color:#26304a}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+#card button,#map{font:15px 'Gowun Dodum',sans-serif;letter-spacing:.01em;min-height:46px;padding:0 22px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s}
+#card button{border:0;background:#1f2a4a;color:#fff;box-shadow:0 8px 18px -8px rgba(31,42,74,.6)}
+#card button:hover{background:#2c3a63}
+#map{display:none;background:#fee500;color:#191600;box-shadow:0 8px 18px -10px rgba(140,120,0,.7)}
+#map.on{display:inline-flex}
+#card button.alt{background:transparent;color:#26304a;box-shadow:inset 0 0 0 1px rgba(38,48,74,.22)}
+#card button.alt:hover{background:rgba(38,48,74,.05)}
+#card button:active,#map:active{transform:translateY(1px)}
+button:focus-visible,#map:focus-visible{outline:2px solid #1f2a4a;outline-offset:3px}
+
+#intro{position:fixed;inset:0;z-index:9;background:#050506;overflow:hidden;transition:opacity .8s;cursor:auto}
+#intro.out{opacity:0;pointer-events:none}
+#stars{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#stage{position:absolute;inset:0;perspective:360px;overflow:hidden}
+#stage::after{content:'';position:absolute;inset:0 0 auto;height:45%;background:linear-gradient(#050506 20%,transparent);pointer-events:none}
+#crawl{position:absolute;left:50%;top:100%;width:min(88vw,620px);margin-left:calc(min(88vw,620px)/-2);color:var(--acc);font:clamp(24px,4.6vw,38px)/1.6 'Galmuri11','Galmuri9',monospace;text-align:justify;transform-origin:50% 100%;animation:crawl 30s linear 9.6s both;word-break:keep-all;overflow-wrap:normal}
+#pre,#logo{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;margin:0;pointer-events:none;opacity:0}
+#pre{color:#6fd3f0;font:clamp(20px,3.6vw,30px)/1.7 'Galmuri11','Galmuri9',monospace;animation:pre 6s ease-in-out .6s both}
+#logo svg{width:min(92vw,900px);height:auto;overflow:visible}
+#logo text{font-family:'Black Han Sans','Galmuri14',sans-serif;font-size:230px;letter-spacing:14px;text-anchor:middle;stroke-linejoin:round;stroke-linecap:round}
+#logo .ln{fill:#fff;stroke:#fff;stroke-width:18px}
+#logo .in{fill:#000;stroke:#000;stroke-width:2px}
+#logo rect{fill:var(--acc)}
+#logo{z-index:1;animation:logo 4s linear 6.4s both}
+@keyframes pre{0%{opacity:0}18%{opacity:1}78%{opacity:1}100%{opacity:0}}
+@keyframes logo{0%{opacity:0;transform:perspective(600px) translateZ(420px)}1%{opacity:1;transform:perspective(600px) translateZ(325px)}70%{opacity:1}100%{opacity:0;transform:perspective(600px) translateZ(-6000px)}}
+#crawl p{margin:0 0 1.4em}
+@keyframes crawl{0%{top:160%;transform:rotateX(32deg) translateZ(0)}100%{top:-170%;transform:rotateX(32deg) translateZ(-500px)}}
+#skip{position:absolute;right:16px;bottom:16px;z-index:2;font:16px 'Galmuri11',monospace;min-height:44px;padding:8px 18px;border:0;cursor:pointer;background:#d8d2c6;color:#1a1a1a;box-shadow:0 0 0 4px #0d0e0f,4px 4px 0 4px #0d0e0f}
+@media (prefers-reduced-motion:reduce){#crawl{animation:none;top:8%;transform:none}#stage::after,#pre,#logo{display:none}.cloud{animation:none}}
+@media (hover:none){#field{cursor:auto}}
+</style>
+</head>
+<body>
+<div id="intro">
+  <canvas id="stars"></canvas>
+  <p id="pre">아주 가까운 곳,<br>매일 지나치던 제주에서….</p>
+  <div id="logo" role="img" aria-label="쿨스팟 비긴즈">
+    <svg viewBox="0 0 1000 600" aria-hidden="true">
+      <mask id="ring" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="800">
+        <g class="ln"><text x="500" y="260">쿨스팟</text><text x="500" y="530">비긴즈</text></g>
+        <g class="in"><text x="500" y="260">쿨스팟</text><text x="500" y="530">비긴즈</text></g>
+      </mask>
+      <rect x="-100" y="-100" width="1200" height="800" mask="url(#ring)"/>
+    </svg>
+  </div>
+  <div id="stage">
+    <div id="crawl">
+      <p>자이언티는 '연희동에서'를 쓰기 전, 히스 레저가 나온 영화의 한 장면을 떠올렸다. 맥도날드 구석에서 한 커플이 남들 몰래 소곤거린다. 여기서 우리가 제일 멋있는 것 같다고. 대단한 곳도 아닌, 고작 맥도날드에서. 그는 그 장면을 새벽의 연희동으로 옮겼다. 아무도 없는 거리에서 우리가 제일 쿨한 것 같다고 말해 봤자, 들어 줄 사람은 우리밖에 없다. 하찮아서 더 귀여운, 아무도 없는 데서의 으스댐.</p>
+      <p>자이언티의 새벽 연희동에서 가장 쿨한 두 사람처럼, 제주에서 어쩌면 가장 쿨할 수 있는 쿨스팟을 소개한다.</p>
+    </div>
+  </div>
+  <button id="skip">건너뛰기</button>
+</div>
+
+<div id="field">
+  <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff7c2"/><stop offset="1" stop-color="#fff7c2" stop-opacity="0"/></radialGradient>
+      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8eb8f"/><stop offset="1" stop-color="#8fd773"/></linearGradient>
+      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86d86a"/><stop offset="1" stop-color="#5fbf52"/></linearGradient>
+      <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc04e"/><stop offset="1" stop-color="#3fa544"/></linearGradient>
+      <g id="cl"><circle cx="60" cy="50" r="38"/><circle cx="110" cy="34" r="48"/><circle cx="165" cy="52" r="36"/><rect x="40" y="52" width="150" height="36" rx="18"/></g>
+    </defs>
+    <circle cx="1150" cy="170" r="150" fill="url(#glow)"/>
+    <circle cx="1150" cy="170" r="60" fill="#ffe36e"/>
+    <circle cx="1133" cy="154" r="15" fill="#fff3a8"/>
+    <g fill="#fff" opacity=".95">
+      <use href="#cl" class="cloud" style="animation-duration:120s;animation-delay:-30s" y="70"/>
+      <use href="#cl" class="cloud" style="animation-duration:160s;animation-delay:-110s" y="190" transform="scale(.8)"/>
+      <use href="#cl" class="cloud" style="animation-duration:140s;animation-delay:-70s" y="20"/>
+    </g>
+    <path d="M-50 640 Q300 470 700 560 T1650 520 V900 H-50Z" fill="url(#h1)"/>
+    <path d="M-50 720 Q350 600 820 690 T1650 650 V900 H-50Z" fill="url(#h2)"/>
+    <path d="M-50 810 Q500 700 1000 790 T1650 770 V900 H-50Z" fill="url(#h3)"/>
+    <g id="flowers"></g>
+  </svg>
+  <div id="tip" role="status"></div>
+  <footer><span>마음이 가는 비눗방울을 골라 봐.</span></footer>
+</div>
+
+<svg id="wand" viewBox="0 0 64 64" aria-hidden="true">
+  <path d="M15 15 L60 60" stroke="var(--wand)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M11 0 L14.2 7.4 L22 6 L17 12.3 L22 18.6 L14.2 17.4 L11 25 L7.8 17.4 L0 18.6 L5 12.3 L0 6 L7.8 7.4Z" fill="var(--wand)" stroke="var(--wand)" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="ttl">
+  <div id="card">
+    <h2 id="ttl"></h2>
+    <p class="q" id="quote"></p>
+    <div id="ph"><img id="pic" alt=""><small id="cr"></small></div>
+    <div id="essay"></div>
+    <div class="row">
+      <button id="go">짜잔!</button>
+      <a id="map" href="#" target="_blank" rel="noopener">카카오맵에서 보기</a>
+      <button id="close" class="alt">다른 비눗방울 고르기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const P = [
+  {name:'관덕정', credit:'국가유산포털', img:'img/gwandeokjeong.jpg', pos:'50% 60%', map:'8671789', color:'#ff8a3d', phrase:'저녁의 헤드라이트가 실감 미디어아트가 돼,',
+   essay:['1448년에 지었다. 제주에 남은 건물 중 가장 오래됐다.','병사들이 활을 쏘고 무예를 익히던 곳이다.','일제강점기에 처마가 잘렸고, 2000년대에 원래대로 고쳤다.','저녁에 갈 데 없으면 그냥 여기 앉아 있으면 된다.'],},
+  {name:'향사당', credit:'한국민족문화대백과사전', img:'img/hyangsadang.jpg', pos:'55% 50%', map:'12765233', color:'#9aa3ab', phrase:'우산 없을 때 비 피하면 기분이 좋아짐.',
+   essay:['비가 올 때 지나치면 좋은 곳. 하필 우산이 없을 때.','조선시대엔 고을 어른들이 봄가을로 모여 활을 쏘고 술을 마시며 동네 일을 의논했다.','지금은 국가유산 방문자센터.'],},
+  {name:'산지천', credit:'웰로', img:'img/sanjicheon.jpg', pos:'50% 50%', map:'7910887', color:'#3a7bff', phrase:'흐르는 큰 물을 보고 싶다면.',
+   essay:['동문시장 옆 개천.','1960~70년대에 시장이 커지면서 하천을 덮고 그 위에 건물을 올렸다.','그 건물을 걷어내고 2002년에 물길을 다시 열었다.','덮인 하천을 되살린 건 전국에서 여기가 처음이다.','청계천보다 먼저다.'],},
+  {name:'용연계곡 정자', credit:'웰로', img:'img/yongyeon.jpg', pos:'40% 50%', map:'1698424203', color:'#3fb37f', phrase:'풍류가 필요할 때',
+   essay:['구름다리 건너온다면 어렵지 않게 만나는 곳.','조선 후기엔 여기서 밤에 배를 띄우고 시를 짓고 술을 마셨다.',"이를 '용연야범'이라 불렀다.",'낮에도 밤에도 그 자리 그대로.'],},
+  {name:'어영공원', credit:'맘맘', img:'img/eoyeong.jpg', pos:'50% 58%', map:'13723959', color:'#6fd3f0', phrase:'바다를 보면서 그네를 탈 수 있다면',
+   essay:['해안도로를 달리다 지나치는 작은 공원.','창문 너머로 보던 바다와 다르다.','한쪽에 독일 로렐라이 요정상이 있다.','로렐라이는 독일 라인강가의 바위 언덕이다.','제주시와 로렐라이시가 우정의 표시로 요정상과 돌하르방을 맞바꿨다.','그래서 라인강 로렐라이에는 돌하르방이 서 있다.','바다를 향해 그네 타기에 낡고 지쳤다면','벤치에 앉아 독서를. . .'],}
+];
+
+const field = document.getElementById('field'), tip = document.getElementById('tip'), wand = document.getElementById('wand');
+const ov = document.getElementById('ov'), go = document.getElementById('go'), closeB = document.getElementById('close');
+const ph = document.getElementById('ph'), pic = document.getElementById('pic');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W = 0, H = 0, hover = -1, armed = -1, cur = -1, ptype = 'mouse';
+
+function rgba(c,a){ const m = c.match(/\d+/g); if(c[0]==='#'){ const n = parseInt(c.slice(1),16); return `rgba(${n>>16},${n>>8&255},${n&255},${a})`; } return `rgba(${m[0]},${m[1]},${m[2]},${a})`; }
+function mix(hex, t){
+  const n = parseInt(hex.slice(1),16), c = [n>>16, n>>8&255, n&255];
+  return 'rgb(' + c.map(v => Math.round(t > 0 ? v+(255-v)*t : v*(1+t))).join(',') + ')';
+}
+
+const fl = document.getElementById('flowers');
+fl.innerHTML = Array.from({length:26}, (_,k) => {
+  const x = 40 + k*61 + (k*37%23), y = 820 + (k*53%60), c = ['#fff','#ffc2dc','#fff3a8'][k%3];
+  return `<g transform="translate(${x} ${y})"><circle r="7" fill="${c}"/><circle r="3" fill="#ffcf4a"/></g>`;
+}).join('');
+
+const R = (a,b) => a + Math.random()*(b-a);
+function dress(el, p){
+  const st = el.style;
+  st.setProperty('--tint', rgba(p.color,.16)); st.setProperty('--hue', rgba(p.color,.9));
+  st.setProperty('--fa', R(0,360)+'deg'); st.setProperty('--sw', R(9,18)+'s');
+  st.setProperty('--gx', R(22,40)+'%'); st.setProperty('--gy', R(18,34)+'%');
+  st.setProperty('--gw', R(9,17)+'%'); st.setProperty('--gh', R(5,10)+'%');
+  st.setProperty('--hx', R(58,78)+'%'); st.setProperty('--hy', R(55,80)+'%');
+  st.setProperty('--ar', R(-80,10)+'deg');
+}
+const M = P.map((p,i) => {
+  const el = document.createElement('div');
+  el.className = 'mb';
+  el.innerHTML = '<div class="bub"><div class="film"></div><div class="arc"></div><div class="glint"></div></div>';
+  dress(el, p);
+  field.appendChild(el);
+  return {i, el, bub:el.firstChild, x:0, y:0, a:Math.random()*Math.PI*2, v:.35+Math.random()*.3, t:Math.random()*6, w:Math.random()*6, ws:R(.03,.06), gone:false};
+});
+let S = 64;
+
+function size(){
+  const oW = W, oH = H;
+  W = field.clientWidth; H = field.clientHeight;
+  S = Math.round(Math.max(58, Math.min(92, W/10)));
+  field.style.setProperty('--s', S + 'px');
+  M.forEach((m,k) => {
+    if(!oW){ m.x = (k+.5)/M.length*W; m.y = H*(.38 + Math.random()*.25); }
+    else { m.x *= W/oW; m.y *= H/oH; }
+  });
+}
+const ro = new ResizeObserver(size); ro.observe(field);
+
+function bounds(m){
+  const top = S/2 + 24, bot = H*.82;
+  if(m.x < S/2+8 || m.x > W-S/2-8){ m.a = Math.PI-m.a; m.x = Math.min(Math.max(m.x,S/2+8),W-S/2-8); }
+  if(m.y < top || m.y > bot){ m.a = -m.a; m.y = Math.min(Math.max(m.y,top),bot); }
+}
+function step(){
+  M.forEach(m => {
+    const held = m.i === hover || m.i === armed;
+    if(!still && !held){
+      m.a += (Math.random()-.5)*.2;
+      m.x += Math.cos(m.a)*m.v; m.y += Math.sin(m.a)*m.v;
+      m.t += .03;
+    }
+    bounds(m);
+    const bob = still ? 0 : Math.sin(m.t)*5;
+    if(!still) m.w += m.ws;
+    const k = still ? 0 : .045*Math.sin(m.w), k2 = still ? 0 : .03*Math.sin(m.w*1.7+1);
+    m.el.style.transform = `translate(${m.x-S/2}px,${m.y-S/2+bob}px)`;
+    m.bub.style.transform = `scale(${1+k+k2},${1-k+k2*.5}) rotate(${k*40}deg)`;
+    m.el.classList.toggle('on', held);
+  });
+  const show = hover >= 0 ? hover : armed;
+  if(show >= 0){
+    const w = tip.offsetWidth, x = M[show].x, cx = Math.max(16 + w/2, Math.min(W - 16 - w/2, x));
+    tip.style.left = cx + 'px'; tip.style.top = (M[show].y - S/2) + 'px';
+    tip.style.setProperty('--ax', Math.max(14, Math.min(w - 14, w/2 + x - cx)) + 'px');
+  }
+  requestAnimationFrame(step);
+}
+function showTip(i){
+  if(i < 0){ tip.classList.remove('on'); return; }
+  tip.textContent = P[i].phrase; tip.classList.add('on');
+}
+function hit(x, y){
+  const r = field.getBoundingClientRect(); x -= r.left; y -= r.top;
+  let best = -1, bd = S/2 + 10;
+  M.forEach(m => { if(m.gone) return; const d = Math.hypot(m.x-x, m.y-y); if(d < bd){ bd = d; best = m.i; } });
+  return best;
+}
+
+const fx = document.getElementById('fx'), fc = fx.getContext('2d'), parts = [];
+const DPR = Math.min(2, devicePixelRatio || 1);
+function fxSize(){ fx.width = innerWidth*DPR; fx.height = innerHeight*DPR; }
+fxSize(); addEventListener('resize', fxSize);
+const COL = ['#fff7c2','#ffd23f','#ffffff','#ffc6e3','#cfc8ff','#bff3ff'];
+let wx = -99, wy = -99, wOn = false, lx = 0, ly = 0;
+function spray(n, sp){
+  for(let k=0;k<n;k++) parts.push({x:wx+(Math.random()-.5)*14, y:wy+(Math.random()-.5)*14,
+    vx:(Math.random()-.5)*1.6*sp + (wx-lx)*.08, vy:-Math.random()*1.2*sp + (wy-ly)*.05,
+    r:2+Math.random()*4.5, a:1, rot:Math.random()*6, vr:(Math.random()-.5)*.25,
+    c:COL[Math.random()*COL.length|0], star:Math.random()<.55, life:50+Math.random()*50});
+}
+function burst(m){
+  const film = ['#ff9ad5','#ffe98a','#8ff0ff','#b9a2ff','#ffffff',P[m.i].color];
+  for(let k=0;k<34;k++){ const an = R(0,6.28), sp = R(1.5,5.5);
+    parts.push({x:m.x+Math.cos(an)*S*.42, y:m.y+Math.sin(an)*S*.42, vx:Math.cos(an)*sp, vy:Math.sin(an)*sp, g:.05, r:R(1.5,4), a:1, rot:0, vr:0, c:film[k%film.length], star:k%5===0, life:R(22,42)}); }
+}
+function star(c, r){
+  c.beginPath();
+  for(let k=0;k<8;k++){ const rr = k%2 ? r*.38 : r, an = k*Math.PI/4; c.lineTo(Math.cos(an)*rr, Math.sin(an)*rr); }
+  c.closePath(); c.fill();
+}
+function fxStep(){
+  fc.setTransform(DPR,0,0,DPR,0,0); fc.clearRect(0,0,innerWidth,innerHeight);
+  if(wOn && !still){ spray(parts.length < 420 ? 2 : 0, 1); }
+  if(!still && Math.random() < .045){
+    const m = M[Math.random()*M.length|0];
+    if(!m.gone){ const an = R(0,6.28), rr = S*R(.3,.5);
+      parts.push({x:m.x+Math.cos(an)*rr, y:m.y+Math.sin(an)*rr, vx:0, vy:0, g:0, r:R(3,7), a:1, rot:R(0,1), vr:.05, c:'#ffffff', star:true, life:R(18,34), glow:true}); }
+  }
+  lx = wx; ly = wy;
+  for(let k=parts.length-1;k>=0;k--){
+    const q = parts[k];
+    q.vy += (q.g ?? .06); q.vx *= .985; q.x += q.vx; q.y += q.vy; q.rot += q.vr; q.life--;
+    q.a = Math.max(0, Math.min(1, q.life/40)) * (.65 + .35*Math.sin(q.life*.5));
+    if(q.life <= 0 || q.y > innerHeight+20){ parts.splice(k,1); continue; }
+    fc.globalAlpha = q.a; fc.fillStyle = q.c;
+    fc.save(); fc.translate(q.x,q.y); fc.rotate(q.rot);
+    if(q.glow){ fc.shadowColor = '#fff'; fc.shadowBlur = 8; } else fc.shadowBlur = 0;
+    if(q.star) star(fc, q.r*1.4); else { fc.beginPath(); fc.arc(0,0,q.r*.55,0,7); fc.fill(); }
+    fc.restore();
+  }
+  fc.globalAlpha = 1;
+  requestAnimationFrame(fxStep);
+}
+requestAnimationFrame(fxStep);
+field.addEventListener('pointermove', e => {
+  if(e.pointerType !== 'mouse') return;
+  wand.style.opacity = 1; wOn = true;
+  wand.style.left = e.clientX + 'px'; wand.style.top = e.clientY + 'px';
+  wx = e.clientX; wy = e.clientY;
+  if(!still) spray(3, 1.4);
+  const i = hit(e.clientX, e.clientY);
+  if(i !== hover){ hover = i; showTip(i); if(i >= 0 && !still) spray(24, 2.6); }
+});
+field.addEventListener('pointerleave', () => { wand.style.opacity = 0; wOn = false; hover = -1; if(armed < 0) showTip(-1); });
+field.addEventListener('pointerdown', e => { ptype = e.pointerType; });
+field.addEventListener('click', e => {
+  const i = hit(e.clientX, e.clientY);
+  if(i < 0){ armed = -1; showTip(-1); return; }
+  if(ptype !== 'mouse' && armed !== i){ armed = i; showTip(i); return; }
+  const m = M[i];
+  m.gone = true; armed = -1; hover = -1; showTip(-1);
+  m.el.classList.remove('grow','on'); m.el.classList.add('pop');
+  if(!still) burst(m);
+  setTimeout(() => open(i), still ? 0 : 380);
+});
+function respawn(m){
+  m.x = R(S, W-S); m.y = R(H*.35, H*.75);
+  dress(m.el, P[m.i]);
+  m.el.classList.remove('pop'); void m.el.offsetWidth; m.el.classList.add('grow');
+  m.gone = false;
+}
+
+function setPic(i, reveal){
+  const p = P[i];
+  if(!pic.src.endsWith(p.img)){ pic.src = p.img; }
+  pic.style.objectPosition = p.pos;
+  document.getElementById('cr').textContent = p.credit;
+  pic.alt = reveal ? p.name + ' 사진' : '흐릿하게 가린 장소 사진';
+  ph.classList.toggle('show', reveal);
+}
+const card = document.getElementById('card');
+function open(i){
+  cur = i; armed = -1; hover = -1; showTip(-1); wand.style.opacity = 0; wOn = false;
+  document.getElementById('ttl').textContent = '여기 어딘지 알아?';
+  document.getElementById('quote').textContent = '“' + P[i].phrase + '”';
+  document.getElementById('essay').innerHTML = '';
+  setPic(i,false);
+  card.style.setProperty('--pc', '#9fb4d8'); card.classList.remove('flip');
+  go.style.display = '';
+  document.getElementById('map').classList.remove('on');
+  ov.classList.add('on'); go.focus();
+}
+function reveal(){
+  const p = P[cur];
+  document.getElementById('ttl').textContent = p.name;
+  const es = document.getElementById('essay'); es.innerHTML = '';
+  p.essay.forEach(t => { const el = document.createElement('p'); el.textContent = t; es.appendChild(el); });
+  setPic(cur,true);
+  card.style.setProperty('--pc', p.color); card.classList.remove('flip'); void card.offsetWidth; card.classList.add('flip');
+  const mp = document.getElementById('map'); mp.href = 'https://map.kakao.com/link/map/' + p.map; mp.classList.add('on');
+  go.style.display = 'none'; closeB.focus({preventScroll:true}); card.scrollTop = 0;
+}
+function shut(){ ov.classList.remove('on'); if(cur >= 0) setTimeout(() => respawn(M[cur0]), 250); const cur0 = cur; cur = -1; }
+go.addEventListener('click', reveal);
+closeB.addEventListener('click', shut);
+ov.addEventListener('click', e => { if(e.target === ov) shut(); });
+addEventListener('keydown', e => { if(e.key === 'Escape' && ov.classList.contains('on')) shut(); });
+
+const intro = document.getElementById('intro'), stars = document.getElementById('stars'), crawl = document.getElementById('crawl');
+function drawStars(){
+  const w = stars.width = Math.ceil(innerWidth/3), h = stars.height = Math.ceil(innerHeight/3);
+  const g = stars.getContext('2d'); g.clearRect(0,0,w,h);
+  for(let k=0;k<w*h/90;k++){ g.fillStyle = Math.random() < .15 ? '#ffd23f' : '#f2ede3'; g.globalAlpha = .35+Math.random()*.65; g.fillRect(Math.random()*w|0, Math.random()*h|0, 1, 1); }
+}
+const sro = new ResizeObserver(drawStars); sro.observe(intro);
+function endIntro(){ if(intro.classList.contains('out')) return; intro.classList.add('out'); setTimeout(() => intro.remove(), 900); }
+crawl.addEventListener('animationend', endIntro);
+document.getElementById('skip').addEventListener('click', endIntro);
+addEventListener('keydown', e => { if(document.body.contains(intro) && ['Escape','Enter',' '].includes(e.key)) endIntro(); });
+if(still) document.getElementById('skip').textContent = '시작하기';
+document.getElementById('skip').focus();
+
+size();
+requestAnimationFrame(step);
+}
+</script>
+</body>
+</html>
