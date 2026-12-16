@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쿨스팟 비긴즈 발표자료</title>
+<meta name="description" content="쿨스팟 비긴즈: 지나치던 제주를 다시 비추는 아카이브. 기획부터 설문, 페르소나, 기능, 메뉴 구조까지.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+:root{
+  --navy:#26304a;--ink:#26304a;--soft:#5b6684;--line:#d9e6f2;
+  --sky:#dff4ff;--sky2:#7fcbff;--pink:#ff7eb0;--yellow:#ffd23f;
+  --blue:#2370cd;--blue2:#84b9f3;--bg:#f4fbff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f1730;overflow:hidden;word-break:keep-all;font-family:'Gowun Dodum','Malgun Gothic',sans-serif;color:var(--ink)}
+#deck{position:fixed;inset:0;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;margin:-360px 0 0 -640px;width:1280px;height:720px;transform-origin:center center;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+
+/* ---- 슬라이드 ---- */
+.slide{position:absolute;inset:0;padding:56px 72px 64px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;background:linear-gradient(180deg,#e8f7ff 0,#f8fdff 46%,#fff 100%)}
+.slide.on{opacity:1;visibility:visible}
+.slide.dark{background:radial-gradient(120% 90% at 70% 10%,#2f3d6d 0,#1b2340 60%,#121a33 100%);color:#fff}
+.kicker{font-size:19px;color:var(--pink);font-weight:700;letter-spacing:.06em;margin:0 0 8px}
+.dark .kicker{color:#8fd3ff}
+h2{margin:0 0 6px;font:400 44px/1.25 'Jua','Malgun Gothic',sans-serif;letter-spacing:.01em}
+.lead{margin:0 0 22px;font-size:23px;color:var(--soft);line-height:1.6}
+.dark .lead{color:#c9d3e6}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;gap:22px}
+.row>*{flex:1;min-width:0}
+.card{background:#fff;border-radius:22px;padding:22px 26px;box-shadow:0 18px 40px -26px rgba(38,48,74,.55);border:1px solid #e7f0f8}
+.card h3{margin:0 0 8px;font:400 26px/1.3 'Jua',sans-serif}
+.card p,.card li{font-size:21px;line-height:1.6;margin:0}
+.card.tight li,.card.tight p{font-size:20px}
+.card .note{font-size:18px}
+.card ul{margin:0;padding-left:22px}
+.card li+li{margin-top:5px}
+.tag{display:inline-block;padding:3px 14px;border-radius:99px;font-size:16px;background:var(--sky);color:#1d5a99;margin-bottom:10px}
+.tag.pink{background:#ffe3ee;color:#c2306b}
+.tag.yellow{background:#fff3bf;color:#8a6a00}
+.tag.navy{background:var(--navy);color:#fff}
+.note{font-size:16px;color:var(--soft);margin:0}
+.warn{display:inline-flex;align-items:center;gap:8px;background:#fff6dd;border:1px solid #f1d98a;color:#7a5a00;border-radius:12px;padding:8px 16px;font-size:17px}
+.dark .warn{background:rgba(255,246,221,.12);border-color:rgba(255,230,140,.5);color:#ffe9a8}
+.big{font:400 96px/1 'Jua',sans-serif;color:var(--blue)}
+.big small{font-size:40px;margin-left:4px}
+.num{font:400 52px/1 'Jua',sans-serif;color:var(--blue)}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cols5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.center{text-align:center}
+a.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;border-radius:14px;padding:10px 22px;font-size:19px}
+a.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.dark a.btn{background:#fff;color:var(--navy)}
+
+/* ---- 표지 ---- */
+.cover{justify-content:center;padding-left:96px}
+.cover h1{margin:12px 0 10px;font:400 112px/1.05 'Black Han Sans','Jua',sans-serif;letter-spacing:.01em}
+.cover .sub{font-size:34px;color:#dbe8ff}
+.cover .meta{margin-top:34px;font-size:21px;color:#aab9d8;line-height:1.8}
+.cover .quote{margin-top:10px;font-size:24px;color:#8fd3ff}
+.bub{position:absolute;border-radius:50%;pointer-events:none;background:
+  radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0 6%,transparent 7%),
+  conic-gradient(from 20deg,#ff9ad5,#ffe98a,#8ff0ff,#b9a2ff,#ff9ad5);opacity:.55}
+.bub::after{content:'';position:absolute;inset:7%;border-radius:50%;background:rgba(18,26,51,.62)}
+.dark .bub.solid::after{background:rgba(18,26,51,.55)}
+
+/* ---- 이름 카드 ---- */
+.name-card h3{font-size:32px;color:var(--blue)}
+.name-card.long h3{font-size:27px;padding-top:4px}
+.name-card p{font-size:23px}
+
+/* ---- 사진 카드 ---- */
+.pic{position:relative;height:220px;border-radius:16px;overflow:hidden;background:#cfeafb;margin-bottom:12px}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic span{position:absolute;right:10px;bottom:7px;color:#fff;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.pcard{background:#fff;border-radius:20px;padding:14px 14px 16px;box-shadow:0 16px 34px -24px rgba(38,48,74,.6);border:1px solid #e7f0f8;border-top:6px solid var(--c)}
+.pcard h3{margin:0 0 4px;font:400 26px/1.2 'Jua',sans-serif}
+.pcard .ph{font-size:17px;line-height:1.5;color:var(--soft)}
+.pcard .zz{font-size:16px;margin-top:6px;color:var(--ink)}
+
+/* ---- 단계 화살표 ---- */
+.steps{display:flex;align-items:stretch;gap:0}
+.steps.lg .step{padding:30px 14px}
+.steps.lg .step b{font-size:27px;margin-bottom:10px}
+.steps.lg .step span{font-size:19px}
+.step{position:relative;flex:1;background:#fff;border:2px solid var(--navy);border-radius:20px;padding:16px 14px;text-align:center;margin-right:26px}
+.step:last-child{margin-right:0}
+.step::after{content:'→';position:absolute;right:-27px;top:50%;transform:translateY(-52%);font-size:26px;color:var(--navy);width:26px;text-align:center}
+.step:last-child::after{display:none}
+.step b{display:block;font:400 22px/1.3 'Jua',sans-serif;margin-bottom:6px}
+.step span{font-size:16px;color:var(--soft);line-height:1.5;display:block}
+.step.hi{background:var(--navy);color:#fff}
+.step.hi span{color:#c9d3e6}
+
+/* ---- 표 ---- */
+table{border-collapse:collapse;width:100%;font-size:19px}
+th{background:var(--navy);color:#fff;font-weight:700;padding:9px 14px;text-align:left}
+td{padding:8px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+tr:nth-child(even) td{background:#f6fbff}
+td.k{font-weight:700;white-space:nowrap}
+table.sm{font-size:17px}
+
+/* ---- 막대그래프 ---- */
+.bars{display:flex;flex-direction:column;gap:9px}
+.brow{display:grid;grid-template-columns:260px 1fr 110px;align-items:center;gap:12px;font-size:19px}
+.brow .lb{line-height:1.3;text-align:right}
+.brow .tr{height:26px;background:#eaf3fb;border-radius:0 13px 13px 0;position:relative}
+.brow .fl{height:100%;background:var(--blue2);border-radius:0 13px 13px 0;width:0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.brow.hl .fl{background:var(--blue)}
+.brow .vl{font-size:18px;color:var(--soft)}
+.brow.hl .vl{color:var(--ink);font-weight:700}
+.bars.s .brow{grid-template-columns:210px 1fr 96px;font-size:17px;gap:10px}
+.bars.s .tr{height:22px}
+.slide.on .fl{width:var(--w)}
+
+/* ---- 핵심 메시지 줄 ---- */
+.take{background:var(--navy);color:#fff;border-radius:18px;padding:14px 24px;font-size:22px;line-height:1.55}
+.take b{color:#ffd23f}
+.src{font-size:15px;color:#7d89a6;margin:0}
+.hl-y{background:linear-gradient(transparent 58%,#fff1a8 58%)}
+.badge{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:conic-gradient(from 30deg,#ff9ad5,#ffe98a,#8ff0ff,#b9a2ff,#ff9ad5);color:var(--navy);font:400 24px/1 'Jua',sans-serif;flex:none;border:2px solid #fff;box-shadow:0 6px 14px -8px rgba(38,48,74,.6)}
+.irow{display:flex;gap:16px;align-items:flex-start}
+.irow h3{margin:0 0 4px;font:400 28px/1.35 'Jua',sans-serif}
+.irow p{font-size:21px;color:var(--soft);line-height:1.55;margin:0}
+
+/* ---- 하단 UI ---- */
+.hud{position:absolute;left:0;right:0;bottom:0;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:14px;color:#7d89a6;z-index:5;pointer-events:none}
+.dark .hud{color:#8f9bbd}
+.pbar{position:absolute;left:0;bottom:0;height:5px;background:var(--pink);width:0;transition:width .35s;z-index:6}
+.navbtn{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:var(--navy);font-size:22px;cursor:pointer;z-index:20;opacity:.0;transition:opacity .2s}
+body:hover .navbtn{opacity:.8}
+.navbtn:hover{opacity:1!important}
+#prev{left:14px}#next{right:14px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(15,23,48,.85);color:#fff;padding:8px 18px;border-radius:99px;font-size:14px;z-index:30;opacity:0;transition:opacity .4s;pointer-events:none}
+#toast.show{opacity:1}
+
+/* ---- 전체 보기 ---- */
+body.ov #deck{display:none}
+#grid{display:none}
+body.ov #grid{display:grid;position:fixed;inset:0;overflow:auto;background:#0f1730;padding:26px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;align-content:start}
+#grid button{all:unset;cursor:pointer;color:#dbe8ff;font-size:14px;background:#1b2340;border-radius:12px;padding:10px 12px;line-height:1.4;border:2px solid transparent}
+#grid button:hover,#grid button.cur{border-color:var(--pink)}
+#grid b{display:block;color:#8fd3ff;font-size:13px;margin-bottom:2px}
+
+iframe.flow{border:0;width:1136px;height:510px;border-radius:18px;background:#fff;box-shadow:0 18px 40px -26px rgba(38,48,74,.55)}
+
+/* ---- 인쇄(PDF) ---- */
+@page{size:1280px 720px;margin:0}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  #deck{position:static;display:block}
+  .stage{position:static;margin:0;transform:none!important;box-shadow:none;height:auto;overflow:visible;width:1280px}
+  .slide{position:relative;opacity:1!important;visibility:visible!important;width:1280px;height:720px;break-after:page;page-break-after:always;overflow:hidden}
+  .hud,.pbar,.navbtn,#toast,#grid{display:none!important}
+  .brow .fl{width:var(--w)!important;transition:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){.slide,.fl{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="deck">
+<div class="stage" id="stage">
+
+<!-- 1. 표지 -->
+<section class="slide dark cover" data-t="표지">
+  <i class="bub solid" style="width:360px;height:360px;right:60px;top:60px"></i>
+  <i class="bub solid" style="width:150px;height:150px;right:470px;top:430px;opacity:.45"></i>
+  <i class="bub solid" style="width:90px;height:90px;right:150px;top:470px;opacity:.5"></i>
+  <p class="kicker">제주 콘텐츠 AI 부트캠프 3기 · 자율 프로젝트</p>
+  <h1>쿨스팟 비긴즈</h1>
+  <div class="sub">지나치던 제주를 다시 비추는 아카이브</div>
+  <div class="quote">“여기서 제일 쿨한 것 같아”</div>
+  <div class="meta">기획 · 웹 시안 · 설문 분석 · 페르소나 · 기능 · 메뉴 구조<br>2026.12.16</div>
+</section>
+
+<!-- 2. 오늘 이야기 -->
+<section class="slide" data-t="오늘의 순서">
+  <p class="kicker">OVERVIEW</p>
+  <h2>오늘 이야기의 순서</h2>
+  <p class="lead">아이디어에서 시작해, 만들어 보고, 사람들의 의견으로 다듬어 가는 과정이에요.</p>
+  <div class="body" style="justify-content:center">
+    <div class="steps lg">
+      <div class="step"><b>1 기획</b><span>왜, 누구를 위해, 무엇을 담나</span></div>
+      <div class="step"><b>2 웹 시안</b><span>비눗방울을 터뜨리면 장소 카드가 열려요</span></div>
+      <div class="step"><b>3 설문</b><span>가상 응답 50건으로 의견을 모아요</span></div>
+      <div class="step"><b>4 사람</b><span>그룹과 페르소나를 만들어요</span></div>
+      <div class="step"><b>5 기능</b><span>꼭 필요한 것부터 골라요</span></div>
+      <div class="step hi"><b>6 구조</b><span>메뉴 구조도로 그려요</span></div>
+    </div>
+    <p class="note center" style="margin-top:14px">설문 응답은 AI가 만든 가상 데이터예요. 실제 사용자 조사 결과가 아니라, 기획을 다듬는 연습 자료로 썼어요.</p>
+  </div>
+</section>
+
+<!-- 3. 이름 -->
+<section class="slide" data-t="제목에 담은 뜻">
+  <p class="kicker">01 기획</p>
+  <h2>제목에 담은 뜻</h2>
+  <p class="lead">대단하지 않아도, 내가 쿨하다고 느끼는 곳을 다시 비춰요.</p>
+  <div class="body">
+    <div class="cols3" style="flex:1">
+      <div class="card name-card"><h3>쿨스팟</h3><p>유명하거나 대단하지 않아도 내가 쿨하다고 느끼는 곳. 기준은 남의 추천이 아니라 <b>내 시선</b>이에요.</p></div>
+      <div class="card name-card"><h3>비긴즈</h3><p>지나치던 곳이 새삼스러워지는 순간의 <b>시작</b>. 이미 알던 장소를 처음 보는 것처럼 다시 보게 되는 때예요.</p></div>
+      <div class="card name-card long"><h3>여기서 제일 쿨한 것 같아</h3><p>자이언티 '연희동에서'의 가사에서 왔어요. 아무도 없는 새벽 동네에서 으스대는 귀여운 자신감처럼, 제주에서 가장 쿨할 수 있는 곳을 소개해요.</p></div>
+    </div>
+    <p class="note">부제: 지나치던 제주를 다시 비추는 아카이브</p>
+  </div>
+</section>
+
+<!-- 4. 왜 -->
+<section class="slide" data-t="왜 이 프로젝트인가">
+  <p class="kicker">01 기획</p>
+  <h2>매일 지나치지만, 알고 보면</h2>
+  <p class="lead">제주에는 아무도 멈춰 서지 않는 장소가 많아요. 그 간극에서 시작했어요.</p>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="card"><span class="tag pink">평소 모습</span>
+        <ul><li><b>관덕정</b> 원도심 한가운데, 지나가는 길</li><li><b>향사당</b> 비 올 때 잠깐 피하는 처마</li><li><b>산지천</b> 동문시장 옆 개천</li><li><b>용연계곡 정자</b> 구름다리 건너 만나는 정자</li><li><b>어영공원</b> 해안도로 옆 작은 놀이터</li></ul></div>
+      <div class="card"><span class="tag">알고 보면</span>
+        <ul><li>1448년에 지은, 제주에서 가장 오래된 건물</li><li>조선시대 고을 어른들이 동네 일을 의논하던 곳</li><li>덮였던 하천을 다시 연 전국 첫 사례</li><li>조선 후기 밤 뱃놀이 '용연야범'의 무대</li><li>독일 로렐라이와 맞바꾼 요정상</li></ul></div>
+    </div>
+    <div class="take">정보를 가르치기보다, <b>“짜잔, 몰랐지?”</b> 하고 보여 줬을 때 <b>“여기가 그런 곳이었어?”</b> 하는 새삼스러움을 목표로 해요.</div>
+  </div>
+</section>
+
+<!-- 5. 장소 5곳 -->
+<section class="slide" data-t="장소 다섯 곳">
+  <p class="kicker">01 기획</p>
+  <h2>내가 고른 장소 다섯 곳</h2>
+  <p class="lead">장소 이름은 숨기고, 그곳이 필요한 순간을 한 줄 글귀로 보여 줘요.</p>
+  <div class="body">
+    <div class="cols5" style="flex:1">
+      <div class="pcard" style="--c:#ff8a3d"><div class="pic"><img src="img/gwandeokjeong.jpg" alt="관덕정"><span>국가유산포털</span></div><h3>관덕정</h3><div class="ph">“저녁의 헤드라이트가 실감 미디어아트가 돼,”</div></div>
+      <div class="pcard" style="--c:#9aa3ab"><div class="pic"><img src="img/hyangsadang.jpg" alt="향사당"><span>한국민족문화대백과사전</span></div><h3>향사당</h3><div class="ph">“우산 없을 때 비 피하면 기분이 좋아짐.”</div></div>
+      <div class="pcard" style="--c:#3a7bff"><div class="pic"><img src="img/sanjicheon.jpg" alt="산지천"><span>웰로</span></div><h3>산지천</h3><div class="ph">“흐르는 큰 물을 보고 싶다면.”</div></div>
+      <div class="pcard" style="--c:#3fb37f"><div class="pic"><img src="img/yongyeon.jpg" alt="용연계곡 정자"><span>웰로</span></div><h3>용연계곡 정자</h3><div class="ph">“풍류가 필요할 때”</div></div>
+      <div class="pcard" style="--c:#6fd3f0"><div class="pic"><img src="img/eoyeong.jpg" alt="어영공원"><span>맘맘</span></div><h3>어영공원</h3><div class="ph">“바다를 보면서 그네를 탈 수 있다면”</div></div>
+    </div>
+    <p class="note">장소를 고른 기준: 역사·문화적 가치가 있지만 평소엔 쉼터나 풍경으로만 여겨지는 곳, 그리고 내가 직접 가 보고 쿨하다고 느낀 곳.</p>
+  </div>
+</section>
+
+<!-- 6. 장소 하나에 담는 것 -->
+<section class="slide" data-t="장소 하나에 담는 것">
+  <p class="kicker">01 기획</p>
+  <h2>장소 하나에 담는 것</h2>
+  <p class="lead">다섯 곳 모두 같은 틀로 만들어요.</p>
+  <div class="body">
+    <div class="row" style="flex:1;align-items:stretch">
+      <div class="card tight" style="flex:1.1">
+        <ul style="list-style:none;padding:0">
+          <li style="margin-bottom:10px"><span class="tag">비눗방울 글귀</span><br>그 장소가 필요한 순간을 한 줄로. 장소 이름은 숨겨요.</li>
+          <li style="margin-bottom:10px"><span class="tag">사진</span><br>처음엔 흐리게, “짜잔!”을 누르면 선명하게. 출처는 오른쪽 아래에 적어요.</li>
+          <li style="margin-bottom:10px"><span class="tag">짧은 에세이</span><br>건조하게, 간결하게, 반말(~다)로. 3~8줄 안에 평소 모습과 짜잔 포인트를 담아요.</li>
+          <li><span class="tag">카카오맵</span><br>카드에서 바로 그 장소 위치를 열어요.</li>
+        </ul>
+      </div>
+      <div class="card" style="flex:1;background:linear-gradient(180deg,#fff,#f1f9ff)">
+        <span class="tag yellow">예시 · 산지천</span>
+        <p style="font:400 26px/1.4 'Jua',sans-serif;color:var(--blue);margin:4px 0 14px">“흐르는 큰 물을 보고 싶다면.”</p>
+        <p style="font-size:21px;line-height:1.85">동문시장 옆 개천. 1960~70년대에 시장이 커지면서 하천을 덮고 그 위에 건물을 올렸다. 그 건물을 걷어내고 2002년에 물길을 다시 열었다. 덮인 하천을 되살린 건 전국에서 여기가 처음이다. 청계천보다 먼저다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 화면 흐름 -->
+<section class="slide" data-t="화면 흐름">
+  <p class="kicker">02 웹 시안</p>
+  <h2>화면은 이렇게 흘러가요</h2>
+  <p class="lead">웹페이지 한 장에서, 하늘을 떠다니는 비눗방울을 골라 터뜨리면 장소 하나가 열려요.</p>
+  <div class="body" style="justify-content:center;gap:26px">
+    <div class="steps">
+      <div class="step"><b>오프닝 자막</b><span>검은 밤하늘에 “아주 가까운 곳, 매일 지나치던 제주에서…”</span></div>
+      <div class="step"><b>비눗방울</b><span>무지갯빛 방울 다섯 개가 떠다녀요</span></div>
+      <div class="step"><b>글귀</b><span>요술봉을 대면 글귀 한 줄이 떠요</span></div>
+      <div class="step"><b>터뜨리기</b><span>마음이 가는 방울을 골라요</span></div>
+      <div class="step"><b>티저</b><span>“여기 어딘지 알아?” 흐린 사진</span></div>
+      <div class="step hi"><b>리빌</b><span>“짜잔!” 이름과 에세이가 열려요</span></div>
+    </div>
+    <div class="row">
+      <div class="card"><h3>오프닝</h3><p>스타워즈처럼 글자가 기울어져 흘러가는 연출만 빌리고, 문장과 로고, 음악은 쓰지 않았어요. 건너뛰기 버튼으로 바로 넘길 수 있어요.</p></div>
+      <div class="card"><h3>다시 고르기</h3><p>장소 카드를 닫으면 하늘에 새 비눗방울이 생겨요. 보는 사람은 장소가 아니라 지금 자기 마음에 맞는 상황을 골라요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 웹 시안 -->
+<section class="slide" data-t="웹 시안">
+  <p class="kicker">02 웹 시안</p>
+  <h2>만든 웹 시안</h2>
+  <p class="lead">동화 같은 풍경 위에 비눗방울과 별 모양 요술봉이 있어요.</p>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="card">
+        <h3>디자인</h3>
+        <ul>
+          <li>마우스는 별 모양 요술봉, 움직일 때마다 별가루가 쏟아져요</li>
+          <li>글귀 말풍선과 장소 카드는 반투명 유리 느낌으로 차분하게</li>
+          <li>글씨: 카드는 고운돋움, 제목은 주아, 오프닝은 갈무리(픽셀), 로고는 블랙한산스</li>
+        </ul>
+        <p style="margin-top:12px" class="note">장소마다 한 색이 비눗방울과 카드 색조에 은은하게 섞여요.</p>
+        <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;font-size:15px">
+          <span style="background:#ff8a3d;color:#fff;border-radius:99px;padding:2px 12px">관덕정</span>
+          <span style="background:#9aa3ab;color:#fff;border-radius:99px;padding:2px 12px">향사당</span>
+          <span style="background:#3a7bff;color:#fff;border-radius:99px;padding:2px 12px">산지천</span>
+          <span style="background:#3fb37f;color:#fff;border-radius:99px;padding:2px 12px">용연계곡 정자</span>
+          <span style="background:#6fd3f0;color:#26304a;border-radius:99px;padding:2px 12px">어영공원</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>쓰기 편하게</h3>
+        <ul>
+          <li>Esc로 카드와 오프닝을 닫을 수 있어요</li>
+          <li>움직임을 줄이는 설정을 켜면 오프닝의 흐르는 연출을 꺼요</li>
+          <li>마우스가 없는 모바일에서는 요술봉 대신 터치로 골라요</li>
+          <li>사진마다 출처를 적었어요</li>
+        </ul>
+        <p style="margin-top:18px"><a class="btn" href="쿨스팟비긴즈_구슬시안.html" target="_blank" rel="noopener">웹 시안 열어 보기 →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. AI 1 -->
+<section class="slide" data-t="AI를 어디에 썼나">
+  <p class="kicker">03 AI와 함께</p>
+  <h2>AI를 어디에 썼나</h2>
+  <p class="lead">방향과 장소, 글의 말투는 내가 정했고, AI는 생각을 넓히고 조사하고 만드는 일을 도왔어요.</p>
+  <div class="body">
+    <table>
+      <tr><th style="width:150px">단계</th><th>AI가 한 일</th><th>내가 한 일</th></tr>
+      <tr><td class="k">주제 정하기</td><td>선택지와 추천을 붙인 질문으로 방향을 좁혔어요</td><td>재조명과 아카이빙을 핵심으로 정했어요</td></tr>
+      <tr><td class="k">제목 정하기</td><td>제목 후보를 함께 만들었어요</td><td>제목, 부제, 한 줄 소개를 골랐어요</td></tr>
+      <tr><td class="k">사실 확인</td><td>장소별 연도와 내력을 웹에서 찾았어요</td><td>확인이 필요한 항목을 자료로 다시 봐요</td></tr>
+      <tr><td class="k">에세이</td><td>장소별 초안을 썼어요</td><td>내 말투(건조하게, 간결하게, ~다)로 고쳐 썼어요</td></tr>
+      <tr><td class="k">비눗방울 글귀</td><td>글귀 규칙을 제안했어요</td><td>장소가 필요한 순간을 직접 썼어요</td></tr>
+      <tr><td class="k">오프닝 자막</td><td>자이언티 영상 자막에서 핵심 가사와 배경을 정리했어요</td><td>프로젝트 소개 문단으로 다듬었어요</td></tr>
+      <tr><td class="k">웹 시안</td><td>오프닝, 비눗방울, 요술봉, 장소 카드를 코드로 만들었어요</td><td>분위기와 연출을 하나씩 요청하고 고쳤어요</td></tr>
+      <tr><td class="k">지도와 사진</td><td>카카오맵 연결, 사진을 웹용으로 줄였어요</td><td>사진을 고르고 출처를 정리했어요</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 10. AI 2 -->
+<section class="slide" data-t="설문 이후의 AI 사용과 지킨 것">
+  <p class="kicker">03 AI와 함께</p>
+  <h2>설문 이후, 그리고 지킨 것</h2>
+  <p class="lead">만드는 것에서 끝나지 않고, 의견을 모아 분석하는 데도 AI를 썼어요.</p>
+  <div class="body">
+    <table class="sm">
+      <tr><th style="width:150px">단계</th><th>AI가 한 일</th><th>내가 한 일</th></tr>
+      <tr><td class="k">설문</td><td>구글폼 문항, 가상 응답 50건을 만드는 스크립트, 집계와 그래프를 만들었어요</td><td>문항의 방향을 정하고 분석 말투를 고치게 했어요</td></tr>
+      <tr><td class="k">리포트</td><td>웹 리포트, Word, Excel 파일을 만들고 숫자를 원본과 맞춰 봤어요</td><td>인사이트와 그룹을 보고 기획서에 반영할 내용을 정했어요</td></tr>
+      <tr><td class="k">페르소나·기능</td><td>그룹별 페르소나 초안, 기능 후보 10개와 근거를 정리했어요</td><td>핵심 페르소나를 하은으로 정하고 기능을 골랐어요</td></tr>
+    </table>
+    <div class="card" style="flex:1"><h3>AI를 쓰며 지킨 것</h3>
+      <ul>
+        <li>사진은 저작권이 있는 그림을 그대로 베끼지 않고, 출처를 사진마다 적었어요.</li>
+        <li>스타워즈 오프닝은 연출 방식만 빌리고, 문장과 로고, 음악은 쓰지 않았어요.</li>
+        <li>공식 자료로 확인되지 않은 사실은 '확인 필요'로 남겨 두었어요.</li>
+        <li>가상 응답은 가상이라고 표시하고, 실제 결과로 인용하지 않아요.</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 11. 설문 설계 -->
+<section class="slide" data-t="설문 설계">
+  <p class="kicker">04 설문</p>
+  <h2>설문은 이렇게 했어요</h2>
+  <p class="lead">구글폼 10문항, 응답 50건. 응답은 AI로 만든 가상 데이터예요.</p>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="card" style="flex:.9">
+        <span class="warn">⚠ 가상 응답 50건 (실제 응답자 아님)</span>
+        <ul style="margin-top:14px">
+          <li><b>Q1~Q3</b> 제주와의 관계, 연령대, 가 본 장소</li>
+          <li><b>Q4~Q9</b> 끌리는 점, 보고 싶은 내용, 에세이 느낌, 하고 싶은 행동, 바라는 기능</li>
+          <li><b>Q10</b> 자유 의견 (32건)</li>
+        </ul>
+        <p class="note" style="margin-top:14px">그래서 방향을 살피는 연습에 쓰고, 실제 사용자 조사 결과로는 인용하지 않아요.</p>
+      </div>
+      <div class="card" style="flex:1.1">
+        <h3 style="font-size:22px">Q1 제주와 어떤 관계인가요?</h3>
+        <div class="bars s" data-bars='[["여행으로 방문한 적이 있음",26],["한 달 살기 등 장기 체류 중",10],["제주 도민",5],["이주민 (1년 이상)",5],["제주에 가 본 적 없음",4]]' data-n="50" data-hl="0"></div>
+        <p class="note" style="margin-top:10px">여행객이 절반(52%), 도민·이주민은 10명(20%)이에요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Q5 -->
+<section class="slide" data-t="결과 1: 비눗방울 고르기">
+  <p class="kicker">04 설문 결과</p>
+  <h2>비눗방울 고르기, 어떨 것 같나요?</h2>
+  <p class="lead">장소 이름을 숨기고 글귀만 보고 고르는 방식에 대한 반응이에요.</p>
+  <div class="body">
+    <div class="row" style="flex:1;align-items:center">
+      <div style="flex:.6;text-align:center"><div class="big">80<small>%</small></div><p style="font-size:22px;margin:6px 0 0">50명 중 40명이<br>흥미롭다고 했어요</p></div>
+      <div style="flex:1.4"><div class="bars" data-bars='[["매우 흥미롭다",20],["흥미롭다",20],["보통이다",1],["별로다",5],["전혀 끌리지 않는다",4]]' data-n="50" data-hl="0,1"></div></div>
+    </div>
+    <div class="take">도민·이주민은 <b>10명 중 9명</b>, 여행객은 <b>26명 중 21명(81%)</b>이 흥미롭다고 했어요.</div>
+    <p class="src">Q5 · 가상 응답 50건</p>
+  </div>
+</section>
+
+<!-- 13. Q4 Q7 -->
+<section class="slide" data-t="결과 2: 끌리는 점과 에세이 말투">
+  <p class="kicker">04 설문 결과</p>
+  <h2>끌리는 점, 그리고 에세이 말투</h2>
+  <p class="lead">놀이와 글맛이 1·2위였고, 말투는 지금 방식을 그대로 둬도 좋다는 쪽이었어요.</p>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="card"><h3 style="font-size:22px">Q4 가장 끌리는 점</h3>
+        <div class="bars s" data-bars='[["비눗방울을 골라 터뜨리는 놀이",16],["짧고 건조한 에세이의 글맛",11],["몰랐던 이야기를 알게 되는 것",9],["흐린 사진이 선명해지는 순간",8],["제주에 사는 사람의 시선",3],["별로 끌리지 않음",3]]' data-n="50" data-hl="0,1"></div></div>
+      <div class="card"><h3 style="font-size:22px">Q7 에세이는 어떤 느낌이 좋을까요?</h3>
+        <div class="bars s" data-bars='[["지금처럼 4~8줄, 건조하고 간결한 반말",17],["상관없다",16],["부드러운 존댓말",8],["더 짧게, 2~3줄",6],["더 길고 자세하게",3]]' data-n="50" data-hl="0,1"></div></div>
+    </div>
+    <div class="take">'지금처럼'과 '상관없다'가 합해 <b>33명(66%)</b>. 에세이는 지금 방식을 지켜요.</div>
+    <p class="src">Q4, Q7 · 가상 응답 50건</p>
+  </div>
+</section>
+
+<!-- 14. Q8 Q9 -->
+<section class="slide" data-t="결과 3: 하고 싶은 행동과 바라는 기능">
+  <p class="kicker">04 설문 결과</p>
+  <h2>보고 난 뒤, 그리고 바라는 것</h2>
+  <p class="lead">가장 많이 나온 말은 “다른 장소도 더 보고 싶다”였어요.</p>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="card"><h3 style="font-size:22px">Q8 가장 하고 싶은 행동</h3>
+        <div class="bars s" data-bars='[["다른 장소도 더 찾아본다",19],["다음에 지나갈 때 한 번 더 돌아본다",13],["그 장소에 직접 가 본다",11],["지인에게 링크를 공유한다",5],["특별히 하고 싶은 게 없다",2]]' data-n="50" data-hl="0"></div></div>
+      <div class="card"><h3 style="font-size:22px">Q9 앞으로 추가되면 좋은 것 (최대 3개)</h3>
+        <div class="bars s" data-bars='[["원도심 밖 다른 지역의 장소",24],["글을 읽어 주는 음성 낭독",18],["예전 사진과 지금 사진 비교",16],["내가 아는 쿨스팟 제보",12],["다섯 곳을 한 장의 지도에서 보기",12],["계절별·주제별 코스",12]]' data-n="50" data-hl="0"></div></div>
+    </div>
+    <p class="src">Q8, Q9 · 가상 응답 50건 · Q9는 여러 개를 고를 수 있어 합이 100%를 넘어요</p>
+  </div>
+</section>
+
+<!-- 15. 인사이트 5 -->
+<section class="slide" data-t="인사이트 5가지">
+  <p class="kicker">05 분석</p>
+  <h2>인사이트 5가지</h2>
+  <p class="lead">설문 결과에서 서비스에 도움이 되는 것을 뽑았어요.</p>
+  <div class="body" style="gap:16px;justify-content:center">
+    <div class="irow"><span class="badge">1</span><div><h3>장소를 더 늘려 달라는 요청이 가장 많았어요</h3><p>원도심 밖 장소 24명(48%), '다른 장소도 더 찾아본다' 19명(38%)</p></div></div>
+    <div class="irow"><span class="badge">2</span><div><h3>비눗방울 고르기와 건조한 에세이는 지금 방식 그대로 좋아요</h3><p>긍정 40명(80%), 말투는 '지금처럼'과 '상관없다'가 33명(66%)</p></div></div>
+    <div class="irow"><span class="badge">3</span><div><h3>'제주에 사는 사람의 시선'이라는 의도가 아직 잘 안 전해져요</h3><p>이 점에 끌린 사람 3명(6%), 여행객 26명 중에는 0명</p></div></div>
+    <div class="irow"><span class="badge">4</span><div><h3>도민과 여행자가 기대하는 것이 달라요</h3><p>도민·이주민은 10명 중 8명이 '한 번 더 돌아본다', 여행객은 26명 중 13명(50%)이 '다른 장소 더 찾아본다'</p></div></div>
+    <div class="irow"><span class="badge">5</span><div><h3>직접 찾아가고 알리는 데 필요한 장치가 부족해요</h3><p>가는 법 의견 6건, 다섯 곳 한 곳도 안 가 본 사람 14명(28%)</p></div></div>
+  </div>
+</section>
+
+<!-- 16. 도민 vs 여행자 -->
+<section class="slide" data-t="도민과 여행자">
+  <p class="kicker">05 분석</p>
+  <h2>도민과 여행자는 이렇게 달라요</h2>
+  <p class="lead">같은 서비스를 보고도 다음에 하고 싶은 일이 달라요.</p>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="card" style="border-top:8px solid #2370cd"><span class="tag">도민·이주민 10명</span>
+        <div style="display:flex;gap:30px;margin:6px 0 10px"><div><div class="num">9<small style="font-size:24px">명</small></div><p class="note">비눗방울 고르기가 흥미롭다</p></div><div><div class="num">8<small style="font-size:24px">명</small></div><p class="note">다음에 지나갈 때 한 번 더 돌아본다</p></div></div>
+        <p>매일 지나치는 곳이라, <b>다시 보는 것</b>이 가장 큰 효과예요.</p></div>
+      <div class="card" style="border-top:8px solid #ff7eb0"><span class="tag pink">여행객 26명</span>
+        <div style="display:flex;gap:30px;margin:6px 0 10px"><div><div class="num" style="color:#c2306b">21<small style="font-size:24px">명</small></div><p class="note">비눗방울 고르기가 흥미롭다 (81%)</p></div><div><div class="num" style="color:#c2306b">13<small style="font-size:24px">명</small></div><p class="note">다른 장소도 더 찾아본다 (50%)</p></div></div>
+        <p>다음 장소로 <b>이어서 가고 싶어</b> 해요.</p></div>
+    </div>
+    <p class="src">Q5, Q8 · 가상 응답 50건 중 도민·이주민 10명, 여행객 26명</p>
+  </div>
+</section>
+
+<!-- 17. 그룹 -->
+<section class="slide" data-t="대표 그룹 4개">
+  <p class="kicker">06 사람</p>
+  <h2>비슷한 응답끼리 묶은 대표 그룹 4개</h2>
+  <p class="lead">제주와의 관계, 연령대, 가 본 장소 수, 답, 자유 의견을 기준으로 묶었어요.</p>
+  <div class="body">
+    <div class="cols4" style="flex:1">
+      <div class="card"><div class="num">44<small style="font-size:24px">%</small></div><p class="note">22명</p><h3 style="font-size:23px;margin-top:6px">더 둘러보고 싶은 젊은 여행자</h3><p style="font-size:18px;color:var(--soft)">가장 원하는 것: 원도심 밖 다른 장소 (68%)</p></div>
+      <div class="card"><div class="num">24<small style="font-size:24px">%</small></div><p class="note">12명</p><h3 style="font-size:23px;margin-top:6px">동네를 다시 보는 도민·이주민</h3><p style="font-size:18px;color:var(--soft)">가장 원하는 것: 예전 사진과 지금 사진 비교 (67%)</p></div>
+      <div class="card"><div class="num">16<small style="font-size:24px">%</small></div><p class="note">8명</p><h3 style="font-size:23px;margin-top:6px">제주가 낯선 예비 방문자</h3><p style="font-size:18px;color:var(--soft)">가장 원하는 것: 글을 읽어 주는 음성 낭독 (75%)</p></div>
+      <div class="card"><div class="num">16<small style="font-size:24px">%</small></div><p class="note">8명</p><h3 style="font-size:23px;margin-top:6px">사진과 코스를 찾는 여행자</h3><p style="font-size:18px;color:var(--soft)">가장 원하는 것: 계절별·주제별 코스 (63%)</p></div>
+    </div>
+    <p class="note">그룹 크기는 가상 응답을 만들 때 정한 구성이 반영된 것이라, 그룹의 중요도를 정하는 근거로는 쓰지 않아요.</p>
+  </div>
+</section>
+
+<!-- 18. 페르소나 4 -->
+<section class="slide" data-t="페르소나 4명">
+  <p class="kicker">06 사람</p>
+  <h2>그룹마다 한 명씩, 페르소나</h2>
+  <p class="lead">실제 사람이 아니라 그룹의 모습을 떠올리기 쉽게 지어낸 인물이에요.</p>
+  <div class="body">
+    <table>
+      <tr><th style="width:190px">페르소나</th><th>가장 불편한 순간</th><th>바라는 것</th></tr>
+      <tr><td class="k"><span class="tag navy" style="margin:0 6px 0 0">핵심</span>하은, 26세<br><span style="font-weight:400;font-size:15px;color:var(--soft)">서울 마케터 · 여행자</span></td><td>다섯 곳을 보고 나면 내일 갈 곳이 안 나와요</td><td>원도심 밖 다른 장소, 근처 쉴 곳, 내가 아는 곳 제보</td></tr>
+      <tr><td class="k">영수, 41세<br><span style="font-weight:400;font-size:15px;color:var(--soft)">제주 토박이 회사원</span></td><td>익숙한 곳이라 새로 알 거리가 없어요</td><td>예전 사진과 지금 사진 비교, 내가 아는 쿨스팟 제보</td></tr>
+      <tr><td class="k">지민, 34세<br><span style="font-weight:400;font-size:15px;color:var(--soft)">번역가 · 예비 방문자</span></td><td>가는 법, 주차, 유모차 가능 여부를 몰라요</td><td>글을 읽어 주는 음성 낭독</td></tr>
+      <tr><td class="k">도윤, 29세<br><span style="font-weight:400;font-size:15px;color:var(--soft)">디자이너 · 여행자</span></td><td>장소가 낱개라 동선을 직접 짜야 해요</td><td>계절별·주제별로 묶은 코스</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 19. 하은 -->
+<section class="slide" data-t="핵심 페르소나 하은">
+  <p class="kicker">06 사람 · 핵심 페르소나</p>
+  <h2>하은, 26세 — 하루 더 둘러보고 싶은 여행자</h2>
+  <p class="lead">서울에서 일하는 마케터. 주말을 붙여 제주시에 3박 4일로 왔어요. 유명한 곳은 이미 다녀왔어요.</p>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="card"><span class="tag pink">가장 불편한 순간</span><p>숙소에서 하루 일정을 짜는데, 다섯 곳을 다 보면 그다음에 갈 곳이 안 나와요. 근처에 앉아 쉴 곳이나 카페도 같이 알고 싶어요.</p>
+        <span class="tag" style="margin-top:16px">바라는 것</span><ul><li>다섯 곳 다음에 이어 볼 다른 장소</li><li>근처 쉴 곳과 카페</li><li>내가 아는 쿨스팟 제보</li></ul></div>
+      <div class="card"><span class="tag yellow">서비스를 쓰는 순간</span><p><b>저녁 식사 뒤, 숙소 침대에서 스마트폰으로</b> 내일 일정을 고를 때예요. 비눗방울을 서너 개 터뜨려 보고, 마음에 든 곳을 카카오맵으로 열어 내일 동선에 넣어요.</p>
+        <span class="tag navy" style="margin-top:16px">근거 · 그룹 1 (22명, 44%)</span><ul><li>하고 싶은 행동 1위 '다른 장소도 더 찾아본다' 15명(68%)</li><li>원도심 밖 장소 15명(68%), 근처에서 둘러볼 곳 8명(36%)</li></ul></div>
+    </div>
+    <p class="src">이름, 직업, 장면은 상상이고, 숫자는 가상 응답 50건의 것이에요.</p>
+  </div>
+</section>
+
+<!-- 20. 결정 -->
+<section class="slide" data-t="핵심 결정">
+  <p class="kicker">06 사람 · 결정</p>
+  <h2>주 대상은 도민, 처음 만족시킬 사람은 하은</h2>
+  <p class="lead">서비스의 의도는 지키고, 지금 만들 수 있는 것으로 가장 먼저 만족시킬 사람을 정했어요.</p>
+  <div class="body">
+    <div class="cols3" style="flex:1">
+      <div class="card"><span class="tag">주 대상</span><h3>제주에 사는 사람</h3><p>이 장소들을 매일 지나치는 사람에게 새삼스러움이 더 크게 닿아요. 에세이 말투와 장소를 고르는 기준은 그대로 둬요.</p></div>
+      <div class="card" style="border:3px solid var(--navy)"><span class="tag navy">처음 만족시킬 사람</span><h3>여행자 하은</h3><p>가장 큰 그룹이고, 바라는 것이 지금 만들 수 있는 기능과 잘 맞아요. 기능의 순서를 하은의 저녁 숙소 장면에서 골라요.</p></div>
+      <div class="card"><span class="tag pink">영수의 바람</span><h3>제보 기능으로 합쳐요</h3><p>도민 영수가 원한 '내가 아는 쿨스팟 제보'를 하은 쪽 기능에 합쳤어요. 예전 사진 비교는 나중으로 둬요.</p></div>
+    </div>
+    <p class="note">제보를 고른 12명(24%) 중 도민이 4명(40%), 여행객이 6명(23%)이라 하은도 쓸 수 있는 기능이에요.</p>
+  </div>
+</section>
+
+<!-- 21. 기능 단계 -->
+<section class="slide" data-t="기능 후보와 단계">
+  <p class="kicker">07 기능</p>
+  <h2>기능 후보를 세 단계로 나눴어요</h2>
+  <p class="lead">인사이트, 기획서, 페르소나에서 10개를 뽑고, 핵심 페르소나에게 중요한 것을 '꼭 필요'에 넣었어요.</p>
+  <div class="body">
+    <div class="cols3" style="flex:1">
+      <div class="card" style="border-top:8px solid var(--navy)"><span class="tag navy">꼭 필요 · 4개</span>
+        <ul><li>다른 쿨스팟 보기 (익명 쪽지함)</li><li>제보한 사람 n명 표시</li><li>별사탕 고르기 (근처 쉴 곳·카페)</li><li>'내가 이곳을 고른 이유'</li></ul></div>
+      <div class="card" style="border-top:8px dashed #7fcbff"><span class="tag">있으면 좋음 · 1개</span>
+        <ul><li>내가 아는 쿨스팟 제보</li></ul></div>
+      <div class="card" style="border-top:8px solid #cfd8e6"><span class="tag" style="background:#eef1f6;color:#5b6684">나중에 · 1개</span>
+        <ul><li>지도에 핀 꽂기</li></ul></div>
+    </div>
+    <p class="note">지금 범위에서 뺀 것: 가는 법 한 줄(카카오맵으로 충분), 링크 공유, 음성 낭독, 예전 사진 비교, 코스, 영어 안내. 필요해지면 다시 넣어요.</p>
+  </div>
+</section>
+
+<!-- 22. 꼭 필요 4 -->
+<section class="slide" data-t="꼭 필요한 기능 4개">
+  <p class="kicker">07 기능</p>
+  <h2>꼭 필요한 기능 4개</h2>
+  <p class="lead">하은이 저녁에 숙소에서 “고른다 → 이어서 찾는다 → 정한다”를 끝까지 이어 가기 위한 것들이에요.</p>
+  <div class="body">
+    <table>
+      <tr><th style="width:42px">#</th><th style="width:250px">기능</th><th>한 줄 설명</th><th style="width:330px">근거</th></tr>
+      <tr><td class="k">1</td><td class="k">다른 쿨스팟 보기<br>(익명 쪽지함)</td><td>사람들이 제보한 쿨스팟을 제보가 많은 순서로 보여 주고, 장소마다 한 줄 코멘트를 붙여요</td><td>원도심 밖 장소 24명(48%), 하고 싶은 행동 1위 19명(38%)</td></tr>
+      <tr><td class="k">2</td><td class="k">제보한 사람 n명 표시</td><td>“이 장소를 쿨스팟으로 제보한 사람 n명”. 실제 제보 수만 써요</td><td>제보를 원한 사람 12명(24%)</td></tr>
+      <tr><td class="k">3</td><td class="k">별사탕 고르기<br>(쉴 곳·카페)</td><td>비눗방울처럼 별사탕을 골라, 내가 가 본 근처 쉴 곳과 카페를 추천해요</td><td>근처 둘러볼 곳 8명(36%), 쉴 곳 3건, 카페 2건</td></tr>
+      <tr><td class="k">4</td><td class="k">'내가 이곳을 고른 이유'</td><td>비눗방울 글귀를 장소 카드에서 이 이름으로 이어 보여 줘요. 새 문장은 만들지 않아요</td><td>'사는 사람의 시선'에 끌린 사람 3명(6%), 여행객 0명</td></tr>
+    </table>
+    <p class="note">쪽지함, 순위, 별사탕은 내가 정한 방향이라 설문에 직접 묻지 않았어요. 관련 문항의 숫자를 근거로 붙였어요.</p>
+  </div>
+</section>
+
+<!-- 23. 메뉴 구조도 -->
+<section class="slide" data-t="메뉴 구조도">
+  <p class="kicker">08 메뉴 구조</p>
+  <h2 style="font-size:38px">메뉴 구조도</h2>
+  <p class="lead" style="margin-bottom:8px;font-size:20px">'하늘' 한 화면에서 비눗방울 탭과 별사탕 탭 두 갈래로 나눴고, 사용하는 순서가 곧 메뉴 구조라 나무 모양으로 그렸어요.</p>
+  <div class="body" style="align-items:center;justify-content:flex-start">
+    <iframe class="flow" src="flow.html?embed=1" title="쿨스팟 비긴즈 메뉴 구조도" loading="lazy"></iframe>
+  </div>
+</section>
+
+<!-- 24. 결과물 -->
+<section class="slide" data-t="만든 결과물">
+  <p class="kicker">09 결과물</p>
+  <h2>지금까지 만든 것</h2>
+  <p class="lead">모두 깃허브에 올라 있고, 웹으로 열어 볼 수 있어요.</p>
+  <div class="body">
+    <div class="cols3" style="flex:1;align-content:start">
+      <div class="card"><h3>웹 시안</h3><p>비눗방울을 터뜨리면 장소 카드가 열려요.</p><p style="margin-top:10px"><a class="btn ghost" href="쿨스팟비긴즈_구슬시안.html" target="_blank" rel="noopener">열기</a></p></div>
+      <div class="card"><h3>설문 리포트</h3><p>문항별 그래프, 인사이트, 대표 그룹. Word·Excel로도 받을 수 있어요.</p><p style="margin-top:10px"><a class="btn ghost" href="report.html" target="_blank" rel="noopener">열기</a></p></div>
+      <div class="card"><h3>메뉴 구조도</h3><p>꼭 필요한 기능 4개와 있으면 좋음 1개.</p><p style="margin-top:10px"><a class="btn ghost" href="flow.html" target="_blank" rel="noopener">열기</a></p></div>
+      <div class="card"><h3>기획서</h3><p>왜, 누구를 위해, 무엇을, 어떻게. 설문과 최신 상태까지 반영했어요.</p><p style="margin-top:10px"><a class="btn ghost" href="https://github.com/catjoa/coolspot-begins/blob/main/docs/기획서.md" target="_blank" rel="noopener">열기</a></p></div>
+      <div class="card"><h3>페르소나</h3><p>그룹 4개마다 한 명씩, 핵심은 하은.</p><p style="margin-top:10px"><a class="btn ghost" href="https://github.com/catjoa/coolspot-begins/blob/main/docs/페르소나.md" target="_blank" rel="noopener">열기</a></p></div>
+      <div class="card"><h3>기능 목록</h3><p>세 단계로 나눈 기능과 근거 숫자.</p><p style="margin-top:10px"><a class="btn ghost" href="https://github.com/catjoa/coolspot-begins/blob/main/docs/기능목록.md" target="_blank" rel="noopener">열기</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 25. 한계와 다음 -->
+<section class="slide" data-t="한계와 다음 단계">
+  <p class="kicker">10 다음</p>
+  <h2>한계와 다음 단계</h2>
+  <p class="lead">아직 확인하거나 정해야 할 것이 남아 있어요.</p>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="card"><span class="tag pink">알아 둘 한계</span>
+        <ul><li>설문은 AI가 만든 가상 응답 50건이라, 실제 사용자 조사가 아니에요.</li><li>도민 응답은 10명뿐이라 그룹별 숫자는 참고용이에요.</li><li>쪽지함, 순위, 별사탕은 설문에 직접 묻지 않은 내가 정한 방향이에요.</li></ul></div>
+      <div class="card"><span class="tag">다음에 할 일</span>
+        <ul><li>도민 몇 명에게 직접 물어보고 확인하기</li><li>쪽지함의 첫 쪽지를 내가 직접 채워서 시작하기</li><li>별사탕에 넣을 쉴 곳·카페 정하기</li><li>익명 쪽지를 공개 전에 확인하는 방법 정하기</li></ul></div>
+      <div class="card"><span class="tag yellow">사실 확인이 필요한 것</span>
+        <ul><li>산지천갤러리 개관 시기와 건물 내력</li><li>용연계곡 정자의 정식 이름</li><li>어영 이름의 유래와 요정상 설치 연도</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 26. 마무리 -->
+<section class="slide dark cover" data-t="마무리">
+  <i class="bub solid" style="width:300px;height:300px;right:90px;top:90px"></i>
+  <i class="bub solid" style="width:120px;height:120px;right:420px;top:420px;opacity:.45"></i>
+  <p class="kicker">THANK YOU</p>
+  <h1 style="font-size:84px">다음에 지나갈 때,<br>잠깐 멈춰서 앉아 보길.</h1>
+  <div class="meta" style="margin-top:36px">쿨스팟 비긴즈 · 지나치던 제주를 다시 비추는 아카이브<br>github.com/catjoa/coolspot-begins</div>
+</section>
+
+<div class="hud"><span id="ttl"></span><span id="cnt"></span></div>
+<div class="pbar" id="pbar"></div>
+</div>
+</div>
+
+<button class="navbtn" id="prev" aria-label="이전">‹</button>
+<button class="navbtn" id="next" aria-label="다음">›</button>
+<div id="toast"></div>
+<div id="grid" aria-label="슬라이드 전체 보기"></div>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const slides = [...stage.querySelectorAll('.slide')];
+  const ttl = document.getElementById('ttl'), cnt = document.getElementById('cnt'), pbar = document.getElementById('pbar');
+  const toast = document.getElementById('toast'), grid = document.getElementById('grid');
+  let cur = 0;
+
+  // 막대그래프 만들기
+  document.querySelectorAll('.bars').forEach(el => {
+    const data = JSON.parse(el.dataset.bars), n = +el.dataset.n || 50;
+    const hl = (el.dataset.hl || '').split(',').filter(Boolean).map(Number);
+    const max = Math.max(...data.map(d => d[1]));
+    data.forEach(([label, v], i) => {
+      const row = document.createElement('div'); row.className = 'brow' + (hl.includes(i) ? ' hl' : '');
+      row.innerHTML = `<div class="lb"></div><div class="tr"><div class="fl"></div></div><div class="vl"></div>`;
+      row.querySelector('.lb').textContent = label;
+      row.querySelector('.fl').style.setProperty('--w', (v / max * 100).toFixed(1) + '%');
+      row.querySelector('.vl').textContent = `${v}명 · ${Math.round(v / n * 100)}%`;
+      el.appendChild(row);
+    });
+  });
+
+  // 크기 맞추기
+  const fit = () => {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = `scale(${s})`;
+  };
+  addEventListener('resize', fit); fit();
+
+  const say = t => { toast.textContent = t; toast.classList.add('show'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('show'), 1600); };
+
+  const go = (i, push = true) => {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+    ttl.textContent = slides[cur].dataset.t || '';
+    cnt.textContent = `${cur + 1} / ${slides.length}`;
+    pbar.style.width = ((cur + 1) / slides.length * 100) + '%';
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+    document.title = `쿨스팟 비긴즈 발표자료 · ${cur + 1}/${slides.length}`;
+  };
+
+  // 전체 보기
+  slides.forEach((s, i) => {
+    const b = document.createElement('button'); b.innerHTML = `<b>${i + 1}</b>${s.dataset.t || ''}`;
+    b.onclick = () => { document.body.classList.remove('ov'); go(i); };
+    grid.appendChild(b);
+  });
+  const toggleOv = () => {
+    document.body.classList.toggle('ov');
+    [...grid.children].forEach((b, k) => b.classList.toggle('cur', k === cur));
+  };
+
+  const fs = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); };
+
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (document.body.classList.contains('ov')) { if (e.key === 'Escape' || e.key.toLowerCase() === 'o') toggleOv(); return; }
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': case ' ': case 'Enter': e.preventDefault(); go(cur + 1); break;
+      case 'ArrowLeft': case 'PageUp': case 'Backspace': e.preventDefault(); go(cur - 1); break;
+      case 'Home': go(0); break;
+      case 'End': go(slides.length - 1); break;
+      case 'f': case 'F': fs(); break;
+      case 'o': case 'O': toggleOv(); break;
+      case 'p': case 'P': say('인쇄 화면에서 PDF로 저장할 수 있어요'); print(); break;
+    }
+  });
+  document.getElementById('next').onclick = () => go(cur + 1);
+  document.getElementById('prev').onclick = () => go(cur - 1);
+
+  // 화면을 눌러 넘기기 (링크·버튼·그림 위는 제외)
+  stage.addEventListener('click', e => {
+    if (e.target.closest('a,button,iframe')) return;
+    const r = stage.getBoundingClientRect();
+    (e.clientX - r.left) < r.width * 0.25 ? go(cur - 1) : go(cur + 1);
+  });
+
+  // 밀어서 넘기기
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (tx == null) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  addEventListener('hashchange', () => go((parseInt(location.hash.slice(1)) || 1) - 1, false));
+  go((parseInt(location.hash.slice(1)) || 1) - 1, false);
+  setTimeout(() => say('← → 로 넘기고, F 전체 화면, O 전체 보기'), 700);
+})();
+</script>
+</body>
+</html>
