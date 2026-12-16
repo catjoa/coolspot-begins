@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<title>쿨스팟 비긴즈 의견 설문 리포트</title>
+<style>
+.viz-root{
+  color-scheme:light;
+  --page:#f3f7fb; --surface-1:#ffffff;
+  --brand-ink:#26304a; --sky1:#7fcbff; --sky2:#dff4ff;
+  --text-primary:#191919; --text-secondary:#666666;
+  --grid:#e7e7e7; --axis:#c2c2c2; --ring:rgba(11,11,11,.10);
+  --series-1:#257de0; --series-1-soft:#cce3fd;
+  --pos-2:#1b64be; --pos-1:#84b9f3; --mid:#d6d6d6; --neg-1:#f5a3a3; --neg-2:#dc3c3d;
+  --note-bg:#fff6e0; --note-ink:#6b4a00;
+  --h0:#f3f3f3; --h1:#cce3fd; --h2:#84b9f3; --h3:#2370cd; --h4:#0f4a96; --h3ink:#fff; --h4ink:#fff;
+  --g1:#257de0; --g2:#f47230; --g3:#00b894; --g4:#f2a600;
+}
+@media screen and (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])) .viz-root{
+    color-scheme:dark;
+    --page:#0b0e14; --surface-1:#161a22;
+    --brand-ink:#e9eefb; --sky1:#1f2a4a; --sky2:#0f1524;
+    --text-primary:#efefef; --text-secondary:#9c9c9c;
+    --grid:#303030; --axis:#474747; --ring:rgba(255,255,255,.10);
+    --series-1:#338ced; --series-1-soft:#0f4a96;
+    --pos-2:#338ced; --pos-1:#1757ac; --mid:#4a4a4a; --neg-1:#8a3232; --neg-2:#eb6263;
+    --note-bg:#2a2210; --note-ink:#f2d08a;
+    --h0:#222222; --h1:#0e3d7e; --h2:#1757ac; --h3:#338ced; --h4:#84b9f3; --h3ink:#0b0b0b; --h4ink:#0b0b0b;
+    --g1:#338ced; --g2:#e76624; --g3:#00a888; --g4:#d28e05;
+  }
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.7 "Gowun Dodum",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;letter-spacing:.005em}
+h1,h2,h3,.tile .v,.chap .no{font-family:"Jua","Gowun Dodum","Malgun Gothic",sans-serif;font-weight:400;letter-spacing:.01em}
+.viz-root{background:var(--page);color:var(--text-primary);min-height:100vh}
+main{max-width:920px;margin:0 auto;padding:48px 20px 64px}
+header .eyebrow{margin:0;color:var(--text-secondary);font-size:14px}
+h1{margin:6px 0 8px;font-size:clamp(26px,4.5vw,36px);line-height:1.25}
+.lead{margin:0;color:var(--text-secondary)}
+.note{margin:20px 0 0;padding:12px 16px;border-radius:12px;background:var(--note-bg);color:var(--note-ink);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:24px 0 8px}
+.tile{background:var(--surface-1);border:1px solid var(--ring);border-radius:14px;padding:16px 18px}
+.tile .k{margin:0;font-size:13px;color:var(--text-secondary)}
+.tile .v{margin:2px 0 0;font-size:30px;font-weight:700;line-height:1.2}
+.tile .s{margin:2px 0 0;font-size:13px;color:var(--text-secondary)}
+section.q{background:var(--surface-1);border:1px solid var(--ring);border-radius:16px;padding:24px 24px 20px;margin-top:20px}
+.q .num{margin:0;font-size:13px;font-weight:700;color:var(--series-1)}
+.q h2{margin:4px 0 2px;font-size:19px;line-height:1.4}
+.q .meta{margin:0 0 14px;font-size:13px;color:var(--text-secondary)}
+.chart{position:relative}
+.chart svg{display:block;overflow:visible}
+.chart text{fill:var(--text-primary);font-size:13px}
+.chart text.sub{fill:var(--text-secondary);font-size:12px}
+.chart .hit{fill:transparent;cursor:default}
+.chart .hit:hover+.bar,.chart g.row:hover .bar{opacity:.85}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;padding:0;list-style:none;font-size:13px;color:var(--text-secondary)}
+.legend span{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.analysis{margin:16px 0 0;padding:14px 16px;border-left:3px solid var(--series-1);background:color-mix(in srgb,var(--series-1) 7%,transparent);border-radius:0 10px 10px 0}
+.analysis p{margin:0}
+.analysis p+p{margin-top:6px}
+details{margin-top:12px;font-size:14px}
+summary{cursor:pointer;color:var(--text-secondary)}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:left}
+td.n,th.n{text-align:right}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.theme{border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+.theme h3{margin:0;font-size:15px}
+.theme .cnt{margin:2px 0 8px;font-size:13px;color:var(--text-secondary)}
+.theme ul{margin:0;padding-left:18px;font-size:14px}
+.theme li+li{margin-top:4px}
+.seg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.seg .lab{font-size:13px;color:var(--text-secondary);margin-right:4px;min-width:64px}
+.seg button{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--ring);background:transparent;color:var(--text-primary);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+.heatwrap{overflow-x:auto;margin-top:6px}
+table.heat{border-collapse:separate;border-spacing:2px;width:100%;min-width:480px}
+table.heat th{font-size:13px;font-weight:600;border:0;padding:6px 8px;vertical-align:bottom}
+table.heat th small{display:block;font-weight:400;color:var(--text-secondary)}
+table.heat td{border:0;text-align:center;font-size:14px;padding:9px 6px;border-radius:4px;font-variant-numeric:tabular-nums;cursor:default}
+table.heat td.opt{text-align:left;background:transparent;font-size:13px;padding-left:0}
+.scale{display:flex;align-items:center;gap:2px;margin-top:10px;font-size:12px;color:var(--text-secondary)}
+.scale i{display:inline-block;width:28px;height:10px;border-radius:2px}
+.scale span{margin:0 6px}
+.insights{margin-top:28px}
+.insights h2{margin:0}
+.insights .meta{margin:0 0 12px;font-size:13px;color:var(--text-secondary)}
+.ins{display:grid;grid-template-columns:36px 1fr;gap:0 14px;background:var(--surface-1);border:1px solid var(--ring);border-radius:16px;padding:18px 20px;margin-top:10px}
+.ins .no{grid-row:span 4;width:34px;height:34px;border-radius:50%;color:#26304a;font:17px "Jua",sans-serif;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff 0 18%,transparent 40%),conic-gradient(from 200deg,#ff9ad5,#ffe98a,#8ff0ff,#b9a2ff,#ff9ad5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 4px 10px -4px rgba(38,48,74,.35)}
+.ins h3{margin:2px 0 8px;font-size:17px;line-height:1.45}
+.ins p{margin:0;font-size:14.5px}
+.ins p+p{margin-top:6px}
+.ins .tag{display:inline-block;min-width:38px;margin-right:8px;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:700;text-align:center;border:1px solid var(--ring);color:var(--text-secondary)}
+.ins .tag.do{background:var(--series-1);border-color:var(--series-1);color:#fff}
+.ins a{color:inherit;text-decoration-color:var(--axis)}
+.personas{margin-top:28px}
+.personas h2{margin:0}
+.personas>.meta{margin:0 0 12px;font-size:13px;color:var(--text-secondary)}
+.sharebar{display:flex;gap:2px;height:30px;margin:8px 0 6px}
+.sharebar div{border-radius:4px;cursor:default}
+.sharelab{display:flex;gap:2px;font-size:13px;margin-bottom:14px}
+.sharelab div{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-right:4px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.pcard{background:var(--surface-1);border:1px solid var(--ring);border-radius:16px;padding:18px 20px}
+.pcard .head{display:flex;align-items:center;gap:10px}
+.pcard .dot{width:12px;height:12px;border-radius:3px;flex:none}
+.pcard h3{margin:0;font-size:17px}
+.pcard .size{margin:2px 0 10px 22px;font-size:13px;color:var(--text-secondary)}
+.pcard dl{margin:0}
+.pcard dt{font-size:12px;font-weight:700;color:var(--text-secondary);margin-top:10px}
+.pcard dd{margin:2px 0 0;font-size:14.5px}
+.pcard ul{margin:2px 0 0;padding-left:18px;font-size:14.5px}
+.pcard li+li{margin-top:2px}
+
+/* ===== 디자인: 표지 ===== */
+main{padding-top:0}
+.hero{position:relative;margin:0 calc(50% - 50vw);padding:0 calc(50vw - 50%);overflow:hidden;color:var(--brand-ink);
+  background:linear-gradient(170deg,var(--sky1) 0%,var(--sky2) 78%)}
+.hero-in{position:relative;padding:28px 0 96px}
+.hero .toolbar{margin:0 0 30px}
+.hero .eyebrow{display:inline-block;margin:0;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,.78);color:#26304a;font-size:14px;box-shadow:0 4px 14px -8px rgba(38,48,74,.4)}
+.hero h1{margin:14px 0 6px;font-size:clamp(40px,7.5vw,68px);line-height:1.08;color:var(--brand-ink)}
+.hero h1 span{display:block;font-size:.5em;margin-top:8px;opacity:.85}
+.hero .tagline{margin:0 0 14px;font:18px/1.5 "Jua",sans-serif;opacity:.8}
+.hero .lead{max-width:560px;color:var(--brand-ink);opacity:.85}
+.bubbles{position:absolute;inset:0;pointer-events:none}
+.bub{position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,.25) 14%,transparent 30%),
+    radial-gradient(circle,transparent 58%,rgba(255,255,255,.15) 72%,rgba(255,255,255,.6) 97%),
+    conic-gradient(from var(--r,0deg),rgba(255,154,213,.45),rgba(255,233,138,.45),rgba(143,240,255,.45),rgba(185,162,255,.45),rgba(255,154,213,.45));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);animation:float 9s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-14px) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.bub{animation:none}}
+.pdf-btn{background:#26304a;border-color:#26304a;color:#fff;box-shadow:0 8px 18px -8px rgba(31,42,74,.6)}
+.toolbar{margin:0;flex-wrap:wrap;gap:8px}
+a.pdf-btn{text-decoration:none}
+
+/* 숫자 카드가 표지 위로 살짝 올라오게 */
+.tiles{position:relative;margin-top:-62px}
+.tile{position:relative;overflow:hidden;border:0;box-shadow:0 10px 30px -18px rgba(38,48,74,.45),0 0 0 1px var(--ring);padding:18px 18px 16px}
+.tile::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--tc,var(--series-1))}
+.tile:nth-child(1){--tc:#257de0}.tile:nth-child(2){--tc:#ff7eb0}.tile:nth-child(3){--tc:#00b894}.tile:nth-child(4){--tc:#ffd23f}
+.tile .v{font-size:36px;color:var(--brand-ink)}
+.note{border:1px dashed rgba(107,74,0,.35)}
+
+/* 목차 */
+.toc{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;margin:20px calc(50% - 50vw) 0;padding:10px calc(50vw - 50%);
+  background:color-mix(in srgb,var(--page) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--ring);scrollbar-width:none}
+.toc a{flex:none;font-size:14px;padding:6px 14px;border-radius:999px;color:var(--text-primary);text-decoration:none;background:var(--surface-1);box-shadow:0 0 0 1px var(--ring)}
+.toc a:hover{box-shadow:0 0 0 1px var(--series-1);color:var(--series-1)}
+html{scroll-behavior:smooth;scroll-padding-top:64px;overflow-x:clip}
+body{overflow-x:clip}
+
+/* 장 제목 */
+.chap{display:flex;align-items:flex-end;gap:14px;margin:52px 0 6px}
+.chap .no{font-size:44px;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--series-1)}
+.chap h2{margin:0;font-size:26px;color:var(--brand-ink)}
+.chap-sub{margin:0 0 14px;font-size:14px;color:var(--text-secondary)}
+.insights,.personas{margin-top:0}
+
+/* 카드 공통 */
+section.q,.ins,.pcard{border:0;box-shadow:0 8px 28px -20px rgba(38,48,74,.5),0 0 0 1px var(--ring);transition:box-shadow .2s}
+section.q:hover,.ins:hover,.pcard:hover{box-shadow:0 14px 34px -18px rgba(38,48,74,.55),0 0 0 1px var(--ring)}
+.q .num{display:inline-block;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--series-1) 12%,transparent);font-size:12.5px}
+.q h2{font-size:21px;color:var(--brand-ink)}
+.analysis{border-left:0;border-radius:12px;position:relative;padding-left:44px;background:color-mix(in srgb,var(--series-1) 6%,var(--surface-1))}
+.analysis::before{content:"분석";position:absolute;left:13px;top:15px;font:12px "Jua",sans-serif;color:var(--series-1);writing-mode:vertical-rl;letter-spacing:.15em}
+.pcard{position:relative;overflow:hidden;padding-top:22px}
+.pcard::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--pc)}
+.pcard h3{font-size:19px;color:var(--brand-ink)}
+.ins h3{font-size:18px;color:var(--brand-ink)}
+.ins .tag.do{background:#26304a;border-color:#26304a}
+.sharebar{height:36px}
+.sharebar div{border-radius:6px}
+footer{text-align:center;padding-top:20px;border-top:1px solid var(--ring)}
+footer .sig{display:block;margin-bottom:6px;font:18px "Jua",sans-serif;color:var(--brand-ink)}
+#tip{position:fixed;pointer-events:none;z-index:9;max-width:260px;padding:8px 10px;border-radius:8px;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--ring);box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13px;line-height:1.45;opacity:0;transition:opacity .1s}
+#tip b{display:block}
+footer{margin-top:32px;font-size:13px;color:var(--text-secondary)}
+@media (max-width:560px){section.q{padding:18px 16px}}
+.toolbar{display:flex;justify-content:flex-end;margin:-24px 0 12px}
+.pdf-btn{text-decoration:none;font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid var(--series-1);background:var(--series-1);color:#fff;cursor:pointer}
+.pdf-btn:hover{filter:brightness(1.08)}
+.pdf-btn:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px}
+@page{size:A4 portrait;margin:14mm 12mm}
+@media print{
+  .toc{display:none !important}
+  .hero{margin:0;padding:0 20px;border-radius:14px}
+  .hero-in{padding:18px 0 70px}
+  html,body{overflow:visible}
+  .hero .toolbar{display:none}
+  .bub{animation:none}
+  .chap{margin:0 0 4px;break-after:avoid;page-break-after:avoid}
+  .chap:not(.first){break-before:page;page-break-before:always}
+  .chap-sub{break-after:avoid}
+  .insights .chap{margin-top:22px}
+  section.q,.ins,.pcard,.tile{box-shadow:0 0 0 1px #e1e6ee !important}
+  .viz-root{background:#fff !important;min-height:0}
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print,#tip,.toolbar,details>summary{display:none !important}
+  main{max-width:none;padding:0}
+  body{font-size:12.5px}
+  h1{font-size:24px}
+  section.q,.ins,.pcard,.tile,.theme,.note{box-shadow:none}
+  /* 그래프·카드는 한 덩어리로: 페이지 중간에서 자르지 않음 */
+  .chart,.chart svg,.analysis,.ins,.pcard,.tile,.theme,.heatwrap,table.heat,table.heat tr,.sharebar,.sharelab,.legend{break-inside:avoid;page-break-inside:avoid}
+  section.q{break-inside:avoid;page-break-inside:avoid}
+  #q10{break-inside:auto;page-break-inside:auto;break-before:page;page-break-before:always}
+  section.q{margin-top:12px;padding:16px 18px 14px}
+  .analysis{margin-top:10px;padding:10px 14px 10px 40px}
+  .analysis::before{left:11px;top:11px}
+  .ins,.pcard{padding:14px 16px}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .q .num,.q h2,.q .meta,.insights h2,.personas h2,.personas>.meta,.seg{break-after:avoid;page-break-after:avoid}
+  .chart svg{width:100% !important;height:auto !important;max-width:100%}
+  .heatwrap{overflow:visible}
+  table.heat{min-width:0}
+  .seg button{border-color:#c2c2c2}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body class="viz-root">
+<main>
+<header class="hero">
+<div class="bubbles" aria-hidden="true"><span class="bub" style="left:8%;top:18%;width:120px;height:120px;--r:0deg;animation-delay:-0.0s"></span><span class="bub" style="left:78%;top:8%;width:170px;height:170px;--r:50deg;animation-delay:-1.3s"></span><span class="bub" style="left:88%;top:58%;width:90px;height:90px;--r:100deg;animation-delay:-2.6s"></span><span class="bub" style="left:64%;top:62%;width:56px;height:56px;--r:150deg;animation-delay:-3.9s"></span><span class="bub" style="left:28%;top:70%;width:70px;height:70px;--r:200deg;animation-delay:-5.2s"></span><span class="bub" style="left:46%;top:12%;width:42px;height:42px;--r:250deg;animation-delay:-6.5s"></span><span class="bub" style="left:94%;top:20%;width:46px;height:46px;--r:300deg;animation-delay:-7.8s"></span></div>
+<div class="hero-in">
+<div class="toolbar no-print"><a class="pdf-btn dl-btn" id="docxBtn" href="report.docx" download="report.docx" aria-label="Word로 받기 (report.docx)"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1.5" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 5.5l1.2 5 1.8-4.4 1.8 4.4 1.2-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Word로 받기</a><a class="pdf-btn dl-btn" id="xlsxBtn" href="report.xlsx" download="report.xlsx" aria-label="Excel로 받기 (report.xlsx)"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1.5" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 5.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Excel로 받기</a><button type="button" class="pdf-btn" id="pdfBtn" aria-label="PDF로 저장 (인쇄 화면이 열립니다)"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 12.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>PDF로 저장</button></div>
+<p class="eyebrow">의견 설문 리포트 · 2026.12.16</p>
+<h1>쿨스팟 비긴즈<span>의견 설문 결과</span></h1>
+<p class="tagline">지나치던 제주를 다시 비추는 아카이브</p>
+<p class="lead">"쿨스팟 비긴즈 의견 설문지"에 들어온 응답 50건을 문항별로 정리했습니다. 문항마다 그래프와 간단한 분석을 함께 실었습니다.</p>
+</div>
+</header>
+
+<div class="tiles">
+  <div class="tile"><p class="k">응답 수</p><p class="v">50건</p><p class="s">2026년 12월 16일 수집</p></div>
+  <div class="tile"><p class="k">비눗방울 고르기 방식에 긍정</p><p class="v">80%</p><p class="s">'매우 흥미롭다' + '흥미롭다' 40명</p></div>
+  <div class="tile"><p class="k">다섯 곳 중 한 곳 이상 가 봄</p><p class="v">72%</p><p class="s">36명 · 한 곳도 안 가 봄 14명</p></div>
+  <div class="tile"><p class="k">자유 의견을 남긴 사람</p><p class="v">64%</p><p class="s">32명</p></div>
+</div>
+<p class="note"><strong>가상 응답 데이터 안내:</strong> 이 리포트의 응답 50건은 실제 응답자가 아니라 Apps Script로 만든 가상 여행자 응답입니다. 분석 연습용 자료이니 실제 설문 결과로 인용하지 말아 주세요.</p>
+<nav class="toc no-print" aria-label="목차"><a href="#insights">핵심 인사이트</a><a href="#personas">응답자 그룹</a><a href="#q1">문항별 결과</a><a href="#groups">유형별 비교</a><a href="#q10">자유 의견</a></nav>
+
+<section class="insights" id="insights" aria-labelledby="insH">
+  <div class="chap first"><span class="no">01</span><h2 id="insH">핵심 인사이트 5가지</h2></div>
+  <p class="meta">아래 문항별 결과에서 뽑은 내용입니다 · 숫자는 모두 docs/설문결과.xlsx에서 다시 세어 확인했습니다 · 가상 응답 데이터 기준입니다</p>
+  <div class="ins"><div class="no">1</div>
+    <h3>장소를 더 늘려 달라는 요청이 가장 많았습니다.</h3>
+    <p><span class="tag">근거</span>Q9 '원도심 밖 다른 지역의 장소' 24명(48%)으로 1위, Q8 '다른 장소도 더 찾아본다' 19명(38%)으로 1위, Q10 '더 많은 장소' 의견 7건으로 1위입니다.</p>
+    <p><span class="tag do">반영</span>다섯 곳 다음에 넣을 장소 후보를 미리 정해 두고, 카드 끝에 '다른 쿨스팟 보기'를 넣어 다음 장소로 이어지게 하면 좋겠습니다.</p>
+    <p class="meta" style="margin:6px 0 0">관련 그래프: <a href="#q9">Q9</a> · <a href="#q8">Q8</a> · <a href="#q10">Q10</a></p>
+  </div>
+  <div class="ins"><div class="no">2</div>
+    <h3>비눗방울 고르기와 건조한 에세이는 지금 방식 그대로 유지해도 좋습니다.</h3>
+    <p><span class="tag">근거</span>Q5 긍정 40명(80%), Q4 '비눗방울 놀이' 16명(32%)·'에세이의 글맛' 11명(22%)으로 1·2위, Q7 '지금처럼'과 '상관없다'를 합해 33명(66%)이고 '더 길게'는 3명(6%)입니다.</p>
+    <p><span class="tag do">반영</span>비눗방울 고르기를 첫 화면의 중심 경험으로 두고, 에세이는 지금처럼 4~8줄 길이를 지키면 좋겠습니다.</p>
+    <p class="meta" style="margin:6px 0 0">관련 그래프: <a href="#q5">Q5</a> · <a href="#q4">Q4</a> · <a href="#q7">Q7</a></p>
+  </div>
+  <div class="ins"><div class="no">3</div>
+    <h3>'제주에 사는 사람의 시선'이라는 기획 의도가 아직 잘 전달되지 않습니다.</h3>
+    <p><span class="tag">근거</span>Q4에서 이 보기를 고른 응답자는 50명 중 3명(6%)이고, 여행객 26명 중에서는 0명입니다. 반면 Q10에는 '동네 사람이 가는 곳이라 믿음이 간다'는 의견이 2건 있었습니다.</p>
+    <p><span class="tag do">반영</span>장소 카드마다 '내가 이곳을 고른 이유'를 한 줄 넣어, 사는 사람이 고른 장소라는 점이 자연스럽게 보이게 하면 좋겠습니다.</p>
+    <p class="meta" style="margin:6px 0 0">관련 그래프: <a href="#q4">Q4</a> · <a href="#groups">유형별 비교</a> · <a href="#q10">Q10</a></p>
+  </div>
+  <div class="ins"><div class="no">4</div>
+    <h3>도민과 여행자가 이 서비스에서 기대하는 것이 다릅니다.</h3>
+    <p><span class="tag">근거</span>Q8에서 도민·이주민은 10명 중 8명이 '다음에 지나갈 때 한 번 더 돌아본다'를, 여행객은 26명 중 13명(50%)이 '다른 장소도 더 찾아본다'를 골랐습니다. Q6에서 도민·이주민은 '계절·시간대별 추천'(4명, 40%), 여행객은 '지금의 모습을 담은 사진'(7명, 27%)이 가장 많았습니다.</p>
+    <p><span class="tag do">반영</span>카드에 도민을 위한 '계절·시간대 이야기'와 여행자를 위한 '지금 사진'을 함께 담아, 두 사람 모두 자기에게 필요한 내용을 찾게 하면 좋겠습니다.</p>
+    <p class="meta" style="margin:6px 0 0">관련 그래프: <a href="#groups">유형별 비교</a> · <a href="#q6">Q6</a> · <a href="#q8">Q8</a></p>
+  </div>
+  <div class="ins"><div class="no">5</div>
+    <h3>직접 찾아가고 알리는 데 필요한 장치가 부족합니다.</h3>
+    <p><span class="tag">근거</span>Q10에 유모차·주차·버스 등 가는 법을 묻는 의견이 6건, 외국어 설명 요청이 4건 있었습니다. Q3에서 다섯 곳 중 한 곳도 안 가 본 응답자가 14명(28%)이고, Q8 '지인에게 링크를 공유한다'는 5명(10%)이며 모두 20대였습니다.</p>
+    <p><span class="tag do">반영</span>카드마다 '가는 법' 한 줄(버스·주차·유모차 가능 여부)과 공유 버튼을 넣고, 영어 안내는 다음 단계에서 검토하면 좋겠습니다.</p>
+    <p class="meta" style="margin:6px 0 0">관련 그래프: <a href="#q10">Q10</a> · <a href="#q3">Q3</a> · <a href="#q8">Q8</a></p>
+  </div>
+</section>
+
+<section class="personas" id="personas" aria-labelledby="perH">
+  <div class="chap"><span class="no">02</span><h2 id="perH">응답자 그룹 4가지</h2></div>
+  <p class="meta">답이 비슷한 사람끼리 묶었습니다. 제주와의 관계, 연령대, 가 본 장소 수, Q4·Q6~Q9 답, 자유 의견을 쓴 언어를 기준으로, 서로 다른 답이 적을수록 가까운 사람으로 봤습니다. 그룹 사이 경계가 아주 뚜렷하지는 않으니 대표적인 경향으로 봐 주세요. '가장 큰 불편'은 설문에 직접 묻는 문항이 없어서 Q10 자유 의견과 Q6 답에서 읽어 냈습니다.</p>
+  <div class="sharebar" id="sharebar" role="img" aria-label="그룹별 비율: 더 둘러보고 싶은 젊은 여행자 22명 44%, 동네를 다시 보는 도민·이주민 12명 24%, 제주가 낯선 예비 방문자 8명 16%, 사진과 코스를 찾는 여행자 8명 16%">
+    <div style="flex:22;background:var(--g1)" data-tip="더 둘러보고 싶은 젊은 여행자|50명 중 22명 (44%)"></div>
+    <div style="flex:12;background:var(--g2)" data-tip="동네를 다시 보는 도민·이주민|50명 중 12명 (24%)"></div>
+    <div style="flex:8;background:var(--g3)" data-tip="제주가 낯선 예비 방문자|50명 중 8명 (16%)"></div>
+    <div style="flex:8;background:var(--g4)" data-tip="사진과 코스를 찾는 여행자|50명 중 8명 (16%)"></div>
+  </div>
+  <div class="sharelab">
+    <div style="flex:22">44%</div>
+    <div style="flex:12">24%</div>
+    <div style="flex:8">16%</div>
+    <div style="flex:8">16%</div>
+  </div>
+  <div class="pgrid">
+    <article class="pcard" style="--pc:var(--g1)"><div class="head"><span class="dot" style="background:var(--g1)"></span><h3>더 둘러보고 싶은 젊은 여행자</h3></div>
+      <p class="size">22명 · 전체의 44%</p>
+      <dl><dt>주요 특징</dt><dd><ul><li>여행객·장기 체류자가 21명, 20대가 13명입니다.</li><li>끌리는 점은 '비눗방울 놀이'(13명, 59%), 하고 싶은 행동은 '다른 장소도 더 찾아본다'(15명, 68%)가 가장 많습니다.</li><li>에세이 말투로 '부드러운 존댓말'을 고른 사람이 8명(36%)으로, 네 그룹 중 가장 많습니다.</li></ul></dd>
+      <dt>가장 큰 불편</dt><dd>다섯 곳만으로는 하루 일정을 짜기 어렵습니다. Q10에 '앉아 쉴 수 있는 곳'(3건), '근처 카페·밥집'(2건), '유모차로 갈 수 있는지'(2건) 같은 주변 정보 요청이 많았습니다.</dd>
+      <dt>가장 원하는 것</dt><dd>'원도심 밖 다른 지역의 장소'(15명, 68%)와 '근처에서 함께 둘러볼 곳'(8명, 36%)</dd></dl></article>
+    <article class="pcard" style="--pc:var(--g2)"><div class="head"><span class="dot" style="background:var(--g2)"></span><h3>동네를 다시 보는 도민·이주민</h3></div>
+      <p class="size">12명 · 전체의 24%</p>
+      <dl><dt>주요 특징</dt><dd><ul><li>도민·이주민이 9명이고, 모두 30대 이상입니다. 12명 중 9명이 다섯 곳 중 세 곳 이상을 가 봤습니다.</li><li>끌리는 점은 '짧고 건조한 에세이의 글맛'(8명, 67%), 하고 싶은 행동은 '다음에 지나갈 때 한 번 더 돌아본다'(10명, 83%)가 가장 많습니다.</li></ul></dd>
+      <dt>가장 큰 불편</dt><dd>이미 익숙한 장소라 새로 알 거리가 더 필요합니다. Q10에 '원도심 다른 골목도 소개해 달라'(3건), '예전 사진이 있으면 좋겠다'(2건)는 의견이 있었습니다.</dd>
+      <dt>가장 원하는 것</dt><dd>'예전 사진과 지금 사진 비교'(8명, 67%)와 '내가 아는 쿨스팟을 제보하는 기능'(7명, 58%)</dd></dl></article>
+    <article class="pcard" style="--pc:var(--g3)"><div class="head"><span class="dot" style="background:var(--g3)"></span><h3>제주가 낯선 예비 방문자</h3></div>
+      <p class="size">8명 · 전체의 16%</p>
+      <dl><dt>주요 특징</dt><dd><ul><li>제주에 가 본 적 없는 사람과 한 달 살기 중인 사람이 7명이고, 8명 중 5명은 다섯 곳 중 한 곳도 가 보지 않았습니다.</li><li>끌리는 점은 '몰랐던 이야기를 알게 되는 것'(4명, 50%), 하고 싶은 행동은 '그 장소에 직접 가 본다'(6명, 75%)가 가장 많습니다.</li><li>에세이 말투는 '상관없다'가 6명(75%)입니다.</li></ul></dd>
+      <dt>가장 큰 불편</dt><dd>처음 가는 곳이라 찾아가는 방법과 언어가 걸림돌입니다. 장소 카드에서 '가는 법과 지도'를 가장 보고 싶어 했고(3명), Q10에 주차·유모차·영어 안내를 묻는 의견이 4건 있었습니다.</dd>
+      <dt>가장 원하는 것</dt><dd>'글을 읽어 주는 음성 낭독'(6명, 75%)</dd></dl></article>
+    <article class="pcard" style="--pc:var(--g4)"><div class="head"><span class="dot" style="background:var(--g4)"></span><h3>사진과 코스를 찾는 여행자</h3></div>
+      <p class="size">8명 · 전체의 16%</p>
+      <dl><dt>주요 특징</dt><dd><ul><li>여행으로 방문한 사람이 7명이고, 8명 중 7명이 다섯 곳 중 한두 곳을 가 봤습니다.</li><li>장소 카드에서 '지금의 모습을 담은 사진'(5명, 63%), 끌리는 점에서 '흐린 사진이 선명해지는 순간'(4명, 50%)을 가장 많이 골랐습니다.</li><li>'지인에게 링크를 공유한다'를 고른 3명이 이 그룹에 있습니다(전체 공유 응답 5명 중 3명).</li></ul></dd>
+      <dt>가장 큰 불편</dt><dd>장소가 낱개로 흩어져 있어 동선을 짜기 어렵습니다. Q10에 '데이트 코스로 묶어 달라'(2건), 버스·주차 정보 요청(2건)이 있었습니다.</dd>
+      <dt>가장 원하는 것</dt><dd>'계절별·주제별로 묶은 코스'(5명, 63%)</dd></dl></article>
+  </div>
+</section>
+
+<div class="chap"><span class="no">03</span><h2>문항별 결과</h2></div>
+<p class="chap-sub">Q1부터 Q9까지, 문항마다 그래프와 분석을 실었습니다. 막대에 마우스를 올리면 인원과 비율이 나옵니다.</p>
+<div id="sections"></div>
+
+<div class="chap"><span class="no">04</span><h2>더 들여다보기</h2></div>
+<p class="chap-sub">응답자 유형별 차이와 자유 의견을 모았습니다.</p>
+<section class="q" id="groups">
+  <p class="num">응답자 유형별 비교</p>
+  <h2>응답자 유형에 따라 답이 어떻게 달라졌나요?</h2>
+  <p class="meta">나누는 기준과 문항을 고르면 표가 바뀝니다 · 칸의 숫자는 그 유형 안에서 해당 보기를 고른 비율이며, 색이 진할수록 비율이 높습니다</p>
+  <div class="seg" id="segBy" role="group" aria-label="나누는 기준"><span class="lab">나누는 기준</span></div>
+  <div class="seg" id="segQ" role="group" aria-label="문항"><span class="lab">문항</span></div>
+  <div class="heatwrap"><table class="heat" id="heat"></table></div>
+  <div class="scale" id="scale"></div>
+  <div class="analysis" id="gAnalysis"></div>
+  <p class="meta" style="margin:10px 0 0">미방문(4명)과 50대 이상(5명)은 인원이 적어서 한두 명의 선택만으로도 비율이 크게 달라집니다. 이 두 유형의 비율은 참고 정도로만 봐 주세요.</p>
+</section>
+
+<section class="q" id="q10">
+  <p class="num">Q10 · 자유 의견</p>
+  <h2>쿨스팟으로 소개하고 싶은 장소와 이유, 고쳤으면 하는 점</h2>
+  <p class="meta">응답 32건 · 비슷한 내용끼리 여섯 묶음으로 나누었습니다 (의견 하나는 한 묶음에만 넣었습니다)</p>
+  <div class="chart" id="c10"></div>
+  <div class="analysis">
+    <p>'더 많은 장소'(7건)와 '가는 법·편의 정보'(6건)에 대한 의견이 가장 많았습니다. 유모차 이동, 주차, 버스처럼 직접 찾아갈 때 필요한 정보를 요청하는 의견이 여러 건 있었습니다.</p>
+    <p>"혼자 걷다가 앉아 쉴 수 있는 곳"을 알려 달라는 의견이 3건 있었는데, 기획서 7번의 '멍스팟' 아이디어와 연결해 볼 수 있습니다. 외국어 설명을 원하는 의견도 4건 있었습니다.</p>
+  </div>
+  <div class="themes" id="themes" style="margin-top:16px"></div>
+</section>
+
+<footer>
+  <span class="sig">쿨스팟 비긴즈</span>
+  자료: docs/설문결과.xlsx (구글폼 응답 내보내기, 50행) · 가상 응답 데이터 · 비율은 응답자 50명 기준이며 소수점 아래는 반올림했습니다.
+</footer>
+</main>
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script>
+const N = 50;
+const DATA = {"1": [["제주 도민 (태어났거나 오래 살았음)", 5], ["이주민 (1년 이상 거주)", 5], ["한 달 살기 등 장기 체류 중", 10], ["여행으로 방문한 적이 있음", 26], ["제주에 가 본 적 없음", 4]], "2": [["10대", 0], ["20대", 19], ["30대", 13], ["40대", 13], ["50대", 2], ["60대 이상", 3]], "3": [["관덕정", 22], ["향사당", 20], ["산지천", 20], ["용연계곡 정자", 16], ["어영공원", 17], ["한 곳도 가 보지 않았음", 14]], "4": [["몰랐던 이야기를 알게 되는 것", 9], ["제주에 사는 사람의 시선으로 고른 장소", 3], ["비눗방울을 골라 터뜨리는 놀이", 16], ["흐린 사진이 선명해지는 순간", 8], ["짧고 건조한 에세이의 글맛", 11], ["별로 끌리지 않음", 3]], "5": [["매우 흥미롭다", 20], ["흥미롭다", 20], ["보통이다", 1], ["별로다", 5], ["전혀 끌리지 않는다", 4]], "6": [["역사와 내력", 9], ["지금의 모습을 담은 사진", 10], ["가는 법과 지도", 7], ["근처에서 함께 둘러볼 곳", 10], ["직접 가 본 사람의 한마디", 8], ["계절·시간대별 추천", 6]], "7": [["지금처럼 4~8줄, 건조하고 간결한 반말(~다)", 17], ["더 짧게, 2~3줄", 6], ["더 길고 자세하게", 3], ["부드러운 존댓말", 8], ["상관없다", 16]], "8": [["그 장소에 직접 가 본다", 11], ["다음에 지나갈 때 한 번 더 돌아본다", 13], ["지인에게 링크를 공유한다", 5], ["다른 장소도 더 찾아본다", 19], ["특별히 하고 싶은 게 없다", 2]], "9": [["원도심 밖 다른 지역의 장소", 24], ["글을 읽어 주는 음성 낭독", 18], ["내가 아는 쿨스팟을 제보하는 기능", 12], ["다섯 곳을 한 장의 지도에서 보기", 12], ["계절별·주제별로 묶은 코스", 12], ["예전 사진과 지금 사진 비교", 16]]};
+const CROSS = {"도민·이주민": {"매우 흥미롭다": 5, "흥미롭다": 4, "전혀 끌리지 않는다": 1}, "장기 체류": {"매우 흥미롭다": 3, "흥미롭다": 4, "보통이다": 1, "별로다": 2}, "여행객": {"매우 흥미롭다": 11, "흥미롭다": 10, "별로다": 2, "전혀 끌리지 않는다": 3}, "미방문": {"매우 흥미롭다": 1, "흥미롭다": 2, "별로다": 1}};
+
+// 문항 설정: 그래프 종류, 정렬, 분석
+const QS = [
+  { id:1, title:'제주와 어떤 관계인가요?', type:'hbar', keep:true, meta:'한 개 선택 · 50명',
+    analysis:['여행으로 방문한 적이 있는 응답자가 26명(52%)으로 가장 많았고, 한 달 살기 등 장기 체류 중인 응답자가 10명(20%)이었습니다.',
+              '기획의 주 대상인 도민·이주민은 합해서 10명(20%)입니다. 응답자 중 여행자 비중이 높다는 점을 참고해서 결과를 보시면 좋겠습니다.'] },
+  { id:2, title:'연령대를 알려 주세요.', type:'column', keep:true, meta:'한 개 선택 · 50명',
+    analysis:['20대가 19명(38%)으로 가장 많았고, 30대와 40대가 각각 13명(26%)이었습니다. 20~40대가 전체의 90%입니다.',
+              '50대 이상은 5명(10%)이었고 10대 응답은 없었습니다. 이 연령대의 의견은 이번 결과에 거의 담기지 않았습니다.'] },
+  { id:3, title:'아래 장소 중 가 본 적 있는 곳을 모두 골라 주세요.', type:'hbar', sortLastKeep:'한 곳도 가 보지 않았음', multi:true, meta:'여러 개 선택 · 막대는 응답자 50명 중 그 장소를 고른 비율',
+    analysis:['가 본 사람이 가장 많은 곳은 관덕정(22명, 44%)이고, 가장 적은 곳은 용연계곡 정자(16명, 32%)였습니다. 다섯 곳 사이의 차이는 크지 않았습니다.',
+              '다섯 곳 중 한 곳도 가 보지 않은 응답자는 14명(28%)이었습니다. 처음 접하는 분들을 위해 장소 카드에 기본 정보를 담아 두면 도움이 될 것 같습니다.'] },
+  { id:4, title:'"매일 지나치던 곳이 알고 보면 역사와 이야기를 품고 있다"는 소개에서 가장 끌리는 점은?', type:'hbar', sortLastKeep:'별로 끌리지 않음', meta:'한 개 선택 · 50명 (제목에는 "최대 2개"라고 되어 있지만, 폼에서는 하나만 고를 수 있었습니다)',
+    analysis:['\'비눗방울을 골라 터뜨리는 놀이\'를 고른 응답자가 16명(32%)으로 가장 많았고, \'짧고 건조한 에세이의 글맛\'이 11명(22%)으로 뒤를 이었습니다.',
+              '\'제주에 사는 사람의 시선으로 고른 장소\'를 고른 응답자는 3명(6%)이었습니다. 기획에서 중요하게 생각한 부분인 만큼, 소개 문구에서 이 점을 조금 더 드러내 보는 것도 방법입니다.'] },
+  { id:5, title:'장소 이름을 숨기고 글귀만 보고 비눗방울을 고르는 방식은 어떨 것 같나요?', type:'diverging', meta:'한 개 선택 · 50명 · 위는 전체, 아래는 제주와의 관계별',
+    analysis:['\'매우 흥미롭다\'와 \'흥미롭다\'가 각각 20명으로, 긍정적인 응답이 40명(80%)이었습니다. \'별로다\'와 \'전혀 끌리지 않는다\'는 합해서 9명(18%)이었습니다.',
+              '도민·이주민 10명 중 9명이 긍정적으로 답했습니다. 여행객은 26명 중 21명(81%)이 긍정적이었고, \'전혀 끌리지 않는다\'는 응답도 3명 있었습니다.'] },
+  { id:6, title:'장소 카드에서 가장 보고 싶은 내용은?', type:'hbar', meta:'한 개 선택 · 50명 (제목에는 "최대 2개"라고 되어 있지만, 폼에서는 하나만 고를 수 있었습니다)',
+    analysis:['\'지금의 모습을 담은 사진\'과 \'근처에서 함께 둘러볼 곳\'이 각각 10명(20%)으로 가장 많았습니다. 가장 많은 항목과 가장 적은 항목의 차이가 4명으로, 응답이 고르게 나뉘었습니다.',
+              '보고 싶은 내용이 사람마다 다양한 편이라, 장소 카드에 사진, 내력, 주변 정보를 고르게 담는 방향을 생각해 볼 수 있습니다.'] },
+  { id:7, title:'장소마다 담는 짧은 에세이는 어떤 느낌이 좋을까요?', type:'hbar', keep:true, meta:'한 개 선택 · 50명',
+    analysis:['\'지금처럼 4~8줄, 건조하고 간결한 반말(~다)\'이 17명(34%)으로 가장 많았고, \'상관없다\'가 16명(32%)이었습니다. 지금의 에세이 스타일을 유지해도 괜찮아 보입니다.',
+              '\'더 길고 자세하게\'는 3명(6%), \'부드러운 존댓말\'은 8명(16%)이었습니다.'] },
+  { id:8, title:'이 아카이브를 보고 난 뒤 가장 하고 싶은 행동은?', type:'hbar', sortLastKeep:'특별히 하고 싶은 게 없다', meta:'한 개 선택 · 50명',
+    analysis:['\'다른 장소도 더 찾아본다\'가 19명(38%)으로 가장 많았고, \'다음에 지나갈 때 한 번 더 돌아본다\' 13명(26%), \'그 장소에 직접 가 본다\' 11명(22%) 순이었습니다.',
+              '\'지인에게 링크를 공유한다\'는 5명(10%)이었습니다. 더 많은 사람에게 알리고 싶다면 공유 버튼 같은 기능을 더해 볼 수 있습니다.'] },
+  { id:9, title:'앞으로 추가되면 좋겠다고 생각하는 것은?', type:'hbar', multi:true, meta:'여러 개 선택 (최대 3개) · 막대는 응답자 50명 중 그 항목을 고른 비율 · 한 사람이 평균 1.9개 선택',
+    analysis:['\'원도심 밖 다른 지역의 장소\'가 24명(48%)으로 가장 많았습니다. Q8에서 \'다른 장소도 더 찾아본다\'가 가장 많았던 것과도 비슷한 흐름입니다.',
+              '이어서 \'글을 읽어 주는 음성 낭독\' 18명(36%), \'예전 사진과 지금 사진 비교\' 16명(32%) 순이었고, 제보 기능, 지도, 코스는 각각 12명(24%)이었습니다.'] }
+];
+
+const DIV_ORDER = ['전혀 끌리지 않는다','별로다','보통이다','흥미롭다','매우 흥미롭다'];
+const DIV_COLOR = {'전혀 끌리지 않는다':'var(--neg-2)','별로다':'var(--neg-1)','보통이다':'var(--mid)','흥미롭다':'var(--pos-1)','매우 흥미롭다':'var(--pos-2)'};
+const DIV_INK = {'전혀 끌리지 않는다':'#fff','별로다':'var(--text-primary)','보통이다':'var(--text-primary)','흥미롭다':'var(--text-primary)','매우 흥미롭다':'#fff'};
+
+const THEMES = [
+  {t:'더 많은 장소', items:['혼자 걷다가 앉아 쉴 수 있는 곳을 더 알려 주면 좋겠어요. (3건)','도민 입장에서 반가운 기획이에요. 원도심 다른 골목도 소개해 주세요. (3건)','I visited Sanjicheon at night, it was beautiful. More hidden spots please.']},
+  {t:'가는 법·편의 정보', items:['유모차로 갈 수 있는지 알려 주면 가족 단위에 도움이 될 것 같아요. (3건)','관덕정이 그렇게 오래된 건물인 줄 몰랐어요. 주차 정보도 있으면 좋겠습니다. (2건)','Please add how to get there by bus. The bubble idea is cute!']},
+  {t:'몰랐던 이야기에 놀람', items:['매일 지나가던 관덕정 이야기를 새로 알게 됐어요. 예전 사진이 있으면 더 좋겠어요. (2건)','용연은 어릴 때부터 가던 곳인데 용연야범은 몰랐어요.','향사당 처마 밑에서 비 피한 적 있는데 그런 곳인 줄 몰랐네요.','아이와 어영공원 그네를 탔는데 요정상 이야기는 처음 알았어요. 아이용 짧은 설명이 있으면 좋겠어요.']},
+  {t:'코스·주변 정보', items:['탑동 방파제에서 해 질 녘에 앉아 있던 게 제일 기억에 남아요. 데이트 코스로 묶어 주면 좋겠어요. (2건)','근처 카페나 밥집도 같이 알려 주면 하루 코스가 될 것 같아요. (2건)','용연 구름다리 야경이 예뻤어요. 사진 찍기 좋은 시간대를 알려 주면 좋겠어요.']},
+  {t:'공감·감상', items:['관광지 말고 동네 사람이 가는 곳이라 믿음이 가요. (2건)','산지천 따라 걷다가 바다까지 가는 길이 좋았어요. (2건)','비눗방울 터뜨리는 게 귀여워요. 둘이 하나씩 골라 보는 재미가 있을 것 같아요.']},
+  {t:'외국어 설명', items:['영어나 중국어 설명이 있으면 좋겠어요. 사진이 예뻐요. (2건)','An English version would be really helpful. I loved the old-town vibe. (2건)']}
+];
+const THEME_COUNTS = [['더 많은 장소',7],['가는 법·편의 정보',6],['몰랐던 이야기에 놀람',5],['코스·주변 정보',5],['공감·감상',5],['외국어 설명',4]];
+
+let PRINT_W = 0; // 인쇄할 때는 A4 폭에 맞춰 그래프를 다시 그림
+const NS = 'http://www.w3.org/2000/svg';
+const pct = v => Math.round(v / N * 100);
+function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function txt(parent, x, y, s, cls, anchor){ const t = el('text', {x, y, 'text-anchor': anchor || 'start', 'dominant-baseline':'middle'}, parent); if (cls) t.setAttribute('class', cls); t.textContent = s; return t; }
+
+// 툴팁
+const tip = document.getElementById('tip');
+function showTip(e, head, body){ tip.innerHTML = '<b></b><span></span>'; tip.firstChild.textContent = head; tip.lastChild.textContent = body; tip.style.opacity = 1; moveTip(e); }
+function moveTip(e){ const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8); tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+function hideTip(){ tip.style.opacity = 0; }
+function bindTip(node, head, body){ node.addEventListener('mouseenter', e => showTip(e, head, body)); node.addEventListener('mousemove', moveTip); node.addEventListener('mouseleave', hideTip); node.setAttribute('tabindex','0'); node.setAttribute('aria-label', head + ', ' + body); node.addEventListener('focus', e => { const r = node.getBoundingClientRect(); showTip({clientX:r.right, clientY:r.top}, head, body); }); node.addEventListener('blur', hideTip); }
+
+// 막대 끝만 둥근 가로 막대 경로 (기준선 쪽은 각지게)
+function hbarPath(x, y, w, h, r){ r = Math.min(r, w, h / 2); if (w <= 0) return ''; return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`; }
+function vbarPath(x, y, w, h, r){ r = Math.min(r, h, w / 2); if (h <= 0) return ''; return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; }
+
+function orderRows(q){
+  let rows = DATA[q.id].slice();
+  if (q.keep) return rows;
+  const last = q.sortLastKeep ? rows.filter(r => r[0] === q.sortLastKeep) : [];
+  rows = rows.filter(r => r[0] !== q.sortLastKeep).sort((a, b) => b[1] - a[1]);
+  return rows.concat(last);
+}
+
+function drawHBar(box, rows, q){
+  const W = PRINT_W || Math.max(box.clientWidth || 760, 300);
+  const stacked = W < 560; // 좁은 화면: 보기 이름을 막대 위에 둔다
+  const labelW = stacked ? 0 : Math.min(290, Math.round(W * .44));
+  const barH = 18, top = 8, valueW = 92;
+  const rowH = stacked ? 50 : 34;
+  const H = top + rows.length * rowH + 4;
+  const svg = el('svg', {viewBox:`0 0 ${W} ${H}`, width:W, height:H, role:'img', 'aria-label': q.title + ' 가로 막대 그래프'}, box);
+  const x0 = stacked ? 0 : labelW;
+  const plotW = W - x0 - valueW;
+  const scaleMax = Math.max(...rows.map(r => r[1]), 1);
+  const maxChars = stacked ? Math.floor(W / 13) : Math.floor((labelW - 14) / 13);
+  if (!stacked) el('line', {x1:x0, x2:x0, y1:top - 4, y2:H - 2, stroke:'var(--axis)', 'stroke-width':1}, svg);
+  rows.forEach((r, i) => {
+    const y = top + i * rowH;
+    const by = stacked ? y + 22 : y + 2;
+    const g = el('g', {class:'row'}, svg);
+    const label = r[0].length > maxChars ? r[0].slice(0, maxChars - 1) + '…' : r[0];
+    const lt = stacked ? txt(g, 0, y + 8, label, '', 'start') : txt(g, labelW - 12, by + barH / 2, label, '', 'end');
+    if (label !== r[0]) { const tt = el('title', {}, lt); tt.textContent = r[0]; }
+    const w = r[1] / scaleMax * plotW;
+    if (stacked) el('line', {x1:0, x2:0, y1:by - 2, y2:by + barH + 2, stroke:'var(--axis)', 'stroke-width':1}, g);
+    el('path', {d: hbarPath(x0 + 1, by, w, barH, 4), fill:'var(--series-1)', class:'bar'}, g);
+    txt(g, x0 + w + 8, by + barH / 2, `${r[1]}명 · ${pct(r[1])}%`, '', 'start');
+    const hit = el('rect', {x:0, y: y - 4, width: W, height: rowH, class:'hit'}, g);
+    bindTip(hit, r[0], `${r[1]}명 (응답자 50명 중 ${pct(r[1])}%)`);
+  });
+}
+
+function drawColumn(box, rows, q){
+  const W = PRINT_W || Math.max(box.clientWidth || 760, 320), H = PRINT_W ? 200 : 250, left = 36, bottom = 34, top = 24, right = 8;
+  const svg = el('svg', {viewBox:`0 0 ${W} ${H}`, width:W, height:H, role:'img', 'aria-label': q.title + ' 세로 막대 그래프'}, box);
+  const plotH = H - top - bottom, plotW = W - left - right;
+  const max = 20, ticks = [0, 5, 10, 15, 20];
+  ticks.forEach(t => { const y = top + plotH - t / max * plotH; el('line', {x1:left, x2:W - right, y1:y, y2:y, stroke: t ? 'var(--grid)' : 'var(--axis)', 'stroke-width':1}, svg); txt(svg, left - 8, y, String(t), 'sub', 'end'); });
+  const slot = plotW / rows.length, bw = Math.min(56, slot * .56);
+  rows.forEach((r, i) => {
+    const cx = left + slot * i + slot / 2, h = r[1] / max * plotH, y = top + plotH - h;
+    const g = el('g', {class:'row'}, svg);
+    if (h > 0) el('path', {d: vbarPath(cx - bw / 2, y, bw, h, 4), fill:'var(--series-1)', class:'bar'}, g);
+    txt(g, cx, y - 12, `${r[1]}명`, '', 'middle');
+    txt(g, cx, H - bottom + 18, r[0], 'sub', 'middle');
+    const hit = el('rect', {x: cx - slot / 2, y: top - 10, width: slot, height: plotH + 10 + bottom, class:'hit'}, g);
+    bindTip(hit, r[0], `${r[1]}명 (${pct(r[1])}%)`);
+  });
+  txt(svg, left - 8, 8, '명', 'sub', 'end');
+}
+
+function drawDiverging(box){
+  const legend = document.createElement('ul'); legend.className = 'legend';
+  ['매우 흥미롭다','흥미롭다','보통이다','별로다','전혀 끌리지 않는다'].forEach(k => { const li = document.createElement('li'); li.innerHTML = '<span></span>'; li.firstChild.style.background = DIV_COLOR[k]; li.append(k); legend.appendChild(li); });
+  box.appendChild(legend);
+  const groups = [['전체 (50명)', Object.fromEntries(DATA[5])]].concat(
+    ['도민·이주민','장기 체류','여행객','미방문'].map(g => { const c = CROSS[g]; const n = Object.values(c).reduce((a, b) => a + b, 0); return [`${g} (${n}명)`, c]; }));
+  const W = PRINT_W || Math.max(box.clientWidth || 760, 320), labelW = Math.min(130, Math.round(W * .3)), rowH = 42, barH = 24, top = 22;
+  const H = top + groups.length * rowH;
+  const svg = el('svg', {viewBox:`0 0 ${W} ${H}`, width:W, height:H, role:'img', 'aria-label':'Q5 응답을 부정에서 긍정까지 나눈 막대 그래프'}, box);
+  const plotW = W - labelW - 78; // 오른쪽에 '긍정 00%' 자리를 남긴다
+  // 가장 긴 부정 쪽과 긍정 쪽 길이에 맞춰 0점 위치와 1%당 폭을 정한다
+  const sh = (c, k) => { const n = Object.values(c).reduce((a, b) => a + b, 0); return (c[k] || 0) / n * 100; };
+  const negMax = Math.max(...groups.map(([, c]) => sh(c, '별로다') + sh(c, '전혀 끌리지 않는다') + sh(c, '보통이다') / 2));
+  const posMax = Math.max(...groups.map(([, c]) => sh(c, '흥미롭다') + sh(c, '매우 흥미롭다') + sh(c, '보통이다') / 2));
+  const unit = plotW / (negMax + posMax);
+  const zeroX = labelW + negMax * unit;
+  el('line', {x1:zeroX, x2:zeroX, y1:4, y2:H, stroke:'var(--axis)', 'stroke-width':1}, svg);
+  txt(svg, zeroX - 8, 10, '← 부정', 'sub', 'end');
+  txt(svg, zeroX + 8, 10, '긍정 →', 'sub', 'start');
+  groups.forEach(([name, c], gi) => {
+    const n = Object.values(c).reduce((a, b) => a + b, 0);
+    const y = top + gi * rowH + (gi === 0 ? 0 : 8);
+    txt(svg, labelW - 12, y + barH / 2, name, gi === 0 ? '' : 'sub', 'end');
+    const share = k => (c[k] || 0) / n * 100;
+    // 보통은 가운데에 걸치고, 부정은 왼쪽, 긍정은 오른쪽으로 쌓는다
+    const mid = share('보통이다');
+    let xl = zeroX - mid * unit / 2;
+    ['별로다','전혀 끌리지 않는다'].forEach(k => { const w = share(k) * unit; if (!w) return; xl -= w; seg(k, xl, w); });
+    if (mid) seg('보통이다', zeroX - mid * unit / 2, mid * unit);
+    let xr = zeroX + mid * unit / 2;
+    ['흥미롭다','매우 흥미롭다'].forEach(k => { const w = share(k) * unit; if (!w) return; seg(k, xr, w); xr += w; });
+    function seg(k, x, w){
+      const g = el('g', {}, svg);
+      el('rect', {x: x + 1, y, width: Math.max(w - 2, 1), height: barH, rx: 3, fill: DIV_COLOR[k]}, g);
+      if (w > 34) { const t = txt(g, x + w / 2, y + barH / 2 + 1, Math.round(share(k)) + '%', '', 'middle'); t.style.fill = DIV_INK[k]; t.style.fontSize = '12px'; }
+      bindTip(g, `${name} · ${k}`, `${c[k]}명 (${Math.round(share(k))}%)`);
+    }
+    const pos = Math.round(share('매우 흥미롭다') + share('흥미롭다'));
+    txt(svg, xr + 8, y + barH / 2, `긍정 ${pos}%`, 'sub', 'start');
+  });
+}
+
+function addTable(sec, rows, extra){
+  const d = document.createElement('details');
+  d.innerHTML = '<summary>표로 보기</summary>';
+  const t = document.createElement('table');
+  t.innerHTML = '<thead><tr><th>보기</th><th class="n">응답 수</th><th class="n">비율</th></tr></thead>';
+  const tb = document.createElement('tbody');
+  rows.forEach(r => { const tr = document.createElement('tr'); tr.innerHTML = '<td></td><td class="n"></td><td class="n"></td>'; tr.children[0].textContent = r[0]; tr.children[1].textContent = r[1] + '명'; tr.children[2].textContent = pct(r[1]) + '%'; tb.appendChild(tr); });
+  t.appendChild(tb); d.appendChild(t);
+  if (extra) { const p = document.createElement('p'); p.style.cssText = 'margin:8px 0 0;color:var(--text-secondary)'; p.textContent = extra; d.appendChild(p); }
+  sec.appendChild(d);
+}
+
+const host = document.getElementById('sections');
+const DRAW = [];
+QS.forEach(q => {
+  const sec = document.createElement('section'); sec.className = 'q'; sec.id = 'q' + q.id;
+  sec.innerHTML = '<p class="num"></p><h2></h2><p class="meta"></p><div class="chart"></div><div class="analysis"></div>';
+  sec.querySelector('.num').textContent = 'Q' + q.id;
+  sec.querySelector('h2').textContent = q.title;
+  sec.querySelector('.meta').textContent = q.meta;
+  host.appendChild(sec);
+  const box = sec.querySelector('.chart');
+  const draw = () => { box.replaceChildren(); if (q.type === 'diverging') drawDiverging(box); else if (q.type === 'column') drawColumn(box, DATA[q.id], q); else drawHBar(box, orderRows(q), q); };
+  DRAW.push(draw); draw();
+  const an = sec.querySelector('.analysis');
+  q.analysis.forEach(s => { const p = document.createElement('p'); p.textContent = s; an.appendChild(p); });
+  addTable(sec, DATA[q.id], q.multi ? '여러 개를 고를 수 있는 문항이라 비율을 더하면 100%가 넘습니다.' : null);
+});
+
+// Q10 묶음 그래프와 의견 카드
+function drawQ10(){
+const c10 = document.getElementById('c10'); c10.replaceChildren();
+drawHBar(c10, THEME_COUNTS, {title:'Q10 자유 의견 묶음'});
+document.querySelectorAll('#c10 g.row').forEach((g, i) => {
+  const r = THEME_COUNTS[i]; const lbl = g.querySelectorAll('text')[1]; lbl.textContent = `${r[1]}건`;
+  const hit = g.querySelector('.hit'); const fresh = hit.cloneNode(); hit.replaceWith(fresh);
+  bindTip(fresh, r[0], `${r[1]}건 (자유 의견 32건 중 ${Math.round(r[1] / 32 * 100)}%)`);
+});
+}
+DRAW.push(drawQ10); drawQ10();
+let rt; let lastW = innerWidth; addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => DRAW.forEach(f => f()), 150); });
+const th = document.getElementById('themes');
+THEMES.forEach((t, i) => {
+  const d = document.createElement('div'); d.className = 'theme';
+  d.innerHTML = '<h3></h3><p class="cnt"></p><ul></ul>';
+  d.querySelector('h3').textContent = t.t;
+  d.querySelector('.cnt').textContent = THEME_COUNTS[i][1] + '건';
+  t.items.forEach(s => { const li = document.createElement('li'); li.textContent = s; d.querySelector('ul').appendChild(li); });
+  th.appendChild(d);
+});
+
+// ===== 응답자 유형별 비교 =====
+const RAW = [["여행으로 방문한 적이 있음", "50대", "비눗방울을 골라 터뜨리는 놀이", "근처에서 함께 둘러볼 곳", "부드러운 존댓말", "다른 장소도 더 찾아본다", ["계절별·주제별로 묶은 코스", "다섯 곳을 한 장의 지도에서 보기", "글을 읽어 주는 음성 낭독"]], ["이주민 (1년 이상 거주)", "20대", "몰랐던 이야기를 알게 되는 것", "근처에서 함께 둘러볼 곳", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "다른 장소도 더 찾아본다", ["원도심 밖 다른 지역의 장소"]], ["여행으로 방문한 적이 있음", "50대", "비눗방울을 골라 터뜨리는 놀이", "직접 가 본 사람의 한마디", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "다음에 지나갈 때 한 번 더 돌아본다", ["글을 읽어 주는 음성 낭독"]], ["여행으로 방문한 적이 있음", "20대", "짧고 건조한 에세이의 글맛", "지금의 모습을 담은 사진", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "지인에게 링크를 공유한다", ["글을 읽어 주는 음성 낭독"]], ["한 달 살기 등 장기 체류 중", "30대", "비눗방울을 골라 터뜨리는 놀이", "가는 법과 지도", "부드러운 존댓말", "그 장소에 직접 가 본다", ["글을 읽어 주는 음성 낭독", "원도심 밖 다른 지역의 장소", "다섯 곳을 한 장의 지도에서 보기"]], ["제주 도민 (태어났거나 오래 살았음)", "40대", "짧고 건조한 에세이의 글맛", "직접 가 본 사람의 한마디", "더 짧게, 2~3줄", "다음에 지나갈 때 한 번 더 돌아본다", ["예전 사진과 지금 사진 비교", "다섯 곳을 한 장의 지도에서 보기"]], ["여행으로 방문한 적이 있음", "20대", "비눗방울을 골라 터뜨리는 놀이", "직접 가 본 사람의 한마디", "부드러운 존댓말", "그 장소에 직접 가 본다", ["다섯 곳을 한 장의 지도에서 보기", "계절별·주제별로 묶은 코스", "글을 읽어 주는 음성 낭독"]], ["여행으로 방문한 적이 있음", "20대", "몰랐던 이야기를 알게 되는 것", "지금의 모습을 담은 사진", "부드러운 존댓말", "다른 장소도 더 찾아본다", ["원도심 밖 다른 지역의 장소"]], ["한 달 살기 등 장기 체류 중", "20대", "비눗방울을 골라 터뜨리는 놀이", "근처에서 함께 둘러볼 곳", "더 길고 자세하게", "그 장소에 직접 가 본다", ["계절별·주제별로 묶은 코스", "원도심 밖 다른 지역의 장소", "다섯 곳을 한 장의 지도에서 보기"]], ["여행으로 방문한 적이 있음", "20대", "흐린 사진이 선명해지는 순간", "근처에서 함께 둘러볼 곳", "상관없다", "다른 장소도 더 찾아본다", ["원도심 밖 다른 지역의 장소", "다섯 곳을 한 장의 지도에서 보기"]], ["제주에 가 본 적 없음", "40대", "몰랐던 이야기를 알게 되는 것", "가는 법과 지도", "더 짧게, 2~3줄", "다른 장소도 더 찾아본다", ["내가 아는 쿨스팟을 제보하는 기능"]], ["한 달 살기 등 장기 체류 중", "20대", "제주에 사는 사람의 시선으로 고른 장소", "근처에서 함께 둘러볼 곳", "상관없다", "지인에게 링크를 공유한다", ["원도심 밖 다른 지역의 장소"]], ["한 달 살기 등 장기 체류 중", "30대", "몰랐던 이야기를 알게 되는 것", "직접 가 본 사람의 한마디", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "그 장소에 직접 가 본다", ["예전 사진과 지금 사진 비교", "내가 아는 쿨스팟을 제보하는 기능"]], ["제주에 가 본 적 없음", "40대", "비눗방울을 골라 터뜨리는 놀이", "근처에서 함께 둘러볼 곳", "상관없다", "특별히 하고 싶은 게 없다", ["글을 읽어 주는 음성 낭독"]], ["제주에 가 본 적 없음", "20대", "별로 끌리지 않음", "역사와 내력", "상관없다", "그 장소에 직접 가 본다", ["계절별·주제별로 묶은 코스", "글을 읽어 주는 음성 낭독"]], ["여행으로 방문한 적이 있음", "40대", "별로 끌리지 않음", "지금의 모습을 담은 사진", "상관없다", "다른 장소도 더 찾아본다", ["글을 읽어 주는 음성 낭독", "다섯 곳을 한 장의 지도에서 보기", "계절별·주제별로 묶은 코스"]], ["제주에 가 본 적 없음", "30대", "몰랐던 이야기를 알게 되는 것", "계절·시간대별 추천", "상관없다", "그 장소에 직접 가 본다", ["글을 읽어 주는 음성 낭독", "계절별·주제별로 묶은 코스", "다섯 곳을 한 장의 지도에서 보기"]], ["한 달 살기 등 장기 체류 중", "30대", "비눗방울을 골라 터뜨리는 놀이", "지금의 모습을 담은 사진", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "다른 장소도 더 찾아본다", ["원도심 밖 다른 지역의 장소", "예전 사진과 지금 사진 비교"]], ["여행으로 방문한 적이 있음", "40대", "짧고 건조한 에세이의 글맛", "역사와 내력", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "특별히 하고 싶은 게 없다", ["내가 아는 쿨스팟을 제보하는 기능", "예전 사진과 지금 사진 비교", "원도심 밖 다른 지역의 장소"]], ["여행으로 방문한 적이 있음", "20대", "비눗방울을 골라 터뜨리는 놀이", "근처에서 함께 둘러볼 곳", "부드러운 존댓말", "다른 장소도 더 찾아본다", ["원도심 밖 다른 지역의 장소"]], ["여행으로 방문한 적이 있음", "20대", "흐린 사진이 선명해지는 순간", "역사와 내력", "상관없다", "다른 장소도 더 찾아본다", ["다섯 곳을 한 장의 지도에서 보기"]], ["한 달 살기 등 장기 체류 중", "40대", "제주에 사는 사람의 시선으로 고른 장소", "근처에서 함께 둘러볼 곳", "상관없다", "그 장소에 직접 가 본다", ["글을 읽어 주는 음성 낭독"]], ["여행으로 방문한 적이 있음", "30대", "짧고 건조한 에세이의 글맛", "역사와 내력", "부드러운 존댓말", "다른 장소도 더 찾아본다", ["글을 읽어 주는 음성 낭독", "예전 사진과 지금 사진 비교", "다섯 곳을 한 장의 지도에서 보기"]], ["여행으로 방문한 적이 있음", "20대", "비눗방울을 골라 터뜨리는 놀이", "계절·시간대별 추천", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "그 장소에 직접 가 본다", ["원도심 밖 다른 지역의 장소"]], ["여행으로 방문한 적이 있음", "30대", "비눗방울을 골라 터뜨리는 놀이", "역사와 내력", "상관없다", "다른 장소도 더 찾아본다", ["원도심 밖 다른 지역의 장소", "예전 사진과 지금 사진 비교"]], ["한 달 살기 등 장기 체류 중", "30대", "비눗방울을 골라 터뜨리는 놀이", "역사와 내력", "부드러운 존댓말", "다른 장소도 더 찾아본다", ["원도심 밖 다른 지역의 장소", "예전 사진과 지금 사진 비교"]], ["여행으로 방문한 적이 있음", "40대", "비눗방울을 골라 터뜨리는 놀이", "가는 법과 지도", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "다른 장소도 더 찾아본다", ["글을 읽어 주는 음성 낭독"]], ["여행으로 방문한 적이 있음", "20대", "흐린 사진이 선명해지는 순간", "지금의 모습을 담은 사진", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "지인에게 링크를 공유한다", ["계절별·주제별로 묶은 코스"]], ["여행으로 방문한 적이 있음", "30대", "비눗방울을 골라 터뜨리는 놀이", "가는 법과 지도", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "다른 장소도 더 찾아본다", ["내가 아는 쿨스팟을 제보하는 기능", "글을 읽어 주는 음성 낭독", "계절별·주제별로 묶은 코스"]], ["이주민 (1년 이상 거주)", "60대 이상", "별로 끌리지 않음", "계절·시간대별 추천", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "다른 장소도 더 찾아본다", ["원도심 밖 다른 지역의 장소", "내가 아는 쿨스팟을 제보하는 기능"]], ["여행으로 방문한 적이 있음", "40대", "흐린 사진이 선명해지는 순간", "근처에서 함께 둘러볼 곳", "부드러운 존댓말", "다른 장소도 더 찾아본다", ["내가 아는 쿨스팟을 제보하는 기능", "예전 사진과 지금 사진 비교", "원도심 밖 다른 지역의 장소"]], ["여행으로 방문한 적이 있음", "30대", "비눗방울을 골라 터뜨리는 놀이", "가는 법과 지도", "상관없다", "그 장소에 직접 가 본다", ["다섯 곳을 한 장의 지도에서 보기", "글을 읽어 주는 음성 낭독", "계절별·주제별로 묶은 코스"]], ["여행으로 방문한 적이 있음", "40대", "몰랐던 이야기를 알게 되는 것", "직접 가 본 사람의 한마디", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "다음에 지나갈 때 한 번 더 돌아본다", ["내가 아는 쿨스팟을 제보하는 기능", "원도심 밖 다른 지역의 장소"]], ["이주민 (1년 이상 거주)", "60대 이상", "짧고 건조한 에세이의 글맛", "계절·시간대별 추천", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "다음에 지나갈 때 한 번 더 돌아본다", ["예전 사진과 지금 사진 비교", "원도심 밖 다른 지역의 장소", "내가 아는 쿨스팟을 제보하는 기능"]], ["여행으로 방문한 적이 있음", "20대", "비눗방울을 골라 터뜨리는 놀이", "근처에서 함께 둘러볼 곳", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "지인에게 링크를 공유한다", ["글을 읽어 주는 음성 낭독", "다섯 곳을 한 장의 지도에서 보기", "내가 아는 쿨스팟을 제보하는 기능"]], ["한 달 살기 등 장기 체류 중", "20대", "흐린 사진이 선명해지는 순간", "지금의 모습을 담은 사진", "상관없다", "다른 장소도 더 찾아본다", ["원도심 밖 다른 지역의 장소"]], ["제주 도민 (태어났거나 오래 살았음)", "30대", "짧고 건조한 에세이의 글맛", "역사와 내력", "상관없다", "다음에 지나갈 때 한 번 더 돌아본다", ["내가 아는 쿨스팟을 제보하는 기능", "예전 사진과 지금 사진 비교"]], ["여행으로 방문한 적이 있음", "20대", "비눗방울을 골라 터뜨리는 놀이", "지금의 모습을 담은 사진", "상관없다", "다른 장소도 더 찾아본다", ["계절별·주제별로 묶은 코스", "예전 사진과 지금 사진 비교", "원도심 밖 다른 지역의 장소"]], ["여행으로 방문한 적이 있음", "40대", "흐린 사진이 선명해지는 순간", "가는 법과 지도", "더 짧게, 2~3줄", "다음에 지나갈 때 한 번 더 돌아본다", ["글을 읽어 주는 음성 낭독"]], ["여행으로 방문한 적이 있음", "30대", "짧고 건조한 에세이의 글맛", "지금의 모습을 담은 사진", "더 길고 자세하게", "다음에 지나갈 때 한 번 더 돌아본다", ["내가 아는 쿨스팟을 제보하는 기능", "예전 사진과 지금 사진 비교"]], ["여행으로 방문한 적이 있음", "20대", "몰랐던 이야기를 알게 되는 것", "직접 가 본 사람의 한마디", "상관없다", "다른 장소도 더 찾아본다", ["원도심 밖 다른 지역의 장소"]], ["한 달 살기 등 장기 체류 중", "20대", "흐린 사진이 선명해지는 순간", "지금의 모습을 담은 사진", "더 짧게, 2~3줄", "지인에게 링크를 공유한다", ["계절별·주제별로 묶은 코스"]], ["제주 도민 (태어났거나 오래 살았음)", "40대", "제주에 사는 사람의 시선으로 고른 장소", "계절·시간대별 추천", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "다음에 지나갈 때 한 번 더 돌아본다", ["원도심 밖 다른 지역의 장소"]], ["여행으로 방문한 적이 있음", "40대", "짧고 건조한 에세이의 글맛", "지금의 모습을 담은 사진", "상관없다", "그 장소에 직접 가 본다", ["계절별·주제별로 묶은 코스"]], ["한 달 살기 등 장기 체류 중", "20대", "몰랐던 이야기를 알게 되는 것", "가는 법과 지도", "상관없다", "그 장소에 직접 가 본다", ["글을 읽어 주는 음성 낭독"]], ["이주민 (1년 이상 거주)", "30대", "짧고 건조한 에세이의 글맛", "역사와 내력", "더 길고 자세하게", "다음에 지나갈 때 한 번 더 돌아본다", ["원도심 밖 다른 지역의 장소"]], ["여행으로 방문한 적이 있음", "20대", "흐린 사진이 선명해지는 순간", "역사와 내력", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "다음에 지나갈 때 한 번 더 돌아본다", ["예전 사진과 지금 사진 비교", "원도심 밖 다른 지역의 장소"]], ["제주 도민 (태어났거나 오래 살았음)", "60대 이상", "짧고 건조한 에세이의 글맛", "계절·시간대별 추천", "더 짧게, 2~3줄", "다음에 지나갈 때 한 번 더 돌아본다", ["내가 아는 쿨스팟을 제보하는 기능", "예전 사진과 지금 사진 비교", "원도심 밖 다른 지역의 장소"]], ["이주민 (1년 이상 거주)", "40대", "몰랐던 이야기를 알게 되는 것", "직접 가 본 사람의 한마디", "더 짧게, 2~3줄", "다음에 지나갈 때 한 번 더 돌아본다", ["예전 사진과 지금 사진 비교"]], ["제주 도민 (태어났거나 오래 살았음)", "30대", "짧고 건조한 에세이의 글맛", "직접 가 본 사람의 한마디", "지금처럼 4~8줄, 건조하고 간결한 반말(~다)", "다음에 지나갈 때 한 번 더 돌아본다", ["글을 읽어 주는 음성 낭독", "예전 사진과 지금 사진 비교", "원도심 밖 다른 지역의 장소"]]]; // [Q1 관계, Q2 연령대, Q4, Q6, Q7, Q8, Q9(여러 개)]
+const GROUPINGS = {
+  rel: { name:'제주와의 관계', order:['도민·이주민','장기 체류','여행객','미방문'],
+         of: r => /^(제주 도민|이주민)/.test(r[0]) ? '도민·이주민' : r[0].startsWith('한 달') ? '장기 체류' : r[0].startsWith('여행') ? '여행객' : '미방문' },
+  age: { name:'연령대', order:['20대','30대','40대','50대 이상'],
+         of: r => (r[1] === '50대' || r[1] === '60대 이상') ? '50대 이상' : r[1] }
+};
+const GQ = { 4:{col:2, short:'Q4 끌리는 점'}, 6:{col:3, short:'Q6 보고 싶은 내용'}, 7:{col:4, short:'Q7 에세이 느낌'}, 8:{col:5, short:'Q8 하고 싶은 행동'}, 9:{col:6, short:'Q9 추가 기능', multi:true} };
+const G_ANALYSIS = {
+  'rel-4':['여행객과 장기 체류자는 \'비눗방울을 골라 터뜨리는 놀이\'를 가장 많이 골랐습니다(각각 42%, 40%). 도민·이주민은 \'짧고 건조한 에세이의 글맛\'이 60%로 가장 높았고, 비눗방울 놀이를 고른 분은 없었습니다.','\'제주에 사는 사람의 시선으로 고른 장소\'는 여행객 26명 중에서는 한 명도 고르지 않았습니다.'],
+  'rel-6':['도민·이주민은 \'계절·시간대별 추천\'(40%), 여행객은 \'지금의 모습을 담은 사진\'(27%)을 가장 많이 골랐습니다.','장기 체류자는 \'지금의 모습을 담은 사진\'과 \'근처에서 함께 둘러볼 곳\'이 각각 30%였습니다.'],
+  'rel-7':['도민·이주민(50%)과 여행객(38%) 모두 \'지금처럼 건조하고 간결한 반말\'이 가장 많았고, 장기 체류자는 \'상관없다\'가 40%로 가장 많았습니다.','\'부드러운 존댓말\'은 여행객 6명, 장기 체류자 2명이 골랐고, 도민·이주민 중에는 없었습니다.'],
+  'rel-8':['도민·이주민은 10명 중 8명이 \'다음에 지나갈 때 한 번 더 돌아본다\'를 골랐습니다. 여행객은 \'다른 장소도 더 찾아본다\'가 50%였습니다.','장기 체류자는 \'그 장소에 직접 가 본다\'가 50%로 가장 많았습니다.'],
+  'rel-9':['도민·이주민(70%)과 장기 체류자(60%)는 \'원도심 밖 다른 지역의 장소\'를 가장 많이 원했습니다. 여행객은 이 항목과 \'음성 낭독\'이 각각 42%였습니다.','도민·이주민은 \'예전 사진과 지금 사진 비교\'도 60%로 높았습니다.'],
+  'age-4':['30대는 \'비눗방울 놀이\'(46%)를 가장 많이 골랐고, 20대는 \'비눗방울 놀이\'와 \'흐린 사진이 선명해지는 순간\'이 각각 32%였습니다.','\'짧고 건조한 에세이의 글맛\'은 30대(38%)와 50대 이상(40%)에서 상대적으로 높았고, 40대는 응답이 여러 보기에 고르게 나뉘었습니다.'],
+  'age-6':['20대는 \'지금의 모습을 담은 사진\'과 \'근처에서 함께 둘러볼 곳\'(각각 32%), 30대는 \'역사와 내력\'(38%)을 가장 많이 골랐습니다.','50대 이상은 5명 중 3명이 \'계절·시간대별 추천\'을 골랐습니다.'],
+  'age-7':['모든 연령대에서 \'지금처럼 건조하고 간결한 반말\'이나 \'상관없다\'를 고른 분이 많았습니다.','40대는 \'더 짧게, 2~3줄\'도 31%(4명)로 다른 연령대보다 높았습니다.'],
+  'age-8':['\'지인에게 링크를 공유한다\'는 20대에서만 나왔습니다(5명, 26%).','40대와 50대 이상은 \'다음에 지나갈 때 한 번 더 돌아본다\'가 가장 많았습니다(각각 38%, 60%).'],
+  'age-9':['20대는 \'원도심 밖 다른 지역의 장소\'(58%), 30대는 \'예전 사진과 지금 사진 비교\'(62%)를 가장 많이 골랐습니다.','40대는 \'글을 읽어 주는 음성 낭독\'(38%)이 가장 많았습니다.']
+};
+const HEAT = [ // [최소 비율, 배경, 글자색]  파란색 한 가지 색의 밝기 단계
+  [0,  'var(--h0)', 'var(--text-secondary)'], [1, 'var(--h1)', 'var(--text-primary)'], [20, 'var(--h2)', 'var(--text-primary)'],
+  [40, 'var(--h3)', 'var(--h3ink)'], [60, 'var(--h4)', 'var(--h4ink)']
+];
+const heatOf = p => { let h = HEAT[0]; HEAT.forEach(x => { if (p >= x[0]) h = x; }); return h; };
+let gBy = 'rel', gQ = 4;
+
+function groupTable(by, q){
+  const G = GROUPINGS[by], meta = GQ[q];
+  const n = Object.fromEntries(G.order.map(g => [g, 0]));
+  const cnt = {}; DATA[q].forEach(([o]) => cnt[o] = Object.fromEntries(G.order.map(g => [g, 0])));
+  RAW.forEach(r => { const g = G.of(r); n[g]++; const v = r[meta.col]; (Array.isArray(v) ? v : [v]).forEach(o => { if (cnt[o]) cnt[o][g]++; }); });
+  return { n, cnt, opts: DATA[q].map(([o]) => o) };
+}
+
+function drawGroups(){
+  const { n, cnt, opts } = groupTable(gBy, gQ), G = GROUPINGS[gBy];
+  const t = document.getElementById('heat'); t.replaceChildren();
+  const cap = document.createElement('caption'); cap.style.cssText = 'text-align:left;font-size:13px;color:var(--text-secondary);padding-bottom:4px';
+  cap.textContent = `${GQ[gQ].short} · ${G.name}별 비율`; t.appendChild(cap);
+  const hr = t.insertRow(); const th0 = document.createElement('th'); th0.textContent = '보기'; th0.style.textAlign = 'left'; hr.appendChild(th0);
+  G.order.forEach(g => { const th = document.createElement('th'); th.textContent = g; const sm = document.createElement('small'); sm.textContent = n[g] + '명'; th.appendChild(sm); hr.appendChild(th); });
+  opts.forEach(o => {
+    const tr = t.insertRow(); const td0 = tr.insertCell(); td0.className = 'opt'; td0.textContent = o;
+    G.order.forEach(g => {
+      const c = cnt[o][g], p = Math.round(c / n[g] * 100), h = heatOf(c ? Math.max(p, 1) : 0);
+      const td = tr.insertCell(); td.textContent = p + '%'; td.style.background = h[1]; td.style.color = h[2];
+      td.dataset.count = c; td.dataset.n = n[g];
+      bindTip(td, `${g} · ${o}`, `${n[g]}명 중 ${c}명 (${p}%)`);
+    });
+  });
+  const an = document.getElementById('gAnalysis'); an.replaceChildren();
+  (G_ANALYSIS[gBy + '-' + gQ] || []).forEach(s => { const p = document.createElement('p'); p.textContent = s; an.appendChild(p); });
+  if (GQ[gQ].multi) { const p = document.createElement('p'); p.style.color = 'var(--text-secondary)'; p.textContent = '여러 개를 고를 수 있는 문항이라 한 유형 안의 비율을 더하면 100%가 넘습니다.'; an.appendChild(p); }
+  document.querySelectorAll('#segBy button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === gBy));
+  document.querySelectorAll('#segQ button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v == gQ));
+}
+(function initGroups(){
+  const mk = (host, v, label, on) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = v; b.textContent = label; b.onclick = () => { on(v); drawGroups(); }; document.getElementById(host).appendChild(b); };
+  Object.entries(GROUPINGS).forEach(([k, g]) => mk('segBy', k, g.name, v => gBy = v));
+  Object.entries(GQ).forEach(([k, m]) => mk('segQ', k, m.short, v => gQ = +v));
+  const sc = document.getElementById('scale');
+  [['0%',0],['1~19%',1],['20~39%',2],['40~59%',3],['60% 이상',4]].forEach(([l, i]) => { const w = document.createElement('i'); w.style.background = HEAT[i][1]; sc.appendChild(w); const sp = document.createElement('span'); sp.textContent = l; sc.appendChild(sp); });
+  drawGroups();
+})();
+
+document.querySelectorAll('#sharebar div').forEach(d => { const [a, b] = d.dataset.tip.split('|'); bindTip(d, a, b); });
+
+// PDF로 저장: 인쇄 화면을 열고, 그 안에서 'PDF로 저장'을 고르면 됩니다
+addEventListener('beforeprint', () => { PRINT_W = 680; DRAW.forEach(f => f()); });
+addEventListener('afterprint', () => { PRINT_W = 0; DRAW.forEach(f => f()); });
+document.getElementById('pdfBtn').addEventListener('click', () => { hideTip(); window.print(); });
+</script>
+</body>
+</html>
