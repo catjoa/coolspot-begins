@@ -69,7 +69,7 @@ footer span{display:inline-block;padding:10px 20px 11px;border-radius:14px;backg
 #ph::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(0,0,0,.42));pointer-events:none}
 #cr{position:absolute;z-index:1;right:12px;bottom:9px;color:#fff;font:12px/1.2 'Gowun Dodum',sans-serif;letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.6);pointer-events:none}
 #essay p{margin:0;font-size:16px;line-height:1.85;word-break:keep-all;color:#26304a}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:24px}
 #card button,#map{font:15px 'Gowun Dodum',sans-serif;letter-spacing:.01em;min-height:46px;padding:0 22px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s}
 #card button{border:0;background:#1f2a4a;color:#fff;box-shadow:0 8px 18px -8px rgba(31,42,74,.6)}
 #card button:hover{background:#2c3a63}
@@ -77,6 +77,9 @@ footer span{display:inline-block;padding:10px 20px 11px;border-radius:14px;backg
 #map.on{display:inline-flex}
 #card button.alt{background:transparent;color:#26304a;box-shadow:inset 0 0 0 1px rgba(38,48,74,.22)}
 #card button.alt:hover{background:rgba(38,48,74,.05)}
+#card button.back{background:transparent;box-shadow:none;color:#26304a;padding:0 12px 0 6px;gap:4px;margin-left:-6px}
+#card button.back:hover{background:rgba(38,48,74,.07)}
+#card button.back svg{flex:none}
 #card button:active,#map:active{transform:translateY(1px)}
 button:focus-visible,#map:focus-visible{outline:2px solid #1f2a4a;outline-offset:3px}
 
@@ -164,9 +167,9 @@ button:focus-visible,#map:focus-visible{outline:2px solid #1f2a4a;outline-offset
     <div id="ph"><img id="pic" alt=""><small id="cr"></small></div>
     <div id="essay"></div>
     <div class="row">
-      <button id="go">짜잔!</button>
+      <button id="close" class="back" type="button" aria-label="다른 비눗방울 고르기, 처음 화면으로 돌아가기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>다른 비눗방울 고르기</span></button>
+      <button id="go" type="button">짜잔!</button>
       <a id="map" href="#" target="_blank" rel="noopener">카카오맵에서 보기</a>
-      <button id="close" class="alt">다른 비눗방울 고르기</button>
     </div>
   </div>
 </div>
@@ -361,7 +364,7 @@ function setPic(i, reveal){
 const card = document.getElementById('card');
 function open(i){
   cur = i; armed = -1; hover = -1; showTip(-1); wand.style.opacity = 0; wOn = false;
-  document.getElementById('ttl').textContent = '여기 어딘지 알아?';
+  document.getElementById('ttl').textContent = '내가 이 장소를 고른 이유';
   document.getElementById('quote').textContent = '“' + P[i].phrase + '”';
   document.getElementById('essay').innerHTML = '';
   setPic(i,false);
