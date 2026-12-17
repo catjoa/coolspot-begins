@@ -82,6 +82,39 @@ footer span{display:inline-block;padding:10px 20px 11px;border-radius:14px;backg
 #card button.back svg{flex:none}
 #card button:active,#map:active{transform:translateY(1px)}
 button:focus-visible,#map:focus-visible{outline:2px solid #1f2a4a;outline-offset:3px}
+/* ===== 쪽지함 ===== */
+#card #notesB{display:none;width:100%;margin-top:20px;min-height:48px;border-radius:14px;cursor:pointer;font:15px 'Gowun Dodum',sans-serif;
+  background:#fff6c7!important;color:#26304a!important;box-shadow:inset 0 0 0 1px rgba(200,160,0,.35)!important;gap:8px}
+#card #notesB.on{display:inline-flex}
+#card #notesB:hover{background:#ffef9e!important}
+#box{display:none;width:min(560px,100%);max-height:calc(100% - 8px);overflow:auto;color:#26304a;padding:26px 26px 22px;border-radius:24px;
+  background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.95);box-shadow:0 30px 60px -20px rgba(28,38,70,.45);font-family:'Gowun Dodum',sans-serif;animation:rise .35s cubic-bezier(.2,.9,.3,1.1)}
+#ov.box #card{display:none} #ov.box #box{display:block}
+#box h2{font:24px/1.2 'Gowun Dodum',sans-serif;margin:6px 0 4px;color:#1b2340}
+#box .sub{margin:0 0 12px;color:#5d6886;font-size:14px;line-height:1.6;word-break:keep-all}
+.ex{display:inline-block;font-size:12px;background:#ffe9f2;color:#b0306a;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+#boxBack{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:14px;color:#26304a;padding:4px 8px 4px 2px;border-radius:8px}
+#boxBack:hover{background:rgba(38,48,74,.07)} #boxBack:focus-visible{outline:2px solid #1f2a4a}
+#q{width:100%;box-sizing:border-box;min-height:46px;border:1px solid #c5d3ea;border-radius:12px;padding:0 14px;font:15px 'Gowun Dodum',sans-serif;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chips button{all:unset;cursor:pointer;font-size:13px;padding:5px 11px;border-radius:999px;background:#eef4ff;color:#2a4a8a}
+.chips button:hover,.chips button.on{background:#2a4a8a;color:#fff}
+.chips button:focus-visible{outline:2px solid #1f2a4a}
+.spot{margin:0 0 14px;padding:14px 14px 10px;border-radius:16px;background:#fff;box-shadow:0 6px 16px -10px rgba(38,48,74,.45)}
+.spot h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 2px;font:19px/1.3 'Gowun Dodum',sans-serif}
+.spot h3 .rk{color:#ff7eb0;font-size:15px} .spot h3 .cnt{margin-left:auto;font-size:13px;color:#5d6886}
+.spot .meta{margin:0 0 8px;font-size:13px;color:#5d6886}
+.slip{position:relative;margin:8px 0;padding:10px 12px 8px;background:#fffbe6;border-radius:4px 12px 12px 12px;box-shadow:0 2px 0 rgba(200,160,0,.18);font-size:15px;line-height:1.65;word-break:keep-all}
+.slip .k{font-size:11px;color:#8a7a3a;margin-right:6px}
+.slip .src{display:block;margin-top:4px;font-size:12px;color:#5d6886}
+.slip .src a{color:#2370cd}
+.slip.hit{box-shadow:0 0 0 2px #ffd23f inset,0 2px 0 rgba(200,160,0,.18)}
+details.chk{margin-top:4px;font-size:12px;color:#a0522d} details.chk summary{cursor:pointer}
+details.chk ul{margin:4px 0 0;padding-left:18px}
+.spot .mapA{display:inline-block;margin:6px 0 2px;font-size:13px;padding:6px 12px;border-radius:10px;background:#fee500;color:#191600;text-decoration:none}
+#none{display:none;margin:8px 0 14px;padding:12px 14px;border-radius:12px;background:#f3f6fb;font-size:14px;color:#5d6886}
+
 
 #intro{position:fixed;inset:0;z-index:9;background:#050506;overflow:hidden;transition:opacity .8s;cursor:auto}
 #intro.out{opacity:0;pointer-events:none}
@@ -166,13 +199,25 @@ button:focus-visible,#map:focus-visible{outline:2px solid #1f2a4a;outline-offset
     <p class="q" id="quote"></p>
     <div id="ph"><img id="pic" alt=""><small id="cr"></small></div>
     <div id="essay"></div>
+    <button id="notesB" type="button"><span aria-hidden="true">✉</span> 다른 쿨스팟 쪽지 보기</button>
     <div class="row">
       <button id="close" class="back" type="button" aria-label="다른 비눗방울 고르기, 처음 화면으로 돌아가기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>다른 비눗방울 고르기</span></button>
       <button id="go" type="button">짜잔!</button>
       <a id="map" href="#" target="_blank" rel="noopener">카카오맵에서 보기</a>
     </div>
   </div>
+  <div id="box" role="region" aria-labelledby="boxT">
+    <button id="boxBack" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>장소 카드로</button>
+    <h2 id="boxT">다른 쿨스팟 쪽지함</h2>
+    <span class="ex">예시 데이터</span>
+    <p class="sub">인터넷 후기와 소개글을 줄여 옮긴 쪽지야. 실제 제보가 아니고, 영업시간 같은 건 다를 수 있어.</p>
+    <input id="q" type="search" placeholder="어떤 분위기를 찾아? 예) 혼자 조용히 한 잔" aria-label="찾는 분위기 입력">
+    <div class="chips" id="chips"></div>
+    <div id="none"></div>
+    <div id="list"></div>
+  </div>
 </div>
+<script id="notesData" type="application/json">{"places": [{"id": "p1", "name": "바이트포엣츠", "type": "와인바", "area": "원도심(관덕정 근처로 추정)", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EB%B0%94%EC%9D%B4%ED%8A%B8%ED%8F%AC%EC%97%A3%EC%B8%A0", "verify": ["주소가 관덕정 근처인지는 지도로 직접 확인하지 않음(주소 기준 추정)", "영업시간·휴무는 약 1년 반 전 소개글 기준"]}, {"id": "p2", "name": "중립", "type": "칵테일바", "area": "제주시청 인근", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%A4%91%EB%A6%BD", "verify": ["영업시간이 출처마다 다름(18시~02시·화요일 휴무 / 낮 커피 영업은 쉬는 중이라는 글)", "'원도심'에 속하는지 출처에 명시 없음"]}, {"id": "p3", "name": "제주시청코나카", "type": "이자카야(심야식당)", "area": "불명", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%EC%B2%AD%EC%BD%94%EB%82%98%EC%B9%B4", "verify": ["이름 '제주시청코나카'와 같은 가게인지 확인 안 됨", "한 맛집 목록에 '폐업'으로 표시됨", "위치가 제주시청 인근이 아니라 아라동 쪽일 가능성"]}, {"id": "p4", "name": "포티파이브", "type": "칵테일바", "area": "확인 필요", "kakao": null, "map_search": "https://map.kakao.com/link/search/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C", "verify": ["동네(원도심 여부)는 출처에 명시 없음", "후기가 5건뿐이고 방문 시기가 제각각"]}, {"id": "p5", "name": "헤이주드", "type": "퓨전한식", "area": "원도심(남성로 일대로 추정)", "kakao": "https://place.map.kakao.com/580928299", "map_search": "https://map.kakao.com/link/search/%ED%97%A4%EC%9D%B4%EC%A3%BC%EB%93%9C", "verify": ["바가 아니라 퓨전한식 가게로 등록돼 있음(사용자가 알려 준 분위기와 다를 수 있음)", "같은 이름의 '헤이주드바'(서울 추정, 폐업)와 다른 곳임", "직접 찾은 방문 후기가 거의 없음"]}, {"id": "p6", "name": "세리바", "type": "위스키바", "area": "원도심(탑동사거리 근처 골목)", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%84%B8%EB%A6%AC%EB%B0%94", "verify": ["일부 자료에는 '셰리바'로도 적혀 있음 — 같은 가게로 추정", "영업시간이 자료마다 다름"]}, {"id": "p7", "name": "허클베리핀", "type": "호프·위스키바", "area": "신제주(노형동) — 원도심 밖", "kakao": null, "map_search": "https://map.kakao.com/link/search/%ED%97%88%ED%81%B4%EB%B2%A0%EB%A6%AC%ED%95%80", "verify": ["원도심이 아니라 신제주 쪽", "'가게 이전' 이야기가 있어 현재 위치 확인 필요", "리뷰 표본이 적음(평점 3.9, 4건)"]}], "notes": [{"id": "n01", "place_id": "p1", "kind": "후기 요약", "text": "혼자 가기 좋은 와인바다. 와인 설명이 자세하다.", "tags": ["혼자", "와인", "차분"], "source": {"title": "픽제주 — 일이 허락된 술집 리스트", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=164500645"}, "verify": ["소개글 1건 기준"]}, {"id": "n02", "place_id": "p1", "kind": "후기 요약", "text": "내추럴 와인과 구하기 어려운 와인을 한다. 한가한 월·화에 가라는 팁이 있다.", "tags": ["와인", "내추럴와인", "한가한 요일"], "source": {"title": "픽제주 — 일이 허락된 술집 리스트", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=164500645"}, "verify": ["월·화가 한가하다는 건 작성 당시 기준"]}, {"id": "n03", "place_id": "p1", "kind": "위치·운영 정보", "text": "17시부터 새벽 1시까지, 일요일은 쉰다고 소개됐다. 제주북페일 기간엔 '창작과 파괴' 칵테일 1잔 혜택이 있다.", "tags": ["저녁", "심야", "일요일 휴무", "행사"], "source": {"title": "2026 제주북페일 협력사 혜택 목록", "url": "https://jejubookfail.com/perks/"}, "verify": ["영업시간은 약 1년 반 전 글 기준 — 확인 필요", "혜택은 행사 기간 한정 — 확인 필요"]}, {"id": "n04", "place_id": "p2", "kind": "후기 요약", "text": "프라이빗하고 분위기 좋은 칵테일바다. 타코와 토스트 같은 가벼운 안주가 있다.", "tags": ["프라이빗", "칵테일", "안주"], "source": {"title": "픽제주 — 저녁에 한잔하기 좋은 제주시 맛집(중립 소개글인지 확인 필요)", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=168747181"}, "verify": ["이 소개글이 '중립' 글이 맞는지 링크 확인 필요"]}, {"id": "n05", "place_id": "p2", "kind": "후기 요약", "text": "다이닝코드의 제주시청 칵테일바 15곳 중 1위(4.5점)로 올라 있다.", "tags": ["칵테일", "평점 높음", "시청 근처"], "source": {"title": "다이닝코드 — 제주시청 칵테일바 맛집 Top15", "url": "https://www.diningcode.com/list.dc?query=%EC%A0%9C%EC%A3%BC%EC%8B%9C%EC%B2%AD+%EC%B9%B5%ED%85%8C%EC%9D%BC%EB%B0%94"}, "verify": ["순위·점수는 조회 시점 기준 — 확인 필요"]}, {"id": "n06", "place_id": "p2", "kind": "위치·운영 정보", "text": "18시~새벽 2시, 화요일 휴무로 소개됐다. 낮 커피 영업은 쉬고 있다는 글도 있다.", "tags": ["저녁", "심야", "화요일 휴무"], "source": {"title": "블로그 — 제주 시청 분위기 넘치는 카페 칵테일바 중립", "url": "https://www.keyzard.cc/hjs38383/nb/223214800675"}, "verify": ["출처마다 영업시간이 다름 — 확인 필요"]}, {"id": "n07", "place_id": "p3", "kind": "후기 요약", "text": "혼술 메뉴가 있고 사케 종류가 많아 혼자 가기 좋다는 후기가 있다.", "tags": ["혼자", "사케", "이자카야"], "source": {"title": "Tripadvisor — Simya Sikdang Conaca 후기", "url": "https://www.tripadvisor.com/ShowUserReviews-g297885-d14982848-r604215613-Simya_Sikdang_Conaca-Jeju_Jeju_Island.html"}, "verify": ["후기 작성 시점 불명", "'제주시청코나카'와 같은 가게인지 확인 필요"]}, {"id": "n08", "place_id": "p3", "kind": "후기 요약", "text": "저녁 7시 이후엔 손님이 많으니 일찍 가라는 팁이 있다. 사시미 구성은 매일 바뀐다.", "tags": ["저녁", "붐빔", "사시미"], "source": {"title": "Tripadvisor — Simya Sikdang Conaca 후기", "url": "https://www.tripadvisor.com/ShowUserReviews-g297885-d14982848-r604215613-Simya_Sikdang_Conaca-Jeju_Jeju_Island.html"}, "verify": ["후기 작성 시점 불명", "같은 가게인지 확인 필요"]}, {"id": "n09", "place_id": "p3", "kind": "후기 요약", "text": "사시미가 지나치게 숙성됐거나 메뉴가 짜다는 평도 있고 가격이 높다는 지적도 있다. 음식 종류와 서비스는 좋다는 평이 많다.", "tags": ["평 엇갈림", "가격 높음", "이자카야"], "source": {"title": "Wanderlog — 이자카야 코나카 conaca", "url": "https://wanderlog.com/place/details/2969443/이자카야-코나카-conaca"}, "verify": ["요약 페이지 기준", "폐업 표시가 있는 목록도 있음 — 영업 여부 확인 필요"]}, {"id": "n10", "place_id": "p4", "kind": "후기 요약", "text": "계절마다 술 목록이 바뀌어 갈 때마다 새롭다는 후기가 많다.", "tags": ["칵테일", "계절 메뉴", "재방문"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["후기 5건 기준 — 표본 적음"]}, {"id": "n11", "place_id": "p4", "kind": "후기 요약", "text": "칵테일마다 설명이 붙고 직원이 친절하다. 술 나오기 전에 양갱 같은 다과를 준다는 후기가 있다.", "tags": ["칵테일", "친절", "디저트 페어링"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["메뉴·다과는 방문 시기에 따라 다를 수 있음"]}, {"id": "n12", "place_id": "p4", "kind": "위치·운영 정보", "text": "테이블 차지가 인당 5,000원이라는 언급이 있고 가격이 부담스럽다는 의견도 있다. 주차 불가, 예약 가능으로 표시돼 있다.", "tags": ["예약 가능", "주차 불가", "가격 높음"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["테이블 차지 금액은 후기 한 건 기준 — 확인 필요", "주차·예약 표시는 변할 수 있음"]}, {"id": "n13", "place_id": "p5", "kind": "위치·운영 정보", "text": "남성로3길 27 1층의 퓨전 한식집으로 카카오맵에 등록돼 있다. 영업은 17시~24시로 표시된다.", "tags": ["퓨전한식", "저녁", "원도심"], "source": {"title": "카카오맵 — 헤이주드", "url": "https://place.map.kakao.com/580928299"}, "verify": ["영업시간은 특정 주 기준 스냅샷 — 확인 필요", "주소의 동네(원도심 여부) 직접 확인 안 함"]}, {"id": "n14", "place_id": "p5", "kind": "후기 요약", "text": "블로그 후기 제목에 2만5천원 오마카세라는 표현이 보인다.", "tags": ["오마카세", "가격"], "source": {"title": "카카오맵 — 헤이주드", "url": "https://place.map.kakao.com/580928299"}, "verify": ["가격은 후기 제목 한 줄 기준 — 현재 가격 확인 필요", "본문 후기는 직접 읽지 못함"]}, {"id": "n15", "place_id": "p5", "kind": "주의", "text": "같은 이름의 '헤이주드바'(서울 쪽 가게로 보이고 폐업)와는 다른 곳이다. 후기를 찾을 땐 섞이지 않게 주의.", "tags": ["주의", "이름 혼동"], "source": {"title": "카카오맵 — 헤이주드", "url": "https://place.map.kakao.com/580928299"}, "verify": ["'서울 쪽'이라는 건 전화 지역번호로 한 추정 — 확인 필요"]}, {"id": "n16", "place_id": "p6", "kind": "후기 요약", "text": "탑동사거리 근처 골목에 있는 아지트 같은 위스키 바라는 소개가 있다.", "tags": ["위스키", "아지트", "탑동"], "source": {"title": "다이닝코드 — 세리바", "url": "https://www.diningcode.com/profile.php?rid=glQbMgoW4b0V"}, "verify": ["일부 자료에는 '셰리바'로도 적혀 있음"]}, {"id": "n17", "place_id": "p6", "kind": "후기 요약", "text": "칵테일이 대표 메뉴다. 싱글몰트 위스키와 코냑이 다양하고 시가 후기도 있다.", "tags": ["칵테일", "위스키", "시가"], "source": {"title": "식신 — 세리바", "url": "https://www.siksinhot.com/P/1265839"}, "verify": ["메뉴 구성은 시기에 따라 변할 수 있음"]}, {"id": "n18", "place_id": "p6", "kind": "위치·운영 정보", "text": "영업시간이 자료마다 다르다. 19시 시작·월요일 휴무라는 곳도, 20시 시작·화요일 휴무라는 곳도 있다.", "tags": ["심야", "휴무일 확인"], "source": {"title": "다이닝코드 — 세리바", "url": "https://www.diningcode.com/profile.php?rid=glQbMgoW4b0V"}, "verify": ["영업시간·휴무일 모두 확인 필요(전화 확인 권장)"]}, {"id": "n19", "place_id": "p7", "kind": "후기 요약", "text": "2009년부터 있었다는 후기가 있다. 근처에 대신할 호프집이 없다는 평이다.", "tags": ["호프", "오래된 곳", "동네 단골"], "source": {"title": "폴레 — 허클베리 핀", "url": "https://polle.com/place/3XgtfP/%ED%97%88%ED%81%B4%EB%B2%A0%EB%A6%AC%20%ED%95%80"}, "verify": ["연도는 후기 한 건 기준 — 확인 필요", "리뷰 4건뿐"]}, {"id": "n20", "place_id": "p7", "kind": "후기 요약", "text": "테라스 자리가 있어 바람을 맞으며 한 잔 하기 좋다. 위스키와 칵테일, 스몰푸드가 다양하다고 소개됐다.", "tags": ["테라스", "위스키", "바람"], "source": {"title": "WAUG 매거진 — 노형동 허클베리핀 소개", "url": "https://www.waug.com/magazines/623"}, "verify": ["테라스 이야기는 매거진 글 한 곳에만 나옴 — 확인 필요"]}, {"id": "n21", "place_id": "p7", "kind": "위치·운영 정보", "text": "전용 주차장이 눈에 안 띄어 뒷골목에 대야 한다는 후기가 있다. 영업은 18시~새벽 2시로 안내된 곳이 있다.", "tags": ["주차 불편", "심야", "저녁"], "source": {"title": "WAUG 매거진 — 노형동 허클베리핀 소개", "url": "https://www.waug.com/magazines/623"}, "verify": ["영업시간은 영문 가이드 기준 — 확인 필요", "가게 이전 이야기가 있어 현재 위치 확인 필요"]}]}</script>
 
 <script>
 {
@@ -369,7 +414,7 @@ function open(i){
   document.getElementById('essay').innerHTML = '';
   setPic(i,false);
   card.style.setProperty('--pc', '#9fb4d8'); card.classList.remove('flip');
-  go.style.display = '';
+  go.style.display = ''; notesB.classList.remove('on'); ov.classList.remove('box');
   document.getElementById('map').classList.remove('on');
   ov.classList.add('on'); go.focus();
 }
@@ -381,11 +426,51 @@ function reveal(){
   setPic(cur,true);
   card.style.setProperty('--pc', p.color); card.classList.remove('flip'); void card.offsetWidth; card.classList.add('flip');
   const mp = document.getElementById('map'); mp.href = 'https://map.kakao.com/link/map/' + p.map; mp.classList.add('on');
-  go.style.display = 'none'; closeB.focus({preventScroll:true}); card.scrollTop = 0;
+  go.style.display = 'none'; notesB.classList.add('on'); closeB.focus({preventScroll:true}); card.scrollTop = 0;
 }
-function shut(){ ov.classList.remove('on'); if(cur >= 0) setTimeout(() => respawn(M[cur0]), 250); const cur0 = cur; cur = -1; }
+function shut(){ ov.classList.remove('on','box'); if(cur >= 0) setTimeout(() => respawn(M[cur0]), 250); const cur0 = cur; cur = -1; }
 go.addEventListener('click', reveal);
 closeB.addEventListener('click', shut);
+/* ===== 쪽지함 ===== */
+const ND = JSON.parse(document.getElementById('notesData').textContent);
+const notesB = document.getElementById('notesB'), qIn = document.getElementById('q'), list = document.getElementById('list'), none = document.getElementById('none'), chipsEl = document.getElementById('chips');
+const CHIPS = ['혼자','칵테일','위스키','와인','심야','테라스','프라이빗','이자카야'];
+CHIPS.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = () => { qIn.value = qIn.value.split(/\s+/).includes(c) ? qIn.value.replace(c,'').trim() : (qIn.value + ' ' + c).trim(); drawNotes(); }; chipsEl.appendChild(b); });
+function words(q){ return q.split(/[\s,.!?]+/).map(w => w.replace(/(이랑|에서|하고|으로|히|게|이|가|을|를|은|는|랑|도)$/,'')).filter(w => w.length >= 1); }
+function hits(n, ws){ let h = 0; ws.forEach(w => { if(n.tags.some(t => t.includes(w) || (w.length >= 2 && w.includes(t)))) h++; }); return h; }
+function el(tag, cls, txt){ const e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+function drawNotes(){
+  const ws = words(qIn.value.trim());
+  [...chipsEl.children].forEach(b => b.classList.toggle('on', ws.includes(b.textContent)));
+  const groups = ND.places.map(p => {
+    const ns = ND.notes.filter(n => n.place_id === p.id).map(n => ({n, h: ws.length ? hits(n, ws) : 0}));
+    return {p, ns, score: ns.reduce((a, x) => a + x.h, 0)};
+  });
+  let shown = ws.length ? groups.filter(g => g.score > 0) : groups;
+  none.style.display = 'none';
+  if(ws.length && !shown.length){ none.textContent = '이 분위기의 쪽지는 아직 없어. 대신 전체 쪽지를 보여 줄게.'; none.style.display = 'block'; shown = groups; }
+  shown.sort((a, b) => b.score - a.score || b.ns.length - a.ns.length);
+  list.innerHTML = '';
+  shown.forEach((g, i) => {
+    const s = el('section', 'spot'), h = el('h3');
+    h.append(el('span', 'rk', (i + 1) + '위'), el('span', '', g.p.name), el('span', 'cnt', '쪽지 ' + g.ns.length + '장'));
+    s.append(h, el('p', 'meta', g.p.type + ' · ' + g.p.area));
+    g.ns.slice().sort((a, b) => b.h - a.h).forEach(({n, h: hh}) => {
+      const d = el('div', 'slip' + (hh ? ' hit' : ''));
+      d.append(el('span', 'k', n.kind), document.createTextNode(n.text));
+      const src = el('span', 'src', '출처: '), a = el('a', '', n.source.title); a.href = n.source.url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); d.append(src);
+      if(n.verify.length){ const dt = el('details', 'chk'), sm = el('summary', '', '⚠ 확인 필요'), ul = el('ul'); n.verify.forEach(v => ul.append(el('li', '', v))); dt.append(sm, ul); d.append(dt); }
+      s.append(d);
+    });
+    if(g.p.verify.length){ const dt = el('details', 'chk'), sm = el('summary', '', '⚠ 이 장소 정보도 확인 필요'), ul = el('ul'); g.p.verify.forEach(v => ul.append(el('li', '', v))); dt.append(sm, ul); s.append(dt); }
+    const m = el('a', 'mapA', '카카오맵에서 보기'); m.href = g.p.kakao || g.p.map_search; m.target = '_blank'; m.rel = 'noopener'; s.append(m);
+    list.append(s);
+  });
+}
+qIn.addEventListener('input', drawNotes);
+notesB.addEventListener('click', () => { ov.classList.add('box'); drawNotes(); document.getElementById('box').scrollTop = 0; qIn.focus({preventScroll:true}); });
+document.getElementById('boxBack').addEventListener('click', () => { ov.classList.remove('box'); notesB.focus({preventScroll:true}); });
+
 ov.addEventListener('click', e => { if(e.target === ov) shut(); });
 addEventListener('keydown', e => { if(e.key === 'Escape' && ov.classList.contains('on')) shut(); });
 
