@@ -113,6 +113,30 @@ button:focus-visible,#map:focus-visible{outline:2px solid #1f2a4a;outline-offset
 details.chk{margin-top:4px;font-size:12px;color:#a0522d} details.chk summary{cursor:pointer}
 details.chk ul{margin:4px 0 0;padding-left:18px}
 .spot .mapA{display:inline-block;margin:6px 0 2px;font-size:13px;padding:6px 12px;border-radius:10px;background:#fee500;color:#191600;text-decoration:none}
+/* ===== 별사탕 ===== */
+.mb .cand{position:absolute;inset:-6%;filter:drop-shadow(0 4px 6px rgba(60,60,120,.25))}
+.mb .cand svg{width:100%;height:100%;display:block;overflow:visible}
+.mb.pop .cand{animation:pop .34s ease-out forwards}
+.mb.grow .cand{animation:grow .7s cubic-bezier(.3,1.6,.5,1) both}
+#modeBack{position:fixed;left:14px;top:14px;z-index:5;display:none;align-items:center;gap:4px;min-height:42px;padding:0 16px 0 10px;border:0;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#26304a;font:15px 'Gowun Dodum',sans-serif;box-shadow:0 6px 18px -8px rgba(40,60,110,.4)}
+body.stars #modeBack{display:inline-flex}
+#modeBack:hover{background:#fff} #modeBack:focus-visible{outline:2px solid #1f2a4a;outline-offset:3px}
+#card #starB{display:none;width:100%;margin-top:10px;min-height:48px;border-radius:14px;cursor:pointer;font:15px 'Gowun Dodum',sans-serif;gap:8px;
+  background:#efe9ff!important;color:#26304a!important;box-shadow:inset 0 0 0 1px rgba(120,90,220,.3)!important}
+#card #starB.on{display:inline-flex}
+#card #starB:hover{background:#e3d9ff!important}
+#sc{display:none;width:min(520px,100%);max-height:calc(100% - 8px);overflow:auto;color:#26304a;padding:26px 26px 22px;border-radius:24px;
+  background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.95);box-shadow:0 30px 60px -20px rgba(28,38,70,.45);font-family:'Gowun Dodum',sans-serif;animation:rise .35s cubic-bezier(.2,.9,.3,1.1)}
+#ov.star #card,#ov.star #box{display:none} #ov.star #sc{display:block}
+#sc h2{display:flex;align-items:center;gap:10px;font:26px/1.2 'Gowun Dodum',sans-serif;margin:4px 0 4px;color:#1b2340}
+#sc h2::before{content:'';flex:none;width:12px;height:12px;border-radius:50%;background:var(--pc,#c9b8ff);box-shadow:0 0 0 4px color-mix(in srgb,var(--pc,#c9b8ff) 25%,transparent)}
+#sc .meta{margin:0 0 6px;color:#5d6886;font-size:14px}
+#sc .scRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+#sc .scRow a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#fee500;color:#191600;text-decoration:none;font-size:15px}
+#scBack{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:15px;color:#26304a;padding:8px 12px 8px 6px;border-radius:10px}
+#scBack:hover{background:rgba(38,48,74,.07)} #scBack:focus-visible{outline:2px solid #1f2a4a}
 #none{display:none;margin:8px 0 14px;padding:12px 14px;border-radius:12px;background:#f3f6fb;font-size:14px;color:#5d6886}
 
 
@@ -200,6 +224,7 @@ details.chk ul{margin:4px 0 0;padding-left:18px}
     <div id="ph"><img id="pic" alt=""><small id="cr"></small></div>
     <div id="essay"></div>
     <button id="notesB" type="button"><span aria-hidden="true">✉</span> 다른 쿨스팟 쪽지 보기</button>
+    <button id="starB" type="button"><span aria-hidden="true">✦</span> 별사탕 보기</button>
     <div class="row">
       <button id="close" class="back" type="button" aria-label="다른 비눗방울 고르기, 처음 화면으로 돌아가기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>다른 비눗방울 고르기</span></button>
       <button id="go" type="button">짜잔!</button>
@@ -216,7 +241,18 @@ details.chk ul{margin:4px 0 0;padding-left:18px}
     <div id="none"></div>
     <div id="list"></div>
   </div>
+  <div id="sc" role="region" aria-labelledby="scT">
+    <span class="ex">예시 데이터</span>
+    <h2 id="scT"></h2>
+    <p class="meta" id="scMeta"></p>
+    <div id="scNotes"></div>
+    <div class="scRow">
+      <button id="scBack" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>다른 별사탕 고르기</button>
+      <a id="scMap" href="#" target="_blank" rel="noopener">카카오맵에서 보기</a>
+    </div>
+  </div>
 </div>
+<button id="modeBack" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>비눗방울로 돌아가기</button>
 <script id="notesData" type="application/json">{"places": [{"id": "p1", "name": "바이트포엣츠", "type": "와인바", "area": "원도심(관덕정 근처로 추정)", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EB%B0%94%EC%9D%B4%ED%8A%B8%ED%8F%AC%EC%97%A3%EC%B8%A0", "verify": ["주소가 관덕정 근처인지는 지도로 직접 확인하지 않음(주소 기준 추정)", "영업시간·휴무는 약 1년 반 전 소개글 기준"]}, {"id": "p2", "name": "중립", "type": "칵테일바", "area": "제주시청 인근", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%A4%91%EB%A6%BD", "verify": ["영업시간이 출처마다 다름(18시~02시·화요일 휴무 / 낮 커피 영업은 쉬는 중이라는 글)", "'원도심'에 속하는지 출처에 명시 없음"]}, {"id": "p3", "name": "제주시청코나카", "type": "이자카야(심야식당)", "area": "불명", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%EC%B2%AD%EC%BD%94%EB%82%98%EC%B9%B4", "verify": ["이름 '제주시청코나카'와 같은 가게인지 확인 안 됨", "한 맛집 목록에 '폐업'으로 표시됨", "위치가 제주시청 인근이 아니라 아라동 쪽일 가능성"]}, {"id": "p4", "name": "포티파이브", "type": "칵테일바", "area": "확인 필요", "kakao": null, "map_search": "https://map.kakao.com/link/search/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C", "verify": ["동네(원도심 여부)는 출처에 명시 없음", "후기가 5건뿐이고 방문 시기가 제각각"]}, {"id": "p5", "name": "헤이주드", "type": "퓨전한식", "area": "원도심(남성로 일대로 추정)", "kakao": "https://place.map.kakao.com/580928299", "map_search": "https://map.kakao.com/link/search/%ED%97%A4%EC%9D%B4%EC%A3%BC%EB%93%9C", "verify": ["바가 아니라 퓨전한식 가게로 등록돼 있음(사용자가 알려 준 분위기와 다를 수 있음)", "같은 이름의 '헤이주드바'(서울 추정, 폐업)와 다른 곳임", "직접 찾은 방문 후기가 거의 없음"]}, {"id": "p6", "name": "세리바", "type": "위스키바", "area": "원도심(탑동사거리 근처 골목)", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%84%B8%EB%A6%AC%EB%B0%94", "verify": ["일부 자료에는 '셰리바'로도 적혀 있음 — 같은 가게로 추정", "영업시간이 자료마다 다름"]}, {"id": "p7", "name": "허클베리핀", "type": "호프·위스키바", "area": "신제주(노형동) — 원도심 밖", "kakao": null, "map_search": "https://map.kakao.com/link/search/%ED%97%88%ED%81%B4%EB%B2%A0%EB%A6%AC%ED%95%80", "verify": ["원도심이 아니라 신제주 쪽", "'가게 이전' 이야기가 있어 현재 위치 확인 필요", "리뷰 표본이 적음(평점 3.9, 4건)"]}], "notes": [{"id": "n01", "place_id": "p1", "kind": "후기 요약", "text": "혼자 가기 좋은 와인바다. 와인 설명이 자세하다.", "tags": ["혼자", "와인", "차분"], "source": {"title": "픽제주 — 일이 허락된 술집 리스트", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=164500645"}, "verify": ["소개글 1건 기준"]}, {"id": "n02", "place_id": "p1", "kind": "후기 요약", "text": "내추럴 와인과 구하기 어려운 와인을 한다. 한가한 월·화에 가라는 팁이 있다.", "tags": ["와인", "내추럴와인", "한가한 요일"], "source": {"title": "픽제주 — 일이 허락된 술집 리스트", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=164500645"}, "verify": ["월·화가 한가하다는 건 작성 당시 기준"]}, {"id": "n03", "place_id": "p1", "kind": "위치·운영 정보", "text": "17시부터 새벽 1시까지, 일요일은 쉰다고 소개됐다. 제주북페일 기간엔 '창작과 파괴' 칵테일 1잔 혜택이 있다.", "tags": ["저녁", "심야", "일요일 휴무", "행사"], "source": {"title": "2026 제주북페일 협력사 혜택 목록", "url": "https://jejubookfail.com/perks/"}, "verify": ["영업시간은 약 1년 반 전 글 기준 — 확인 필요", "혜택은 행사 기간 한정 — 확인 필요"]}, {"id": "n04", "place_id": "p2", "kind": "후기 요약", "text": "프라이빗하고 분위기 좋은 칵테일바다. 타코와 토스트 같은 가벼운 안주가 있다.", "tags": ["프라이빗", "칵테일", "안주"], "source": {"title": "픽제주 — 저녁에 한잔하기 좋은 제주시 맛집(중립 소개글인지 확인 필요)", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=168747181"}, "verify": ["이 소개글이 '중립' 글이 맞는지 링크 확인 필요"]}, {"id": "n05", "place_id": "p2", "kind": "후기 요약", "text": "다이닝코드의 제주시청 칵테일바 15곳 중 1위(4.5점)로 올라 있다.", "tags": ["칵테일", "평점 높음", "시청 근처"], "source": {"title": "다이닝코드 — 제주시청 칵테일바 맛집 Top15", "url": "https://www.diningcode.com/list.dc?query=%EC%A0%9C%EC%A3%BC%EC%8B%9C%EC%B2%AD+%EC%B9%B5%ED%85%8C%EC%9D%BC%EB%B0%94"}, "verify": ["순위·점수는 조회 시점 기준 — 확인 필요"]}, {"id": "n06", "place_id": "p2", "kind": "위치·운영 정보", "text": "18시~새벽 2시, 화요일 휴무로 소개됐다. 낮 커피 영업은 쉬고 있다는 글도 있다.", "tags": ["저녁", "심야", "화요일 휴무"], "source": {"title": "블로그 — 제주 시청 분위기 넘치는 카페 칵테일바 중립", "url": "https://www.keyzard.cc/hjs38383/nb/223214800675"}, "verify": ["출처마다 영업시간이 다름 — 확인 필요"]}, {"id": "n07", "place_id": "p3", "kind": "후기 요약", "text": "혼술 메뉴가 있고 사케 종류가 많아 혼자 가기 좋다는 후기가 있다.", "tags": ["혼자", "사케", "이자카야"], "source": {"title": "Tripadvisor — Simya Sikdang Conaca 후기", "url": "https://www.tripadvisor.com/ShowUserReviews-g297885-d14982848-r604215613-Simya_Sikdang_Conaca-Jeju_Jeju_Island.html"}, "verify": ["후기 작성 시점 불명", "'제주시청코나카'와 같은 가게인지 확인 필요"]}, {"id": "n08", "place_id": "p3", "kind": "후기 요약", "text": "저녁 7시 이후엔 손님이 많으니 일찍 가라는 팁이 있다. 사시미 구성은 매일 바뀐다.", "tags": ["저녁", "붐빔", "사시미"], "source": {"title": "Tripadvisor — Simya Sikdang Conaca 후기", "url": "https://www.tripadvisor.com/ShowUserReviews-g297885-d14982848-r604215613-Simya_Sikdang_Conaca-Jeju_Jeju_Island.html"}, "verify": ["후기 작성 시점 불명", "같은 가게인지 확인 필요"]}, {"id": "n09", "place_id": "p3", "kind": "후기 요약", "text": "사시미가 지나치게 숙성됐거나 메뉴가 짜다는 평도 있고 가격이 높다는 지적도 있다. 음식 종류와 서비스는 좋다는 평이 많다.", "tags": ["평 엇갈림", "가격 높음", "이자카야"], "source": {"title": "Wanderlog — 이자카야 코나카 conaca", "url": "https://wanderlog.com/place/details/2969443/이자카야-코나카-conaca"}, "verify": ["요약 페이지 기준", "폐업 표시가 있는 목록도 있음 — 영업 여부 확인 필요"]}, {"id": "n10", "place_id": "p4", "kind": "후기 요약", "text": "계절마다 술 목록이 바뀌어 갈 때마다 새롭다는 후기가 많다.", "tags": ["칵테일", "계절 메뉴", "재방문"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["후기 5건 기준 — 표본 적음"]}, {"id": "n11", "place_id": "p4", "kind": "후기 요약", "text": "칵테일마다 설명이 붙고 직원이 친절하다. 술 나오기 전에 양갱 같은 다과를 준다는 후기가 있다.", "tags": ["칵테일", "친절", "디저트 페어링"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["메뉴·다과는 방문 시기에 따라 다를 수 있음"]}, {"id": "n12", "place_id": "p4", "kind": "위치·운영 정보", "text": "테이블 차지가 인당 5,000원이라는 언급이 있고 가격이 부담스럽다는 의견도 있다. 주차 불가, 예약 가능으로 표시돼 있다.", "tags": ["예약 가능", "주차 불가", "가격 높음"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["테이블 차지 금액은 후기 한 건 기준 — 확인 필요", "주차·예약 표시는 변할 수 있음"]}, {"id": "n13", "place_id": "p5", "kind": "위치·운영 정보", "text": "남성로3길 27 1층의 퓨전 한식집으로 카카오맵에 등록돼 있다. 영업은 17시~24시로 표시된다.", "tags": ["퓨전한식", "저녁", "원도심"], "source": {"title": "카카오맵 — 헤이주드", "url": "https://place.map.kakao.com/580928299"}, "verify": ["영업시간은 특정 주 기준 스냅샷 — 확인 필요", "주소의 동네(원도심 여부) 직접 확인 안 함"]}, {"id": "n14", "place_id": "p5", "kind": "후기 요약", "text": "블로그 후기 제목에 2만5천원 오마카세라는 표현이 보인다.", "tags": ["오마카세", "가격"], "source": {"title": "카카오맵 — 헤이주드", "url": "https://place.map.kakao.com/580928299"}, "verify": ["가격은 후기 제목 한 줄 기준 — 현재 가격 확인 필요", "본문 후기는 직접 읽지 못함"]}, {"id": "n15", "place_id": "p5", "kind": "주의", "text": "같은 이름의 '헤이주드바'(서울 쪽 가게로 보이고 폐업)와는 다른 곳이다. 후기를 찾을 땐 섞이지 않게 주의.", "tags": ["주의", "이름 혼동"], "source": {"title": "카카오맵 — 헤이주드", "url": "https://place.map.kakao.com/580928299"}, "verify": ["'서울 쪽'이라는 건 전화 지역번호로 한 추정 — 확인 필요"]}, {"id": "n16", "place_id": "p6", "kind": "후기 요약", "text": "탑동사거리 근처 골목에 있는 아지트 같은 위스키 바라는 소개가 있다.", "tags": ["위스키", "아지트", "탑동"], "source": {"title": "다이닝코드 — 세리바", "url": "https://www.diningcode.com/profile.php?rid=glQbMgoW4b0V"}, "verify": ["일부 자료에는 '셰리바'로도 적혀 있음"]}, {"id": "n17", "place_id": "p6", "kind": "후기 요약", "text": "칵테일이 대표 메뉴다. 싱글몰트 위스키와 코냑이 다양하고 시가 후기도 있다.", "tags": ["칵테일", "위스키", "시가"], "source": {"title": "식신 — 세리바", "url": "https://www.siksinhot.com/P/1265839"}, "verify": ["메뉴 구성은 시기에 따라 변할 수 있음"]}, {"id": "n18", "place_id": "p6", "kind": "위치·운영 정보", "text": "영업시간이 자료마다 다르다. 19시 시작·월요일 휴무라는 곳도, 20시 시작·화요일 휴무라는 곳도 있다.", "tags": ["심야", "휴무일 확인"], "source": {"title": "다이닝코드 — 세리바", "url": "https://www.diningcode.com/profile.php?rid=glQbMgoW4b0V"}, "verify": ["영업시간·휴무일 모두 확인 필요(전화 확인 권장)"]}, {"id": "n19", "place_id": "p7", "kind": "후기 요약", "text": "2009년부터 있었다는 후기가 있다. 근처에 대신할 호프집이 없다는 평이다.", "tags": ["호프", "오래된 곳", "동네 단골"], "source": {"title": "폴레 — 허클베리 핀", "url": "https://polle.com/place/3XgtfP/%ED%97%88%ED%81%B4%EB%B2%A0%EB%A6%AC%20%ED%95%80"}, "verify": ["연도는 후기 한 건 기준 — 확인 필요", "리뷰 4건뿐"]}, {"id": "n20", "place_id": "p7", "kind": "후기 요약", "text": "테라스 자리가 있어 바람을 맞으며 한 잔 하기 좋다. 위스키와 칵테일, 스몰푸드가 다양하다고 소개됐다.", "tags": ["테라스", "위스키", "바람"], "source": {"title": "WAUG 매거진 — 노형동 허클베리핀 소개", "url": "https://www.waug.com/magazines/623"}, "verify": ["테라스 이야기는 매거진 글 한 곳에만 나옴 — 확인 필요"]}, {"id": "n21", "place_id": "p7", "kind": "위치·운영 정보", "text": "전용 주차장이 눈에 안 띄어 뒷골목에 대야 한다는 후기가 있다. 영업은 18시~새벽 2시로 안내된 곳이 있다.", "tags": ["주차 불편", "심야", "저녁"], "source": {"title": "WAUG 매거진 — 노형동 허클베리핀 소개", "url": "https://www.waug.com/magazines/623"}, "verify": ["영업시간은 영문 가이드 기준 — 확인 필요", "가게 이전 이야기가 있어 현재 위치 확인 필요"]}]}</script>
 
 <script>
@@ -239,6 +275,7 @@ const ov = document.getElementById('ov'), go = document.getElementById('go'), cl
 const ph = document.getElementById('ph'), pic = document.getElementById('pic');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W = 0, H = 0, hover = -1, armed = -1, cur = -1, ptype = 'mouse';
+let Q = [], ACT = null, mode = 'bubble', curObj = null;
 
 function rgba(c,a){ const m = c.match(/\d+/g); if(c[0]==='#'){ const n = parseInt(c.slice(1),16); return `rgba(${n>>16},${n>>8&255},${n&255},${a})`; } return `rgba(${m[0]},${m[1]},${m[2]},${a})`; }
 function mix(hex, t){
@@ -268,16 +305,17 @@ const M = P.map((p,i) => {
   el.innerHTML = '<div class="bub"><div class="film"></div><div class="arc"></div><div class="glint"></div></div>';
   dress(el, p);
   field.appendChild(el);
-  return {i, el, bub:el.firstChild, x:0, y:0, a:Math.random()*Math.PI*2, v:.35+Math.random()*.3, t:Math.random()*6, w:Math.random()*6, ws:R(.03,.06), gone:false};
+  return {i, d:p, el, bub:el.firstChild, x:0, y:0, a:Math.random()*Math.PI*2, v:.35+Math.random()*.3, t:Math.random()*6, w:Math.random()*6, ws:R(.03,.06), gone:false};
 });
 let S = 64;
+ACT = M;
 
 function size(){
   const oW = W, oH = H;
   W = field.clientWidth; H = field.clientHeight;
   S = Math.round(Math.max(58, Math.min(92, W/10)));
   field.style.setProperty('--s', S + 'px');
-  M.forEach((m,k) => {
+  M.concat(Q).forEach((m,k) => {
     if(!oW){ m.x = (k+.5)/M.length*W; m.y = H*(.38 + Math.random()*.25); }
     else { m.x *= W/oW; m.y *= H/oH; }
   });
@@ -290,7 +328,7 @@ function bounds(m){
   if(m.y < top || m.y > bot){ m.a = -m.a; m.y = Math.min(Math.max(m.y,top),bot); }
 }
 function step(){
-  M.forEach(m => {
+  ACT.forEach(m => {
     const held = m.i === hover || m.i === armed;
     if(!still && !held){
       m.a += (Math.random()-.5)*.2;
@@ -307,20 +345,20 @@ function step(){
   });
   const show = hover >= 0 ? hover : armed;
   if(show >= 0){
-    const w = tip.offsetWidth, x = M[show].x, cx = Math.max(16 + w/2, Math.min(W - 16 - w/2, x));
-    tip.style.left = cx + 'px'; tip.style.top = (M[show].y - S/2) + 'px';
+    const w = tip.offsetWidth, x = ACT[show].x, cx = Math.max(16 + w/2, Math.min(W - 16 - w/2, x));
+    tip.style.left = cx + 'px'; tip.style.top = (ACT[show].y - S/2) + 'px';
     tip.style.setProperty('--ax', Math.max(14, Math.min(w - 14, w/2 + x - cx)) + 'px');
   }
   requestAnimationFrame(step);
 }
 function showTip(i){
   if(i < 0){ tip.classList.remove('on'); return; }
-  tip.textContent = P[i].phrase; tip.classList.add('on');
+  tip.textContent = ACT[i].d.phrase || '✎ 한 줄 글귀가 들어갈 자리'; tip.classList.add('on');
 }
 function hit(x, y){
   const r = field.getBoundingClientRect(); x -= r.left; y -= r.top;
   let best = -1, bd = S/2 + 10;
-  M.forEach(m => { if(m.gone) return; const d = Math.hypot(m.x-x, m.y-y); if(d < bd){ bd = d; best = m.i; } });
+  ACT.forEach(m => { if(m.gone) return; const d = Math.hypot(m.x-x, m.y-y); if(d < bd){ bd = d; best = m.i; } });
   return best;
 }
 
@@ -337,7 +375,7 @@ function spray(n, sp){
     c:COL[Math.random()*COL.length|0], star:Math.random()<.55, life:50+Math.random()*50});
 }
 function burst(m){
-  const film = ['#ff9ad5','#ffe98a','#8ff0ff','#b9a2ff','#ffffff',P[m.i].color];
+  const film = ['#ff9ad5','#ffe98a','#8ff0ff','#b9a2ff','#ffffff',m.d.color];
   for(let k=0;k<34;k++){ const an = R(0,6.28), sp = R(1.5,5.5);
     parts.push({x:m.x+Math.cos(an)*S*.42, y:m.y+Math.sin(an)*S*.42, vx:Math.cos(an)*sp, vy:Math.sin(an)*sp, g:.05, r:R(1.5,4), a:1, rot:0, vr:0, c:film[k%film.length], star:k%5===0, life:R(22,42)}); }
 }
@@ -350,7 +388,7 @@ function fxStep(){
   fc.setTransform(DPR,0,0,DPR,0,0); fc.clearRect(0,0,innerWidth,innerHeight);
   if(wOn && !still){ spray(parts.length < 420 ? 2 : 0, 1); }
   if(!still && Math.random() < .045){
-    const m = M[Math.random()*M.length|0];
+    const m = ACT[Math.random()*ACT.length|0];
     if(!m.gone){ const an = R(0,6.28), rr = S*R(.3,.5);
       parts.push({x:m.x+Math.cos(an)*rr, y:m.y+Math.sin(an)*rr, vx:0, vy:0, g:0, r:R(3,7), a:1, rot:R(0,1), vr:.05, c:'#ffffff', star:true, life:R(18,34), glow:true}); }
   }
@@ -385,15 +423,16 @@ field.addEventListener('click', e => {
   const i = hit(e.clientX, e.clientY);
   if(i < 0){ armed = -1; showTip(-1); return; }
   if(ptype !== 'mouse' && armed !== i){ armed = i; showTip(i); return; }
-  const m = M[i];
+  const m = ACT[i];
   m.gone = true; armed = -1; hover = -1; showTip(-1);
   m.el.classList.remove('grow','on'); m.el.classList.add('pop');
   if(!still) burst(m);
-  setTimeout(() => open(i), still ? 0 : 380);
+  curObj = m;
+  setTimeout(() => mode === 'star' ? openStar(i) : open(i), still ? 0 : 380);
 });
 function respawn(m){
   m.x = R(S, W-S); m.y = R(H*.35, H*.75);
-  dress(m.el, P[m.i]);
+  if(!m.star) dress(m.el, P[m.i]);
   m.el.classList.remove('pop'); void m.el.offsetWidth; m.el.classList.add('grow');
   m.gone = false;
 }
@@ -414,7 +453,7 @@ function open(i){
   document.getElementById('essay').innerHTML = '';
   setPic(i,false);
   card.style.setProperty('--pc', '#9fb4d8'); card.classList.remove('flip');
-  go.style.display = ''; notesB.classList.remove('on'); ov.classList.remove('box');
+  go.style.display = ''; notesB.classList.remove('on'); starB.classList.remove('on'); ov.classList.remove('box');
   document.getElementById('map').classList.remove('on');
   ov.classList.add('on'); go.focus();
 }
@@ -426,9 +465,9 @@ function reveal(){
   setPic(cur,true);
   card.style.setProperty('--pc', p.color); card.classList.remove('flip'); void card.offsetWidth; card.classList.add('flip');
   const mp = document.getElementById('map'); mp.href = 'https://map.kakao.com/link/map/' + p.map; mp.classList.add('on');
-  go.style.display = 'none'; notesB.classList.add('on'); closeB.focus({preventScroll:true}); card.scrollTop = 0;
+  go.style.display = 'none'; notesB.classList.add('on'); starB.classList.add('on'); closeB.focus({preventScroll:true}); card.scrollTop = 0;
 }
-function shut(){ ov.classList.remove('on','box'); if(cur >= 0) setTimeout(() => respawn(M[cur0]), 250); const cur0 = cur; cur = -1; }
+function shut(){ ov.classList.remove('on','box','star'); const m = curObj; curObj = null; cur = -1; if(m) setTimeout(() => respawn(m), 250); }
 go.addEventListener('click', reveal);
 closeB.addEventListener('click', shut);
 /* ===== 쪽지함 ===== */
@@ -470,6 +509,71 @@ function drawNotes(){
 qIn.addEventListener('input', drawNotes);
 notesB.addEventListener('click', () => { ov.classList.add('box'); drawNotes(); document.getElementById('box').scrollTop = 0; qIn.focus({preventScroll:true}); });
 document.getElementById('boxBack').addEventListener('click', () => { ov.classList.remove('box'); notesB.focus({preventScroll:true}); });
+/* ===== 별사탕 (술집) =====
+   STAR_PHRASES: 별사탕에 마우스를 대면 뜨는 한 줄 글귀. 비어 있으면 '글귀가 들어갈 자리'가 보인다. 여기만 고치면 된다. */
+const STAR_PHRASES = {
+  '바이트포엣츠': '',
+  '중립': '',
+  '제주시청코나카': '',
+  '포티파이브': '',
+  '헤이주드': '',
+  '세리바': '',
+  '허클베리핀': '',
+};
+const STAR_COLORS = ['#ff9ec7','#ffd36e','#9fd8ff','#c5a8ff','#9ee6b8','#ffb38a','#f7a8e0'];
+const starB = document.getElementById('starB'), modeBack = document.getElementById('modeBack'), footSpan = document.querySelector('footer span');
+function candySVG(c, k){
+  const n = 11, pts = [];
+  for(let j=0;j<n*2;j++){ const an = j/(n*2)*Math.PI*2 + k, r = j%2 ? 34 : 46; pts.push([50+Math.cos(an)*r, 50+Math.sin(an)*r]); }
+  let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+  for(let j=1;j<=pts.length;j+=2){ const a = pts[j % pts.length], b = pts[(j+1) % pts.length]; d += ' Q' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1); }
+  const id = 'cg' + k.toString().slice(2,7);
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${id}" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${mix(c,.45)}"/><stop offset="1" stop-color="${c}"/></radialGradient></defs>`
+    + `<path d="${d} Z" fill="url(#${id})" stroke="${mix(c,-.15)}" stroke-width="1.5"/><ellipse cx="38" cy="34" rx="9" ry="6" fill="#fff" opacity=".75"/><circle cx="62" cy="64" r="3" fill="#fff" opacity=".45"/></svg>`;
+}
+Q = ND.places.map((p, i) => {
+  const el = document.createElement('div');
+  el.className = 'mb'; el.style.display = 'none';
+  const c = STAR_COLORS[i % STAR_COLORS.length];
+  el.innerHTML = '<div class="cand">' + candySVG(c, Math.random()) + '</div>';
+  field.appendChild(el);
+  return {i, star:true, d:{...p, color:c, phrase:STAR_PHRASES[p.name] || ''}, el, bub:el.firstChild, x:0, y:0, a:Math.random()*Math.PI*2, v:.3+Math.random()*.3, t:Math.random()*6, w:Math.random()*6, ws:R(.02,.04), gone:false};
+});
+function setMode(m){
+  hover = -1; armed = -1; showTip(-1);
+  mode = m; ACT = m === 'star' ? Q : M;
+  document.body.classList.toggle('stars', m === 'star');
+  M.forEach(b => b.el.style.display = m === 'star' ? 'none' : '');
+  Q.forEach((b, k) => {
+    b.el.style.display = m === 'star' ? '' : 'none';
+    if(m === 'star'){ b.x = (k+.5)/Q.length*W; b.y = H*(.36 + Math.random()*.3); b.gone = false; b.el.classList.remove('pop'); void b.el.offsetWidth; b.el.classList.add('grow'); }
+  });
+  footSpan.textContent = m === 'star' ? '마음이 가는 별사탕을 골라 봐.' : '마음이 가는 비눗방울을 골라 봐.';
+}
+function openStar(i){
+  const g = Q[i].d;
+  cur = i; armed = -1; hover = -1; showTip(-1); wand.style.opacity = 0; wOn = false;
+  const sc = document.getElementById('sc');
+  sc.style.setProperty('--pc', g.color);
+  document.getElementById('scT').textContent = g.name;
+  document.getElementById('scMeta').textContent = g.type + ' · ' + g.area;
+  const box = document.getElementById('scNotes'); box.innerHTML = '';
+  ND.notes.filter(n => n.place_id === g.id).forEach(n => {
+    const d = el('div', 'slip');
+    d.append(el('span', 'k', n.kind), document.createTextNode(n.text));
+    const src = el('span', 'src', '출처: '), a = el('a', '', n.source.title); a.href = n.source.url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); d.append(src);
+    if(n.verify.length){ const dt = el('details', 'chk'), sm = el('summary', '', '⚠ 확인 필요'), ul = el('ul'); n.verify.forEach(v => ul.append(el('li', '', v))); dt.append(sm, ul); d.append(dt); }
+    box.append(d);
+  });
+  if(g.verify.length){ const dt = el('details', 'chk'), sm = el('summary', '', '⚠ 이 장소 정보도 확인 필요'), ul = el('ul'); g.verify.forEach(v => ul.append(el('li', '', v))); dt.append(sm, ul); box.append(dt); }
+  document.getElementById('scMap').href = g.kakao || g.map_search;
+  ov.classList.remove('box'); ov.classList.add('on', 'star'); sc.scrollTop = 0;
+  document.getElementById('scBack').focus({preventScroll:true});
+}
+starB.addEventListener('click', () => { shut(); setMode('star'); });
+modeBack.addEventListener('click', () => { if(ov.classList.contains('on')) shut(); setMode('bubble'); });
+document.getElementById('scBack').addEventListener('click', shut);
+
 
 ov.addEventListener('click', e => { if(e.target === ov) shut(); });
 addEventListener('keydown', e => { if(e.key === 'Escape' && ov.classList.contains('on')) shut(); });
