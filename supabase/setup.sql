@@ -43,6 +43,11 @@ drop policy if exists "로그인한 본인 제보 쓰기" on public.reports;
 create policy "로그인한 본인 제보 쓰기" on public.reports
   for insert to authenticated with check (user_id = auth.uid());
 
+-- 2026-12-18 추가: 제보할 때 카카오맵 장소 검색으로 고른 주소와 동네(법정동)
+alter table public.reports add column if not exists address  text check (address is null or char_length(address) <= 120);
+alter table public.reports add column if not exists dong     text check (dong is null or char_length(dong) <= 30);
+alter table public.reports add column if not exists kakao_id text check (kakao_id is null or kakao_id ~ '^[0-9]{1,20}$');
+
 revoke all on public.reports from anon, authenticated;
 grant select on public.reports to anon, authenticated;
-grant insert (place, reason, tags) on public.reports to authenticated;
+grant insert (place, reason, tags, address, dong, kakao_id) on public.reports to authenticated;

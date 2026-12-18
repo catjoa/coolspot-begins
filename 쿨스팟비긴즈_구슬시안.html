@@ -172,6 +172,16 @@ body.stars #modeBack{display:inline-flex}
 #rep .rtabs button:focus-visible,#rep .link:focus-visible{outline:2px solid #1f2a4a}
 #rep .link{all:unset;cursor:pointer;color:#2370cd;text-decoration:underline;font-size:13px}
 #rep .chips{margin:6px 0 0}
+#rep .rfind{display:flex;gap:6px;align-items:stretch}
+#rep .rfind input{flex:1;margin-top:4px}
+#rep .rfind button{flex:none;margin-top:4px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:#fee500;color:#191600;font:14px 'Gowun Dodum',sans-serif;cursor:pointer}
+#rep .rfind button:focus-visible{outline:2px solid #1f2a4a}
+#rFound{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+#rFound:empty{display:none}
+#rFound button{all:unset;cursor:pointer;padding:8px 10px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px #e3c1d2;font-size:14px;line-height:1.45;color:#26304a}
+#rFound button small{display:block;font-size:12px;color:#5d6886}
+#rFound button:hover,#rFound button:focus-visible{box-shadow:inset 0 0 0 2px #9b2c5e}
+#rPicked{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 2px #9b2c5e}
 #rep .chips button[aria-pressed=true]{background:#9b2c5e;color:#fff}
 .slip.user{background:#fff0f6;box-shadow:0 2px 0 rgba(190,60,120,.18)}
 .slip.user .k{color:#9b2c5e}
@@ -311,7 +321,10 @@ body.stars #modeBack{display:inline-flex}
       <div id="repForm" hidden>
         <p class="rnote"><b id="meId"></b>로 로그인했어. <button type="button" class="link" id="outB">로그아웃</button></p>
         <form id="sendF" novalidate>
-          <label>장소 이름 <input id="rPlace" maxlength="40" placeholder="예) 탑동 방파제 벤치"></label>
+          <label for="rPlace">장소 이름</label>
+          <div class="rfind"><input id="rPlace" maxlength="40" placeholder="가게나 장소 이름, 예) 탑동광장" autocomplete="off"><button type="button" id="findB">카카오맵에서 찾기</button></div>
+          <p class="rnote" id="rPicked" hidden></p>
+          <div id="rFound" role="group" aria-label="카카오맵 검색 결과"></div>
           <label>이 장소를 고른 이유 <textarea id="rWhy" maxlength="300" rows="3" placeholder="5자 이상, 300자까지"></textarea></label>
           <span class="rlab" id="tagLab">분위기 태그 (5개까지)</span>
           <div class="chips" id="rTags" role="group" aria-labelledby="tagLab"></div>
@@ -325,7 +338,7 @@ body.stars #modeBack{display:inline-flex}
       </div>
       <p class="rmsg" id="repMsg" role="status" aria-live="polite"></p>
     </section>
-    <input id="q" type="search" placeholder="어떤 분위기를 찾아? 예) 혼자 조용히 한 잔" aria-label="찾는 분위기 입력">
+    <input id="q" type="search" placeholder="데굴데굴 별사탕 어디에서 왔나? (장소)" aria-label="찾는 동네나 장소 입력">
     <div class="chips" id="chips"></div>
     <div id="none"></div>
     <div id="list"></div>
@@ -343,7 +356,7 @@ body.stars #modeBack{display:inline-flex}
   </div>
 </div>
 <button id="modeBack" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>비눗방울로 돌아가기</button>
-<script id="notesData" type="application/json">{"places": [{"id": "p1", "name": "바이트포엣츠", "type": "와인바", "area": "원도심(관덕정 근처로 추정)", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EB%B0%94%EC%9D%B4%ED%8A%B8%ED%8F%AC%EC%97%A3%EC%B8%A0", "verify": ["주소가 관덕정 근처인지는 지도로 직접 확인하지 않음(주소 기준 추정)", "영업시간·휴무는 약 1년 반 전 소개글 기준"]}, {"id": "p2", "name": "중립", "type": "칵테일바", "area": "제주시청 인근", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%A4%91%EB%A6%BD", "verify": ["영업시간이 출처마다 다름(18시~02시·화요일 휴무 / 낮 커피 영업은 쉬는 중이라는 글)", "'원도심'에 속하는지 출처에 명시 없음"]}, {"id": "p3", "name": "제주시청코나카", "type": "이자카야(심야식당)", "area": "불명", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%EC%B2%AD%EC%BD%94%EB%82%98%EC%B9%B4", "verify": ["이름 '제주시청코나카'와 같은 가게인지 확인 안 됨", "한 맛집 목록에 '폐업'으로 표시됨", "위치가 제주시청 인근이 아니라 아라동 쪽일 가능성"]}, {"id": "p4", "name": "포티파이브", "type": "칵테일바", "area": "확인 필요", "kakao": null, "map_search": "https://map.kakao.com/link/search/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C", "verify": ["동네(원도심 여부)는 출처에 명시 없음", "후기가 5건뿐이고 방문 시기가 제각각"]}, {"id": "p6", "name": "세리바", "type": "위스키바", "area": "원도심(탑동사거리 근처 골목)", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%84%B8%EB%A6%AC%EB%B0%94", "verify": ["일부 자료에는 '셰리바'로도 적혀 있음 — 같은 가게로 추정", "영업시간이 자료마다 다름"]}], "notes": [{"id": "n01", "place_id": "p1", "kind": "후기 요약", "text": "혼자 가기 좋은 와인바다. 와인 설명이 자세하다.", "tags": ["혼자", "와인", "차분"], "source": {"title": "픽제주 — 일이 허락된 술집 리스트", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=164500645"}, "verify": ["소개글 1건 기준"]}, {"id": "n02", "place_id": "p1", "kind": "후기 요약", "text": "내추럴 와인과 구하기 어려운 와인을 한다. 한가한 월·화에 가라는 팁이 있다.", "tags": ["와인", "내추럴와인", "한가한 요일"], "source": {"title": "픽제주 — 일이 허락된 술집 리스트", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=164500645"}, "verify": ["월·화가 한가하다는 건 작성 당시 기준"]}, {"id": "n03", "place_id": "p1", "kind": "위치·운영 정보", "text": "17시부터 새벽 1시까지, 일요일은 쉰다고 소개됐다. 제주북페일 기간엔 '창작과 파괴' 칵테일 1잔 혜택이 있다.", "tags": ["저녁", "심야", "일요일 휴무", "행사"], "source": {"title": "2026 제주북페일 협력사 혜택 목록", "url": "https://jejubookfail.com/perks/"}, "verify": ["영업시간은 약 1년 반 전 글 기준 — 확인 필요", "혜택은 행사 기간 한정 — 확인 필요"]}, {"id": "n04", "place_id": "p2", "kind": "후기 요약", "text": "프라이빗하고 분위기 좋은 칵테일바다. 타코와 토스트 같은 가벼운 안주가 있다.", "tags": ["프라이빗", "칵테일", "안주"], "source": {"title": "픽제주 — 저녁에 한잔하기 좋은 제주시 맛집(중립 소개글인지 확인 필요)", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=168747181"}, "verify": ["이 소개글이 '중립' 글이 맞는지 링크 확인 필요"]}, {"id": "n05", "place_id": "p2", "kind": "후기 요약", "text": "다이닝코드의 제주시청 칵테일바 15곳 중 1위(4.5점)로 올라 있다.", "tags": ["칵테일", "평점 높음", "시청 근처"], "source": {"title": "다이닝코드 — 제주시청 칵테일바 맛집 Top15", "url": "https://www.diningcode.com/list.dc?query=%EC%A0%9C%EC%A3%BC%EC%8B%9C%EC%B2%AD+%EC%B9%B5%ED%85%8C%EC%9D%BC%EB%B0%94"}, "verify": ["순위·점수는 조회 시점 기준 — 확인 필요"]}, {"id": "n06", "place_id": "p2", "kind": "위치·운영 정보", "text": "18시~새벽 2시, 화요일 휴무로 소개됐다. 낮 커피 영업은 쉬고 있다는 글도 있다.", "tags": ["저녁", "심야", "화요일 휴무"], "source": {"title": "블로그 — 제주 시청 분위기 넘치는 카페 칵테일바 중립", "url": "https://www.keyzard.cc/hjs38383/nb/223214800675"}, "verify": ["출처마다 영업시간이 다름 — 확인 필요"]}, {"id": "n07", "place_id": "p3", "kind": "후기 요약", "text": "혼술 메뉴가 있고 사케 종류가 많아 혼자 가기 좋다는 후기가 있다.", "tags": ["혼자", "사케", "이자카야"], "source": {"title": "Tripadvisor — Simya Sikdang Conaca 후기", "url": "https://www.tripadvisor.com/ShowUserReviews-g297885-d14982848-r604215613-Simya_Sikdang_Conaca-Jeju_Jeju_Island.html"}, "verify": ["후기 작성 시점 불명", "'제주시청코나카'와 같은 가게인지 확인 필요"]}, {"id": "n08", "place_id": "p3", "kind": "후기 요약", "text": "저녁 7시 이후엔 손님이 많으니 일찍 가라는 팁이 있다. 사시미 구성은 매일 바뀐다.", "tags": ["저녁", "붐빔", "사시미"], "source": {"title": "Tripadvisor — Simya Sikdang Conaca 후기", "url": "https://www.tripadvisor.com/ShowUserReviews-g297885-d14982848-r604215613-Simya_Sikdang_Conaca-Jeju_Jeju_Island.html"}, "verify": ["후기 작성 시점 불명", "같은 가게인지 확인 필요"]}, {"id": "n09", "place_id": "p3", "kind": "후기 요약", "text": "사시미가 지나치게 숙성됐거나 메뉴가 짜다는 평도 있고 가격이 높다는 지적도 있다. 음식 종류와 서비스는 좋다는 평이 많다.", "tags": ["평 엇갈림", "가격 높음", "이자카야"], "source": {"title": "Wanderlog — 이자카야 코나카 conaca", "url": "https://wanderlog.com/place/details/2969443/이자카야-코나카-conaca"}, "verify": ["요약 페이지 기준", "폐업 표시가 있는 목록도 있음 — 영업 여부 확인 필요"]}, {"id": "n10", "place_id": "p4", "kind": "후기 요약", "text": "계절마다 술 목록이 바뀌어 갈 때마다 새롭다는 후기가 많다.", "tags": ["칵테일", "계절 메뉴", "재방문"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["후기 5건 기준 — 표본 적음"]}, {"id": "n11", "place_id": "p4", "kind": "후기 요약", "text": "칵테일마다 설명이 붙고 직원이 친절하다. 술 나오기 전에 양갱 같은 다과를 준다는 후기가 있다.", "tags": ["칵테일", "친절", "디저트 페어링"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["메뉴·다과는 방문 시기에 따라 다를 수 있음"]}, {"id": "n12", "place_id": "p4", "kind": "위치·운영 정보", "text": "테이블 차지가 인당 5,000원이라는 언급이 있고 가격이 부담스럽다는 의견도 있다. 주차 불가, 예약 가능으로 표시돼 있다.", "tags": ["예약 가능", "주차 불가", "가격 높음"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["테이블 차지 금액은 후기 한 건 기준 — 확인 필요", "주차·예약 표시는 변할 수 있음"]}, {"id": "n16", "place_id": "p6", "kind": "후기 요약", "text": "탑동사거리 근처 골목에 있는 아지트 같은 위스키 바라는 소개가 있다.", "tags": ["위스키", "아지트", "탑동"], "source": {"title": "다이닝코드 — 세리바", "url": "https://www.diningcode.com/profile.php?rid=glQbMgoW4b0V"}, "verify": ["일부 자료에는 '셰리바'로도 적혀 있음"]}, {"id": "n17", "place_id": "p6", "kind": "후기 요약", "text": "칵테일이 대표 메뉴다. 싱글몰트 위스키와 코냑이 다양하고 시가 후기도 있다.", "tags": ["칵테일", "위스키", "시가"], "source": {"title": "식신 — 세리바", "url": "https://www.siksinhot.com/P/1265839"}, "verify": ["메뉴 구성은 시기에 따라 변할 수 있음"]}, {"id": "n18", "place_id": "p6", "kind": "위치·운영 정보", "text": "영업시간이 자료마다 다르다. 19시 시작·월요일 휴무라는 곳도, 20시 시작·화요일 휴무라는 곳도 있다.", "tags": ["심야", "휴무일 확인"], "source": {"title": "다이닝코드 — 세리바", "url": "https://www.diningcode.com/profile.php?rid=glQbMgoW4b0V"}, "verify": ["영업시간·휴무일 모두 확인 필요(전화 확인 권장)"]}]}</script>
+<script id="notesData" type="application/json">{"places": [{"id": "p1", "name": "바이트포엣츠", "type": "와인바", "area": "원도심(관덕정 근처로 추정)", "address": "제주시 관덕로8길 30", "dong": "삼도이동", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EB%B0%94%EC%9D%B4%ED%8A%B8%ED%8F%AC%EC%97%A3%EC%B8%A0", "verify": ["영업시간·휴무는 약 1년 반 전 소개글 기준"]}, {"id": "p2", "name": "중립", "type": "칵테일바", "area": "제주시청 인근", "address": "제주시 서광로32길 38 2층", "dong": "이도이동", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%A4%91%EB%A6%BD", "verify": ["영업시간이 출처마다 다름(18시~02시·화요일 휴무 / 낮 커피 영업은 쉬는 중이라는 글)", "'원도심'에 속하는지 출처에 명시 없음"]}, {"id": "p3", "name": "코나카 제주시청", "type": "이자카야(심야식당)", "area": "제주시청 인근(가게 이름 기준)", "address": "확인 중 — 카카오맵 장소 검색으로 채울 예정", "dong": "", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%BD%94%EB%82%98%EC%B9%B4%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%EC%B2%AD", "verify": ["네이버에 '코나카 제주시청'으로 등록된 가게가 있음 — 주소는 카카오맵 검색으로 확인 예정", "아래 쪽지(후기)는 아라동 '심야식당 코나카' 후기일 수 있어 같은 가게인지 확인 필요", "한 맛집 목록에 '폐업'으로 표시된 코나카가 있음"]}, {"id": "p4", "name": "포티파이브", "type": "칵테일바", "area": "확인 필요", "address": "제주시 도령로 18", "dong": "노형동", "kakao": null, "map_search": "https://map.kakao.com/link/search/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C", "verify": ["동네(원도심 여부)는 출처에 명시 없음", "후기가 5건뿐이고 방문 시기가 제각각"]}, {"id": "p6", "name": "세리바", "type": "위스키바", "area": "원도심(탑동사거리 근처 골목)", "address": "제주시 중앙로4길 1 1층(건입동)", "dong": "건입동", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%84%B8%EB%A6%AC%EB%B0%94", "verify": ["일부 자료에는 '셰리바'로도 적혀 있음 — 같은 가게로 추정", "영업시간이 자료마다 다름"]}], "notes": [{"id": "n01", "place_id": "p1", "kind": "후기 요약", "text": "혼자 가기 좋은 와인바다. 와인 설명이 자세하다.", "tags": ["혼자", "와인", "차분"], "source": {"title": "픽제주 — 일이 허락된 술집 리스트", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=164500645"}, "verify": ["소개글 1건 기준"]}, {"id": "n02", "place_id": "p1", "kind": "후기 요약", "text": "내추럴 와인과 구하기 어려운 와인을 한다. 한가한 월·화에 가라는 팁이 있다.", "tags": ["와인", "내추럴와인", "한가한 요일"], "source": {"title": "픽제주 — 일이 허락된 술집 리스트", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=164500645"}, "verify": ["월·화가 한가하다는 건 작성 당시 기준"]}, {"id": "n03", "place_id": "p1", "kind": "위치·운영 정보", "text": "17시부터 새벽 1시까지, 일요일은 쉰다고 소개됐다. 제주북페일 기간엔 '창작과 파괴' 칵테일 1잔 혜택이 있다.", "tags": ["저녁", "심야", "일요일 휴무", "행사"], "source": {"title": "2026 제주북페일 협력사 혜택 목록", "url": "https://jejubookfail.com/perks/"}, "verify": ["영업시간은 약 1년 반 전 글 기준 — 확인 필요", "혜택은 행사 기간 한정 — 확인 필요"]}, {"id": "n04", "place_id": "p2", "kind": "후기 요약", "text": "프라이빗하고 분위기 좋은 칵테일바다. 타코와 토스트 같은 가벼운 안주가 있다.", "tags": ["프라이빗", "칵테일", "안주"], "source": {"title": "픽제주 — 저녁에 한잔하기 좋은 제주시 맛집(중립 소개글인지 확인 필요)", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=168747181"}, "verify": ["이 소개글이 '중립' 글이 맞는지 링크 확인 필요"]}, {"id": "n05", "place_id": "p2", "kind": "후기 요약", "text": "다이닝코드의 제주시청 칵테일바 15곳 중 1위(4.5점)로 올라 있다.", "tags": ["칵테일", "평점 높음", "시청 근처"], "source": {"title": "다이닝코드 — 제주시청 칵테일바 맛집 Top15", "url": "https://www.diningcode.com/list.dc?query=%EC%A0%9C%EC%A3%BC%EC%8B%9C%EC%B2%AD+%EC%B9%B5%ED%85%8C%EC%9D%BC%EB%B0%94"}, "verify": ["순위·점수는 조회 시점 기준 — 확인 필요"]}, {"id": "n06", "place_id": "p2", "kind": "위치·운영 정보", "text": "18시~새벽 2시, 화요일 휴무로 소개됐다. 낮 커피 영업은 쉬고 있다는 글도 있다.", "tags": ["저녁", "심야", "화요일 휴무"], "source": {"title": "블로그 — 제주 시청 분위기 넘치는 카페 칵테일바 중립", "url": "https://www.keyzard.cc/hjs38383/nb/223214800675"}, "verify": ["출처마다 영업시간이 다름 — 확인 필요"]}, {"id": "n07", "place_id": "p3", "kind": "후기 요약", "text": "혼술 메뉴가 있고 사케 종류가 많아 혼자 가기 좋다는 후기가 있다.", "tags": ["혼자", "사케", "이자카야"], "source": {"title": "Tripadvisor — Simya Sikdang Conaca 후기", "url": "https://www.tripadvisor.com/ShowUserReviews-g297885-d14982848-r604215613-Simya_Sikdang_Conaca-Jeju_Jeju_Island.html"}, "verify": ["후기 작성 시점 불명", "'코나카 제주시청'와 같은 가게인지 확인 필요"]}, {"id": "n08", "place_id": "p3", "kind": "후기 요약", "text": "저녁 7시 이후엔 손님이 많으니 일찍 가라는 팁이 있다. 사시미 구성은 매일 바뀐다.", "tags": ["저녁", "붐빔", "사시미"], "source": {"title": "Tripadvisor — Simya Sikdang Conaca 후기", "url": "https://www.tripadvisor.com/ShowUserReviews-g297885-d14982848-r604215613-Simya_Sikdang_Conaca-Jeju_Jeju_Island.html"}, "verify": ["후기 작성 시점 불명", "같은 가게인지 확인 필요"]}, {"id": "n09", "place_id": "p3", "kind": "후기 요약", "text": "사시미가 지나치게 숙성됐거나 메뉴가 짜다는 평도 있고 가격이 높다는 지적도 있다. 음식 종류와 서비스는 좋다는 평이 많다.", "tags": ["평 엇갈림", "가격 높음", "이자카야"], "source": {"title": "Wanderlog — 이자카야 코나카 conaca", "url": "https://wanderlog.com/place/details/2969443/이자카야-코나카-conaca"}, "verify": ["요약 페이지 기준", "폐업 표시가 있는 목록도 있음 — 영업 여부 확인 필요"]}, {"id": "n10", "place_id": "p4", "kind": "후기 요약", "text": "계절마다 술 목록이 바뀌어 갈 때마다 새롭다는 후기가 많다.", "tags": ["칵테일", "계절 메뉴", "재방문"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["후기 5건 기준 — 표본 적음"]}, {"id": "n11", "place_id": "p4", "kind": "후기 요약", "text": "칵테일마다 설명이 붙고 직원이 친절하다. 술 나오기 전에 양갱 같은 다과를 준다는 후기가 있다.", "tags": ["칵테일", "친절", "디저트 페어링"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["메뉴·다과는 방문 시기에 따라 다를 수 있음"]}, {"id": "n12", "place_id": "p4", "kind": "위치·운영 정보", "text": "테이블 차지가 인당 5,000원이라는 언급이 있고 가격이 부담스럽다는 의견도 있다. 주차 불가, 예약 가능으로 표시돼 있다.", "tags": ["예약 가능", "주차 불가", "가격 높음"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["테이블 차지 금액은 후기 한 건 기준 — 확인 필요", "주차·예약 표시는 변할 수 있음"]}, {"id": "n16", "place_id": "p6", "kind": "후기 요약", "text": "탑동사거리 근처 골목에 있는 아지트 같은 위스키 바라는 소개가 있다.", "tags": ["위스키", "아지트", "탑동"], "source": {"title": "다이닝코드 — 세리바", "url": "https://www.diningcode.com/profile.php?rid=glQbMgoW4b0V"}, "verify": ["일부 자료에는 '셰리바'로도 적혀 있음"]}, {"id": "n17", "place_id": "p6", "kind": "후기 요약", "text": "칵테일이 대표 메뉴다. 싱글몰트 위스키와 코냑이 다양하고 시가 후기도 있다.", "tags": ["칵테일", "위스키", "시가"], "source": {"title": "식신 — 세리바", "url": "https://www.siksinhot.com/P/1265839"}, "verify": ["메뉴 구성은 시기에 따라 변할 수 있음"]}, {"id": "n18", "place_id": "p6", "kind": "위치·운영 정보", "text": "영업시간이 자료마다 다르다. 19시 시작·월요일 휴무라는 곳도, 20시 시작·화요일 휴무라는 곳도 있다.", "tags": ["심야", "휴무일 확인"], "source": {"title": "다이닝코드 — 세리바", "url": "https://www.diningcode.com/profile.php?rid=glQbMgoW4b0V"}, "verify": ["영업시간·휴무일 모두 확인 필요(전화 확인 권장)"]}]}</script>
 
 <script>
 {
@@ -569,9 +582,23 @@ closeB.addEventListener('click', shut);
 /* ===== 쪽지함 ===== */
 const ND = JSON.parse(document.getElementById('notesData').textContent);
 const notesB = document.getElementById('notesB'), qIn = document.getElementById('q'), list = document.getElementById('list'), none = document.getElementById('none'), chipsEl = document.getElementById('chips');
-const CHIPS = ['혼자','칵테일','위스키','와인','심야','프라이빗','이자카야'];
-CHIPS.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = () => { qIn.value = qIn.value.split(/\s+/).includes(c) ? qIn.value.replace(c,'').trim() : (qIn.value + ' ' + c).trim(); drawNotes(); }; chipsEl.appendChild(b); });
+/* 동네 버튼: 쪽지함에 있는 장소(예시 술집 + 이용자 제보)의 법정동으로 만든다 */
+function syncChips(places){
+  const want = [...new Set(places.map(p => p.dong).filter(Boolean))];
+  if(want.join('|') === [...chipsEl.children].map(b => b.textContent).join('|')) return;
+  chipsEl.innerHTML = '';
+  want.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = () => { qIn.value = qIn.value.includes(c) ? qIn.value.replace(c,'').trim() : (qIn.value + ' ' + c).trim(); drawNotes(); }; chipsEl.appendChild(b); });
+}
 function words(q){ return q.split(/[\s,.!?]+/).map(w => w.replace(/(이랑|에서|하고|으로|히|게|이|가|을|를|은|는|랑|도)$/,'')).filter(w => w.length >= 1); }
+/* 동네(장소)로 찾기: 법정동, 장소 이름, 주소에 맞으면 점수. '일도1동'·'이도동'처럼 써도 찾는다. */
+const normT = t => (t || '').replace(/\s/g, '').replace(/1/g, '일').replace(/2/g, '이');
+function placeHits(p, ws){
+  const dong = normT(p.dong), base = dong.replace(/(일동|이동|동)$/, ''), hay = normT([p.name, p.address, p.area].join(' '));
+  let h = 0;
+  ws.forEach(w => { const x = normT(w); if(!x) return;
+    if((dong && (dong.includes(x) || (base.length >= 2 && x.includes(base)))) || hay.includes(x)) h++; });
+  return h;
+}
 function hits(n, ws){ let h = 0; ws.forEach(w => { if(n.tags.some(t => t.includes(w) || (w.length >= 2 && w.includes(t)))) h++; }); return h; }
 function el(tag, cls, txt){ const e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
 /* 이용자 제보(Supabase에서 불러옴)를 예시 쪽지와 합친다. 같은 이름의 장소면 그 장소에, 아니면 새 장소로. */
@@ -580,29 +607,29 @@ function allNotes(){
   const places = ND.places.slice(), notes = ND.notes.slice(), key = t => t.replace(/\s/g, '');
   REPORTS.forEach(r => {
     let p = places.find(x => key(x.name) === key(r.place));
-    if(!p){ p = {id: 'u' + r.id, name: r.place, type: '이용자 제보 장소', area: '위치 확인 안 됨', kakao: null, map_search: 'https://map.kakao.com/link/search/' + encodeURIComponent(r.place), verify: []}; places.push(p); }
+    if(!p){ p = {id: 'u' + r.id, name: r.place, type: '이용자 제보 장소', dong: r.dong || '', address: r.address || '', area: r.dong ? (r.guess ? '동네는 카카오맵 검색 결과' : '') : '동네 찾는 중', kakao: r.kakao_id ? 'https://place.map.kakao.com/' + r.kakao_id : null, map_search: 'https://map.kakao.com/link/search/' + encodeURIComponent(r.place), verify: []}; places.push(p); }
     notes.push({id: 'r' + r.id, place_id: p.id, kind: '이용자 제보', text: r.reason, tags: r.tags || [], by: r.username, verify: [], user: true});
   });
   return {places, notes};
 }
 function drawNotes(){
   const ws = words(qIn.value.trim());
-  [...chipsEl.children].forEach(b => b.classList.toggle('on', ws.includes(b.textContent)));
-  const D = allNotes();
+  const D = allNotes(); syncChips(D.places);
+  [...chipsEl.children].forEach(b => b.classList.toggle('on', qIn.value.includes(b.textContent)));
   const groups = D.places.map(p => {
-    const ns = D.notes.filter(n => n.place_id === p.id).map(n => ({n, h: ws.length ? hits(n, ws) : 0}));
-    return {p, ns, score: ns.reduce((a, x) => a + x.h, 0)};
+    const ns = D.notes.filter(n => n.place_id === p.id).map(n => ({n, h: 0}));
+    return {p, ns, score: ws.length ? placeHits(p, ws) : 0};
   });
   let shown = ws.length ? groups.filter(g => g.score > 0) : groups;
   none.style.display = 'none';
-  if(ws.length && !shown.length){ none.textContent = '이 분위기의 쪽지는 아직 없어. 대신 전체 쪽지를 보여 줄게.'; none.style.display = 'block'; shown = groups; }
+  if(ws.length && !shown.length){ none.textContent = '여기서 온 별사탕은 아직 없어. 대신 전체 쪽지를 보여 줄게.'; none.style.display = 'block'; shown = groups; }
   const fresh = g => g.ns.some(x => x.n.user) ? 1 : 0;   /* 이용자 제보가 있는 장소를 위로 */
   shown.sort((a, b) => b.score - a.score || fresh(b) - fresh(a) || b.ns.length - a.ns.length);
   list.innerHTML = '';
   shown.forEach((g, i) => {
     const s = el('section', 'spot'), h = el('h3');
     h.append(el('span', 'rk', (i + 1) + '위'), el('span', '', g.p.name), el('span', 'cnt', '쪽지 ' + g.ns.length + '장'));
-    s.append(h, el('p', 'meta', g.p.type + ' · ' + g.p.area));
+    s.append(h, el('p', 'meta', [g.p.type, g.p.dong, g.p.area].filter(Boolean).join(' · ')));
     g.ns.slice().sort((a, b) => b.h - a.h).forEach(({n, h: hh}) => {
       const d = el('div', 'slip' + (hh ? ' hit' : '') + (n.user ? ' user' : ''));
       d.append(el('span', 'k', n.kind), document.createTextNode(n.text));
@@ -624,7 +651,7 @@ document.getElementById('boxBack').addEventListener('click', () => { ov.classLis
 const STAR_PHRASES = {
   '바이트포엣츠': '',
   '중립': '',
-  '제주시청코나카': '',
+  '코나카 제주시청': '',
   '포티파이브': '',
   '세리바': '',
 };
@@ -632,7 +659,7 @@ const STAR_PHRASES = {
 const STAR_PHOTOS = {
   '바이트포엣츠': ['img/바이트포엣츠.jpg', '50% 55%'],
   '중립': ['img/중립.jpg', '50% 28%'],
-  '제주시청코나카': ['img/코나카.jpg', '50% 52%'],
+  '코나카 제주시청': ['img/코나카.jpg', '50% 52%'],
   '포티파이브': ['img/포티파이브.jpg', '50% 72%'],
   '세리바': ['img/세리바.jpg', '50% 10%'],
 };
@@ -767,7 +794,42 @@ requestAnimationFrame(step);
    secret·service_role 키와 DB 비밀번호는 절대 여기에 넣지 않는다.
    두 값이 비어 있으면 쪽지함에 '제보 기능은 준비 중이야.'만 보인다. */
 const SB_URL = 'https://jqgmjirxioevpyyfhper.supabase.co', SB_KEY = 'sb_publishable_T5r9VvUWXziAX1OGqDe9HQ_HZC16hcf';
-const ID_DOMAIN = 'coolspot.local';   /* 아이디 → '아이디@coolspot.local'로 가입(메일은 보내지 않음) */
+const ID_DOMAIN = 'coolspot.local';
+/* KAKAO_JS_KEY: 카카오 개발자 > 내 애플리케이션 > 앱 키의 'JavaScript 키'. 등록한 사이트 주소에서만 작동하는 공개용 키다.
+   REST API 키·Admin 키는 절대 넣지 않는다. 비어 있으면 제보할 때 장소 찾기 없이 이름만 받는다. */
+const KAKAO_JS_KEY = '';
+/* 카카오맵 장소 검색: 제주 안에서 상호명(없으면 주소)으로 찾아 주소와 법정동을 돌려준다. */
+let kakaoReady = null;
+function loadKakao(){
+  if(!KAKAO_JS_KEY) return Promise.reject(new Error('no-key'));
+  if(!kakaoReady) kakaoReady = new Promise((ok, no) => {
+    const k = document.createElement('script');
+    k.src = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=' + KAKAO_JS_KEY + '&libraries=services&autoload=false';
+    k.onload = () => kakao.maps.load(ok); k.onerror = () => { kakaoReady = null; no(new Error('load')); };
+    document.head.appendChild(k);
+  });
+  return kakaoReady;
+}
+function dongOf(addr){   /* '제주특별자치도 제주시 삼도이동 170-2' → '삼도이동', '… 애월읍 애월리 …' → '애월읍 애월리' */
+  const t = (addr || '').split(/\s+/);
+  for(let i = 2; i < t.length; i++){
+    if(/동$/.test(t[i])) return t[i];
+    if(/[읍면]$/.test(t[i])) return /리$/.test(t[i + 1] || '') ? t[i] + ' ' + t[i + 1] : t[i];
+  }
+  return '';
+}
+async function findJejuPlaces(q){
+  await loadKakao();
+  const S = kakao.maps.services, jeju = a => (a || '').startsWith('제주');
+  const bounds = new kakao.maps.LatLngBounds(new kakao.maps.LatLng(33.10, 126.10), new kakao.maps.LatLng(33.60, 127.00));
+  const kw = await new Promise(r => new S.Places().keywordSearch(q, (d, st) => r(st === S.Status.OK ? d : []), {bounds, size: 8}));
+  let out = kw.filter(x => jeju(x.address_name)).map(x => ({id: x.id, name: x.place_name, address: x.road_address_name || x.address_name, dong: dongOf(x.address_name), cat: (x.category_name || '').split(' > ').pop()}));
+  if(!out.length){
+    const ad = await new Promise(r => new S.Geocoder().addressSearch(q, (d, st) => r(st === S.Status.OK ? d : [])));
+    out = ad.filter(x => jeju(x.address_name)).map(x => { const j = x.address ? x.address.address_name : x.address_name; return {id: null, name: q, address: x.road_address ? x.road_address.address_name : j, dong: dongOf(j), cat: '주소'}; });
+  }
+  return out;
+}   /* 아이디 → '아이디@coolspot.local'로 가입(메일은 보내지 않음) */
 const REPORT_TAGS = ['혼자','칵테일','위스키','와인','심야','프라이빗','이자카야','차분','바다','산책','야경','데이트','친구랑','비 오는 날'];
 (function(){
   const $ = id => document.getElementById(id);
@@ -775,13 +837,13 @@ const REPORT_TAGS = ['혼자','칵테일','위스키','와인','심야','프라�
   const show = which => ['repOff','repAuth','repForm','repDone'].forEach(k => { $(k).hidden = k !== which; });
   if(!SB_URL || !SB_KEY) return;
   let sb = null, signUp = false;
-  const picked = new Set();
+  const tagSet = new Set();
   REPORT_TAGS.forEach(t => {
     const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
     b.onclick = () => {
-      if(picked.has(t)) picked.delete(t);
-      else { if(picked.size >= 5){ msg('태그는 5개까지 고를 수 있어.'); return; } picked.add(t); }
-      b.setAttribute('aria-pressed', String(picked.has(t))); msg('');
+      if(tagSet.has(t)) tagSet.delete(t);
+      else { if(tagSet.size >= 5){ msg('태그는 5개까지 고를 수 있어.'); return; } tagSet.add(t); }
+      b.setAttribute('aria-pressed', String(tagSet.has(t))); msg('');
     };
     $('rTags').append(b);
   });
@@ -793,9 +855,37 @@ const REPORT_TAGS = ['혼자','칵테일','위스키','와인','심야','프라�
     $('upw').autocomplete = up ? 'new-password' : 'current-password'; msg('');
   }
   $('tabIn').onclick = () => setTab(false); $('tabUp').onclick = () => setTab(true);
+  let picked = null;
+  if(!KAKAO_JS_KEY) $('findB').hidden = true;
+  function pick(x){
+    picked = x; $('rPlace').value = x.name; $('rFound').innerHTML = '';
+    $('rPicked').textContent = '📍 ' + x.name + ' · ' + (x.dong || '동네 없음') + ' · ' + x.address;
+    $('rPicked').hidden = false; msg('');
+  }
+  async function searchPlace(){
+    const q = $('rPlace').value.trim();
+    if(!q) return msg('찾을 장소 이름을 적어 줘.');
+    picked = null; $('rPicked').hidden = true; $('rFound').innerHTML = ''; msg('카카오맵에서 찾는 중…');
+    let list = [];
+    try { list = await findJejuPlaces(q); } catch(e){ return msg('카카오맵에 연결하지 못했어. 잠시 뒤 다시 해 줘.'); }
+    if(!list.length) return msg('제주에서 찾지 못했어. 가게 이름을 다시 확인하거나 근처 건물·주소로 적어 줘.');
+    msg('맞는 곳을 골라 줘.');
+    list.forEach(x => { const b = el('button'); b.type = 'button'; b.append(document.createTextNode(x.name + (x.cat ? ' (' + x.cat + ')' : '')), el('small', '', (x.dong || '동네 없음') + ' · ' + x.address)); b.onclick = () => pick(x); $('rFound').append(b); });
+  }
+  $('findB').onclick = searchPlace;
+  $('rPlace').addEventListener('keydown', e => { if(e.key === 'Enter' && KAKAO_JS_KEY){ e.preventDefault(); searchPlace(); } });
+  $('rPlace').addEventListener('input', () => { if(picked && $('rPlace').value.trim() !== picked.name){ picked = null; $('rPicked').hidden = true; } });
   async function loadReports(){
-    const {data, error} = await sb.from('reports').select('id,username,place,reason,tags,created_at').order('created_at', {ascending: false}).limit(500);
-    if(!error){ REPORTS = data; if(document.getElementById('ov').classList.contains('box')) drawNotes(); }
+    const {data, error} = await sb.from('reports').select('*').order('created_at', {ascending: false}).limit(500);
+    if(error) return;
+    REPORTS = data;
+    const redraw = () => { if(document.getElementById('ov').classList.contains('box')) drawNotes(); };
+    redraw();
+    if(!KAKAO_JS_KEY) return;
+    for(const r of REPORTS.filter(x => !x.dong)){
+      try { const [x] = await findJejuPlaces(r.place); if(x && x.dong){ r.dong = x.dong; r.address = r.address || x.address; r.kakao_id = r.kakao_id || x.id; r.guess = true; } } catch(e){}
+    }
+    redraw();
   }
   async function refresh(){
     const {data: {session}} = await sb.auth.getSession();
@@ -830,7 +920,7 @@ const REPORT_TAGS = ['혼자','칵테일','위스키','와인','심야','프라�
     await refresh();
   };
   async function out(){
-    await sb.auth.signOut(); picked.clear();
+    await sb.auth.signOut(); tagSet.clear();
     [...$('rTags').children].forEach(b => b.setAttribute('aria-pressed', 'false'));
     msg('로그아웃했어.'); await refresh();
   }
@@ -839,15 +929,18 @@ const REPORT_TAGS = ['혼자','칵테일','위스키','와인','심야','프라�
     e.preventDefault();
     const place = $('rPlace').value.trim(), reason = $('rWhy').value.trim();
     if(!place) return msg('장소 이름을 적어 줘.');
+    if(KAKAO_JS_KEY && !picked) return msg('"카카오맵에서 찾기"를 눌러 장소를 골라 줘. 동네가 함께 붙어.');
     if(reason.length < 5) return msg('고른 이유를 5자 이상 적어 줘.');
     $('sendGo').disabled = true; msg('보내는 중…');
-    const {error} = await sb.from('reports').insert({place, reason, tags: [...picked]});
+    const row = {place, reason, tags: [...tagSet]};
+    if(picked){ row.place = picked.name.slice(0, 40); row.address = picked.address.slice(0, 120); row.dong = picked.dong || null; if(picked.id) row.kakao_id = String(picked.id); }
+    const {error} = await sb.from('reports').insert(row);
     $('sendGo').disabled = false;
     if(error){
       if(error.code === '23505'){ msg('이 계정은 이미 제보했어. 계정 하나에 한 번만 할 수 있어.'); return refresh(); }
       return msg('보내지 못했어. 잠시 뒤 다시 해 줘.');
     }
-    $('rPlace').value = $('rWhy').value = '';
+    $('rPlace').value = $('rWhy').value = ''; picked = null; $('rPicked').hidden = true;
     msg('제보를 보냈어! 아래 쪽지함에 분홍 쪽지로 보여.');
     await refresh(); await loadReports();
   };
