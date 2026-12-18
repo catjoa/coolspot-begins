@@ -153,6 +153,28 @@ body.stars #modeBack{display:inline-flex}
 #sc .scRow a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#fee500;color:#191600;text-decoration:none;font-size:15px}
 #scBack{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:15px;color:#26304a;padding:8px 12px 8px 6px;border-radius:10px}
 #scBack:hover{background:rgba(38,48,74,.07)} #scBack:focus-visible{outline:2px solid #1f2a4a}
+#rep{margin:0 0 16px;padding:14px 16px;border-radius:16px;background:#fff4f8;box-shadow:inset 0 0 0 1px #ffd3e4}
+#rep h3{margin:0 0 6px;font:18px/1.3 'Gowun Dodum',sans-serif;color:#9b2c5e}
+#rep [hidden]{display:none!important}
+#rep .rnote{margin:4px 0 8px;font-size:14px;line-height:1.6;color:#4a5370;word-break:keep-all}
+#rep .rwarn{margin:6px 0 0;font-size:12px;line-height:1.55;color:#a0522d;word-break:keep-all}
+#rep .rmsg{margin:8px 0 0;font-size:14px;color:#9b2c5e;min-height:0}
+#rep .rmsg:empty{display:none}
+#rep label,#rep .rlab{display:block;margin:8px 0 0;font-size:13px;color:#4a5370}
+#rep input,#rep textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:44px;border:1px solid #e3c1d2;border-radius:10px;padding:8px 12px;font:15px 'Gowun Dodum',sans-serif;background:#fff;color:#26304a}
+#rep textarea{resize:vertical;line-height:1.5}
+#rep input:focus-visible,#rep textarea:focus-visible{outline:2px solid #9b2c5e;outline-offset:1px}
+#rep form>button[type=submit]{margin-top:12px;min-height:44px;padding:0 20px;border:0;border-radius:12px;background:#9b2c5e;color:#fff;font:15px 'Gowun Dodum',sans-serif;cursor:pointer}
+#rep form>button[type=submit]:disabled{opacity:.55;cursor:wait}
+#rep .rtabs{display:flex;gap:4px;margin:4px 0 2px}
+#rep .rtabs button{all:unset;cursor:pointer;font-size:14px;padding:6px 14px;border-radius:999px;color:#9b2c5e}
+#rep .rtabs button[aria-selected=true]{background:#9b2c5e;color:#fff}
+#rep .rtabs button:focus-visible,#rep .link:focus-visible{outline:2px solid #1f2a4a}
+#rep .link{all:unset;cursor:pointer;color:#2370cd;text-decoration:underline;font-size:13px}
+#rep .chips{margin:6px 0 0}
+#rep .chips button[aria-pressed=true]{background:#9b2c5e;color:#fff}
+.slip.user{background:#fff0f6;box-shadow:0 2px 0 rgba(190,60,120,.18)}
+.slip.user .k{color:#9b2c5e}
 #none{display:none;margin:8px 0 14px;padding:12px 14px;border-radius:12px;background:#f3f6fb;font-size:14px;color:#5d6886}
 
 
@@ -271,7 +293,38 @@ body.stars #modeBack{display:inline-flex}
     <button id="boxBack" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>장소 카드로</button>
     <h2 id="boxT">다른 쿨스팟 쪽지함</h2>
     <span class="ex">예시 데이터</span>
-    <p class="sub">인터넷 후기와 소개글을 줄여 옮긴 쪽지야. 실제 제보가 아니고, 영업시간 같은 건 다를 수 있어.</p>
+    <p class="sub">노란 쪽지는 인터넷 후기와 소개글을 줄여 옮긴 예시야. 영업시간 같은 건 다를 수 있어. 분홍 쪽지는 가입한 사람이 직접 보낸 제보야.</p>
+    <section id="rep" aria-labelledby="repT">
+      <h3 id="repT">✎ 내 쿨스팟 제보하기</h3>
+      <p class="rnote" id="repOff">제보 기능은 준비 중이야.</p>
+      <div id="repAuth" hidden>
+        <p class="rnote">아이디와 비밀번호만 있으면 돼. 계정 하나에 제보는 한 번만 할 수 있어.</p>
+        <div class="rtabs" role="tablist"><button type="button" role="tab" id="tabIn" aria-selected="true">로그인</button><button type="button" role="tab" id="tabUp" aria-selected="false">가입하기</button></div>
+        <form id="authF" novalidate>
+          <label>아이디 <input id="uid" autocomplete="username" maxlength="16" inputmode="latin" placeholder="영어 소문자·숫자·_ 4~16자"></label>
+          <label>비밀번호 <input id="upw" type="password" autocomplete="current-password" maxlength="72" placeholder="6자 이상"></label>
+          <label id="pw2L" hidden>비밀번호 한 번 더 <input id="upw2" type="password" autocomplete="new-password" maxlength="72"></label>
+          <p class="rwarn" id="upHint" hidden>다른 사이트에서 쓰는 비밀번호는 쓰지 마. 비밀번호를 잊으면 찾을 수 없어. 아이디는 내 제보 쪽지에 함께 보여.</p>
+          <button type="submit" id="authGo">로그인</button>
+        </form>
+      </div>
+      <div id="repForm" hidden>
+        <p class="rnote"><b id="meId"></b>로 로그인했어. <button type="button" class="link" id="outB">로그아웃</button></p>
+        <form id="sendF" novalidate>
+          <label>장소 이름 <input id="rPlace" maxlength="40" placeholder="예) 탑동 방파제 벤치"></label>
+          <label>이 장소를 고른 이유 <textarea id="rWhy" maxlength="300" rows="3" placeholder="5자 이상, 300자까지"></textarea></label>
+          <span class="rlab" id="tagLab">분위기 태그 (5개까지)</span>
+          <div class="chips" id="rTags" role="group" aria-labelledby="tagLab"></div>
+          <button type="submit" id="sendGo">제보 보내기</button>
+          <p class="rwarn">보내면 바로 쪽지함에 공개되고, 고치거나 다시 보낼 수 없어.</p>
+        </form>
+      </div>
+      <div id="repDone" hidden>
+        <p class="rnote"><b id="meId2"></b>로 로그인했어. <button type="button" class="link" id="outB2">로그아웃</button></p>
+        <p class="rnote">제보는 이미 보냈어. 계정 하나에 한 번만 할 수 있어. 고마워!</p>
+      </div>
+      <p class="rmsg" id="repMsg" role="status" aria-live="polite"></p>
+    </section>
     <input id="q" type="search" placeholder="어떤 분위기를 찾아? 예) 혼자 조용히 한 잔" aria-label="찾는 분위기 입력">
     <div class="chips" id="chips"></div>
     <div id="none"></div>
@@ -521,26 +574,40 @@ CHIPS.forEach(c => { const b = document.createElement('button'); b.type = 'butto
 function words(q){ return q.split(/[\s,.!?]+/).map(w => w.replace(/(이랑|에서|하고|으로|히|게|이|가|을|를|은|는|랑|도)$/,'')).filter(w => w.length >= 1); }
 function hits(n, ws){ let h = 0; ws.forEach(w => { if(n.tags.some(t => t.includes(w) || (w.length >= 2 && w.includes(t)))) h++; }); return h; }
 function el(tag, cls, txt){ const e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+/* 이용자 제보(Supabase에서 불러옴)를 예시 쪽지와 합친다. 같은 이름의 장소면 그 장소에, 아니면 새 장소로. */
+var REPORTS = [];   /* var: 아래 제보 스크립트와 함께 쓰는 값 */
+function allNotes(){
+  const places = ND.places.slice(), notes = ND.notes.slice(), key = t => t.replace(/\s/g, '');
+  REPORTS.forEach(r => {
+    let p = places.find(x => key(x.name) === key(r.place));
+    if(!p){ p = {id: 'u' + r.id, name: r.place, type: '이용자 제보 장소', area: '위치 확인 안 됨', kakao: null, map_search: 'https://map.kakao.com/link/search/' + encodeURIComponent(r.place), verify: []}; places.push(p); }
+    notes.push({id: 'r' + r.id, place_id: p.id, kind: '이용자 제보', text: r.reason, tags: r.tags || [], by: r.username, verify: [], user: true});
+  });
+  return {places, notes};
+}
 function drawNotes(){
   const ws = words(qIn.value.trim());
   [...chipsEl.children].forEach(b => b.classList.toggle('on', ws.includes(b.textContent)));
-  const groups = ND.places.map(p => {
-    const ns = ND.notes.filter(n => n.place_id === p.id).map(n => ({n, h: ws.length ? hits(n, ws) : 0}));
+  const D = allNotes();
+  const groups = D.places.map(p => {
+    const ns = D.notes.filter(n => n.place_id === p.id).map(n => ({n, h: ws.length ? hits(n, ws) : 0}));
     return {p, ns, score: ns.reduce((a, x) => a + x.h, 0)};
   });
   let shown = ws.length ? groups.filter(g => g.score > 0) : groups;
   none.style.display = 'none';
   if(ws.length && !shown.length){ none.textContent = '이 분위기의 쪽지는 아직 없어. 대신 전체 쪽지를 보여 줄게.'; none.style.display = 'block'; shown = groups; }
-  shown.sort((a, b) => b.score - a.score || b.ns.length - a.ns.length);
+  const fresh = g => g.ns.some(x => x.n.user) ? 1 : 0;   /* 이용자 제보가 있는 장소를 위로 */
+  shown.sort((a, b) => b.score - a.score || fresh(b) - fresh(a) || b.ns.length - a.ns.length);
   list.innerHTML = '';
   shown.forEach((g, i) => {
     const s = el('section', 'spot'), h = el('h3');
     h.append(el('span', 'rk', (i + 1) + '위'), el('span', '', g.p.name), el('span', 'cnt', '쪽지 ' + g.ns.length + '장'));
     s.append(h, el('p', 'meta', g.p.type + ' · ' + g.p.area));
     g.ns.slice().sort((a, b) => b.h - a.h).forEach(({n, h: hh}) => {
-      const d = el('div', 'slip' + (hh ? ' hit' : ''));
+      const d = el('div', 'slip' + (hh ? ' hit' : '') + (n.user ? ' user' : ''));
       d.append(el('span', 'k', n.kind), document.createTextNode(n.text));
-      const src = el('span', 'src', '출처: '), a = el('a', '', n.source.title); a.href = n.source.url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); d.append(src);
+      if(n.user){ d.append(el('span', 'src', '제보한 사람: ' + n.by + (n.tags.length ? ' · #' + n.tags.join(' #') : ''))); }
+      else { const src = el('span', 'src', '출처: '), a = el('a', '', n.source.title); a.href = n.source.url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); d.append(src); }
       if(n.verify.length){ const dt = el('details', 'chk'), sm = el('summary', '', '⚠ 확인 필요'), ul = el('ul'); n.verify.forEach(v => ul.append(el('li', '', v))); dt.append(sm, ul); d.append(dt); }
       s.append(d);
     });
@@ -692,6 +759,104 @@ document.getElementById('skip').focus();
 size();
 requestAnimationFrame(step);
 }
+</script>
+<script>
+/* ===== 가입·로그인·제보 (Supabase) =====
+   SB_URL, SB_KEY: Supabase > Project Settings > API(Data API)의 Project URL과 공개용 키(anon 또는 publishable).
+   공개용 키는 사이트에 넣어도 되는 키다. 누가 무엇을 할 수 있는지는 supabase/setup.sql의 보안 규칙이 지킨다.
+   secret·service_role 키와 DB 비밀번호는 절대 여기에 넣지 않는다.
+   두 값이 비어 있으면 쪽지함에 '제보 기능은 준비 중이야.'만 보인다. */
+const SB_URL = 'https://jqgmjirxioevpyyfhper.supabase.co', SB_KEY = 'sb_publishable_T5r9VvUWXziAX1OGqDe9HQ_HZC16hcf';
+const ID_DOMAIN = 'coolspot.local';   /* 아이디 → '아이디@coolspot.local'로 가입(메일은 보내지 않음) */
+const REPORT_TAGS = ['혼자','칵테일','위스키','와인','심야','프라이빗','이자카야','차분','바다','산책','야경','데이트','친구랑','비 오는 날'];
+(function(){
+  const $ = id => document.getElementById(id);
+  const msg = t => { $('repMsg').textContent = t || ''; };
+  const show = which => ['repOff','repAuth','repForm','repDone'].forEach(k => { $(k).hidden = k !== which; });
+  if(!SB_URL || !SB_KEY) return;
+  let sb = null, signUp = false;
+  const picked = new Set();
+  REPORT_TAGS.forEach(t => {
+    const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => {
+      if(picked.has(t)) picked.delete(t);
+      else { if(picked.size >= 5){ msg('태그는 5개까지 고를 수 있어.'); return; } picked.add(t); }
+      b.setAttribute('aria-pressed', String(picked.has(t))); msg('');
+    };
+    $('rTags').append(b);
+  });
+  function setTab(up){
+    signUp = up;
+    $('tabIn').setAttribute('aria-selected', String(!up)); $('tabUp').setAttribute('aria-selected', String(up));
+    $('pw2L').hidden = !up; $('upHint').hidden = !up;
+    $('authGo').textContent = up ? '가입하기' : '로그인';
+    $('upw').autocomplete = up ? 'new-password' : 'current-password'; msg('');
+  }
+  $('tabIn').onclick = () => setTab(false); $('tabUp').onclick = () => setTab(true);
+  async function loadReports(){
+    const {data, error} = await sb.from('reports').select('id,username,place,reason,tags,created_at').order('created_at', {ascending: false}).limit(500);
+    if(!error){ REPORTS = data; if(document.getElementById('ov').classList.contains('box')) drawNotes(); }
+  }
+  async function refresh(){
+    const {data: {session}} = await sb.auth.getSession();
+    const me = session ? session.user : null;
+    if(!me){ show('repAuth'); return; }
+    $('meId').textContent = $('meId2').textContent = (me.email || '').split('@')[0];
+    const {data} = await sb.from('reports').select('id').eq('user_id', me.id).maybeSingle();
+    show(data ? 'repDone' : 'repForm');
+  }
+  function authErr(e){
+    const t = (e.message || '').toLowerCase();
+    if(e.code === 'user_already_exists' || t.includes('already')) return '이미 있는 아이디야. 다른 아이디를 써 줘.';
+    if(e.code === 'invalid_credentials' || t.includes('invalid login')) return '아이디나 비밀번호가 맞지 않아.';
+    if(e.status === 429 || t.includes('rate')) return '잠깐 사이에 시도가 많았어. 조금 뒤에 다시 해 줘.';
+    if(e.code === 'weak_password' || t.includes('password')) return '비밀번호가 너무 쉬워. 더 길게 만들어 줘.';
+    return '잘 안 됐어. 잠시 뒤 다시 해 줘.';
+  }
+  $('authF').onsubmit = async e => {
+    e.preventDefault();
+    const id = $('uid').value.trim().toLowerCase(), pw = $('upw').value;
+    if(!/^[a-z0-9_]{4,16}$/.test(id)) return msg('아이디는 영어 소문자, 숫자, _ 로 4~16자야.');
+    if(pw.length < 6) return msg('비밀번호는 6자 이상이야.');
+    if(signUp && pw !== $('upw2').value) return msg('비밀번호 두 칸이 서로 달라.');
+    $('authGo').disabled = true; msg(signUp ? '가입하는 중…' : '로그인하는 중…');
+    const cred = {email: id + '@' + ID_DOMAIN, password: pw};
+    const {data, error} = signUp ? await sb.auth.signUp(cred) : await sb.auth.signInWithPassword(cred);
+    $('authGo').disabled = false;
+    if(error) return msg(authErr(error));
+    if(signUp && !data.session) return msg('가입은 됐는데 바로 로그인이 안 돼. 관리자 설정이 필요해.');
+    $('upw').value = $('upw2').value = '';
+    msg(signUp ? '가입했어! 이제 제보를 보낼 수 있어.' : '');
+    await refresh();
+  };
+  async function out(){
+    await sb.auth.signOut(); picked.clear();
+    [...$('rTags').children].forEach(b => b.setAttribute('aria-pressed', 'false'));
+    msg('로그아웃했어.'); await refresh();
+  }
+  $('outB').onclick = out; $('outB2').onclick = out;
+  $('sendF').onsubmit = async e => {
+    e.preventDefault();
+    const place = $('rPlace').value.trim(), reason = $('rWhy').value.trim();
+    if(!place) return msg('장소 이름을 적어 줘.');
+    if(reason.length < 5) return msg('고른 이유를 5자 이상 적어 줘.');
+    $('sendGo').disabled = true; msg('보내는 중…');
+    const {error} = await sb.from('reports').insert({place, reason, tags: [...picked]});
+    $('sendGo').disabled = false;
+    if(error){
+      if(error.code === '23505'){ msg('이 계정은 이미 제보했어. 계정 하나에 한 번만 할 수 있어.'); return refresh(); }
+      return msg('보내지 못했어. 잠시 뒤 다시 해 줘.');
+    }
+    $('rPlace').value = $('rWhy').value = '';
+    msg('제보를 보냈어! 아래 쪽지함에 분홍 쪽지로 보여.');
+    await refresh(); await loadReports();
+  };
+  const lib = document.createElement('script');
+  lib.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  lib.onerror = () => msg('제보 기능을 불러오지 못했어. 잠시 뒤 다시 열어 줘.');
+  lib.onload = async () => { sb = window.supabase.createClient(SB_URL, SB_KEY); show('repAuth'); await refresh(); loadReports(); };
+  document.head.appendChild(lib);
+})();
 </script>
 </body>
 </html>
