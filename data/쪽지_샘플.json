@@ -56,20 +56,6 @@
       "map_search": "https://map.kakao.com/link/search/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"
     },
     {
-      "id": "p5",
-      "name": "헤이주드",
-      "type": "퓨전한식",
-      "address": "제주시 남성로3길 27 1층",
-      "area": "원도심(남성로 일대로 추정)",
-      "kakao": "https://place.map.kakao.com/580928299",
-      "verify": [
-        "바가 아니라 퓨전한식 가게로 등록돼 있음(사용자가 알려 준 분위기와 다를 수 있음)",
-        "같은 이름의 '헤이주드바'(서울 추정, 폐업)와 다른 곳임",
-        "직접 찾은 방문 후기가 거의 없음"
-      ],
-      "map_search": "https://map.kakao.com/link/search/%ED%97%A4%EC%9D%B4%EC%A3%BC%EB%93%9C"
-    },
-    {
       "id": "p6",
       "name": "세리바",
       "type": "위스키바",
@@ -81,20 +67,6 @@
         "영업시간이 자료마다 다름"
       ],
       "map_search": "https://map.kakao.com/link/search/%EC%84%B8%EB%A6%AC%EB%B0%94"
-    },
-    {
-      "id": "p7",
-      "name": "허클베리핀",
-      "type": "호프·위스키바",
-      "address": "제주시 노형5길 44",
-      "area": "신제주(노형동) — 원도심 밖",
-      "kakao": null,
-      "verify": [
-        "원도심이 아니라 신제주 쪽",
-        "'가게 이전' 이야기가 있어 현재 위치 확인 필요",
-        "리뷰 표본이 적음(평점 3.9, 4건)"
-      ],
-      "map_search": "https://map.kakao.com/link/search/%ED%97%88%ED%81%B4%EB%B2%A0%EB%A6%AC%ED%95%80"
     }
   ],
   "notes": [
@@ -357,69 +329,6 @@
       "example": true
     },
     {
-      "id": "n13",
-      "place_id": "p5",
-      "place": "헤이주드",
-      "kind": "위치·운영 정보",
-      "text": "남성로3길 27 1층의 퓨전 한식집으로 카카오맵에 등록돼 있다. 영업은 17시~24시로 표시된다.",
-      "tags": [
-        "퓨전한식",
-        "저녁",
-        "원도심"
-      ],
-      "source": {
-        "title": "카카오맵 — 헤이주드",
-        "url": "https://place.map.kakao.com/580928299"
-      },
-      "needs_check": true,
-      "verify": [
-        "영업시간은 특정 주 기준 스냅샷 — 확인 필요",
-        "주소의 동네(원도심 여부) 직접 확인 안 함"
-      ],
-      "example": true
-    },
-    {
-      "id": "n14",
-      "place_id": "p5",
-      "place": "헤이주드",
-      "kind": "후기 요약",
-      "text": "블로그 후기 제목에 2만5천원 오마카세라는 표현이 보인다.",
-      "tags": [
-        "오마카세",
-        "가격"
-      ],
-      "source": {
-        "title": "카카오맵 — 헤이주드",
-        "url": "https://place.map.kakao.com/580928299"
-      },
-      "needs_check": true,
-      "verify": [
-        "가격은 후기 제목 한 줄 기준 — 현재 가격 확인 필요",
-        "본문 후기는 직접 읽지 못함"
-      ],
-      "example": true
-    },
-    {
-      "id": "n15",
-      "place_id": "p5",
-      "place": "헤이주드",
-      "kind": "주의",
-      "text": "같은 이름의 '헤이주드바'(서울 쪽 가게로 보이고 폐업)와는 다른 곳이다. 후기를 찾을 땐 섞이지 않게 주의.",
-      "tags": [
-        "주의",
-        "이름 혼동"
-      ],
-      "source": {
-        "title": "카카오맵 — 헤이주드",
-        "url": "https://place.map.kakao.com/580928299"
-      },
-      "needs_check": true,
-      "verify": [
-        "'서울 쪽'이라는 건 전화 지역번호로 한 추정 — 확인 필요"
-      ],
-      "example": true
-    },
-    {
       "id": "n16",
       "place_id": "p6",
       "place": "세리바",
@@ -478,71 +387,6 @@
       "needs_check": true,
       "verify": [
         "영업시간·휴무일 모두 확인 필요(전화 확인 권장)"
-      ],
-      "example": true
-    },
-    {
-      "id": "n19",
-      "place_id": "p7",
-      "place": "허클베리핀",
-      "kind": "후기 요약",
-      "text": "2009년부터 있었다는 후기가 있다. 근처에 대신할 호프집이 없다는 평이다.",
-      "tags": [
-        "호프",
-        "오래된 곳",
-        "동네 단골"
-      ],
-      "source": {
-        "title": "폴레 — 허클베리 핀",
-        "url": "https://polle.com/place/3XgtfP/%ED%97%88%ED%81%B4%EB%B2%A0%EB%A6%AC%20%ED%95%80"
-      },
-      "needs_check": true,
-      "verify": [
-        "연도는 후기 한 건 기준 — 확인 필요",
-        "리뷰 4건뿐"
-      ],
-      "example": true
-    },
-    {
-      "id": "n20",
-      "place_id": "p7",
-      "place": "허클베리핀",
-      "kind": "후기 요약",
-      "text": "테라스 자리가 있어 바람을 맞으며 한 잔 하기 좋다. 위스키와 칵테일, 스몰푸드가 다양하다고 소개됐다.",
-      "tags": [
-        "테라스",
-        "위스키",
-        "바람"
-      ],
-      "source": {
-        "title": "WAUG 매거진 — 노형동 허클베리핀 소개",
-        "url": "https://www.waug.com/magazines/623"
-      },
-      "needs_check": true,
-      "verify": [
-        "테라스 이야기는 매거진 글 한 곳에만 나옴 — 확인 필요"
-      ],
-      "example": true
-    },
-    {
-      "id": "n21",
-      "place_id": "p7",
-      "place": "허클베리핀",
-      "kind": "위치·운영 정보",
-      "text": "전용 주차장이 눈에 안 띄어 뒷골목에 대야 한다는 후기가 있다. 영업은 18시~새벽 2시로 안내된 곳이 있다.",
-      "tags": [
-        "주차 불편",
-        "심야",
-        "저녁"
-      ],
-      "source": {
-        "title": "WAUG 매거진 — 노형동 허클베리핀 소개",
-        "url": "https://www.waug.com/magazines/623"
-      },
-      "needs_check": true,
-      "verify": [
-        "영업시간은 영문 가이드 기준 — 확인 필요",
-        "가게 이전 이야기가 있어 현재 위치 확인 필요"
       ],
       "example": true
     }
