@@ -16,6 +16,6 @@
 - 푸시는 만든 사람이 원할 때만. `git add`는 파일을 골라서. 커밋 메시지는 한국어.
 
 ## 작업 방법
-- 본체는 `쿨스팟비긴즈_구슬시안.html` 한 파일(빌드 없음). 확인은 `python -m http.server 8765 --bind 127.0.0.1` 후 브라우저로.
+- 본체는 `쿨스팟비긴즈.html` 한 파일(빌드 없음). 확인은 `python -m http.server 8765 --bind 127.0.0.1` 후 브라우저로.
 - `data/쪽지_샘플.json`을 고치면 본체의 `<script id="notesData">`에 다시 붙여 넣어야 한다(개발기록 7번의 스크립트).
 - `main`에 푸시하면 Vercel(https://coolspot-begins.vercel.app)과 GitHub Pages가 자동으로 다시 배포된다.

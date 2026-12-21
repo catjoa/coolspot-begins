@@ -8,7 +8,7 @@
 import html, json, re, pathlib, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MAIN = '쿨스팟비긴즈_구슬시안.html'
+MAIN = '쿨스팟비긴즈.html'
 SITE = 'https://coolspot-begins.vercel.app/'
 OG_IMG = SITE + 'img/og.png?v=4'
 
