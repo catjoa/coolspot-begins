@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>쿨스팟 비긴즈</title>
+<!-- 링크를 카톡·문자·인스타그램·X 등에 공유하면 보이는 미리보기 (제목, 설명, 그림 img/og.png) -->
+<meta name="description" content="지나치던 제주를 다시 비추는 아카이브. 내가 좋아하는 제주 장소와 사람들이 제보한 쿨스팟을 모았어요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="쿨스팟 비긴즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="쿨스팟 비긴즈 : 제주 웹 아카이빙 사이트">
+<meta property="og:description" content="지나치던 제주를 다시 비추는 아카이브">
+<meta property="og:url" content="https://coolspot-begins.vercel.app/">
+<meta property="og:image" content="https://coolspot-begins.vercel.app/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="밤하늘 위 노란 글씨로 쓴 쿨스팟 비긴즈, 제주 웹 아카이빙 사이트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쿨스팟 비긴즈 : 제주 웹 아카이빙 사이트">
+<meta name="twitter:description" content="지나치던 제주를 다시 비추는 아카이브">
+<meta name="twitter:image" content="https://coolspot-begins.vercel.app/img/og.png">
 <meta name="claude:search" content="동화책 같은 초록 언덕과 해, 뭉게구름이 있는 하늘 위로 무지갯빛 비눗방울 다섯 개가 일렁이며 떠다니는 장소 아카이브 시안. 별가루가 쏟아지는 별 모양 요술봉으로 비눗방울을 가리키면 글귀가 뜨고, 누르면 톡 터지며 실루엣으로 장소를 맞혀 본 뒤 짜잔 하고 장소와 짧은 에세이, 지도 바로가기가 열린다. 시작할 때 별이 뜬 검은 화면에 노란 글자가 뒤로 눕혀진 채 위로 흘러가는 오프닝 자막이 나온다. 어린이 플래시 게임, 동화 그림책, 블라인드 뽑기를 닮았다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.0/dist/galmuri.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Jua&display=swap">
@@ -82,6 +98,13 @@ footer span{display:inline-block;padding:10px 20px 11px;border-radius:14px;backg
 #card button:hover{background:#2c3a63}
 #map{display:none;background:#fee500;color:#191600;box-shadow:0 8px 18px -10px rgba(140,120,0,.7)}
 #map.on{display:inline-flex}
+.mapRow{display:flex;justify-content:flex-end;margin-top:20px}
+.mapRow:has(#map:not(.on)){display:none}
+#map{min-height:42px;padding:0 18px}
+#card #share{display:none;width:46px;padding:0;border-radius:50%}
+#card #share.on{display:inline-flex}
+#shareMsg{margin:10px 0 0;min-height:0;text-align:right;font:14px 'Gowun Dodum',sans-serif;color:#26304a}
+#shareMsg:empty{display:none}
 #card button.alt{background:transparent;color:#26304a;box-shadow:inset 0 0 0 1px rgba(38,48,74,.22)}
 #card button.alt:hover{background:rgba(38,48,74,.05)}
 #card button.back{background:transparent;box-shadow:none;color:#26304a;padding:0 12px 0 6px;gap:4px;margin-left:-6px}
@@ -90,7 +113,7 @@ footer span{display:inline-block;padding:10px 20px 11px;border-radius:14px;backg
 #card button:active,#map:active{transform:translateY(1px)}
 button:focus-visible,#map:focus-visible{outline:2px solid #1f2a4a;outline-offset:3px}
 /* ===== 쪽지함 ===== */
-#card #notesB{display:none;width:100%;margin-top:20px;min-height:48px;border-radius:14px;cursor:pointer;font:15px 'Gowun Dodum',sans-serif;
+#card #notesB{display:none;width:100%;margin-top:12px;min-height:48px;border-radius:14px;cursor:pointer;font:15px 'Gowun Dodum',sans-serif;
   background:#fff6c7!important;color:#26304a!important;box-shadow:inset 0 0 0 1px rgba(200,160,0,.35)!important;gap:8px}
 #card #notesB.on{display:inline-flex}
 #card #notesB:hover{background:#ffef9e!important}
@@ -233,6 +256,7 @@ body.stars #modeBack{display:inline-flex}
   #box,#sc{padding:20px 16px 18px;border-radius:20px}
   #card h2,#sc h2{font-size:23px}
   #card .row{margin-top:18px}
+  .mapRow{margin-top:16px}
   #modeBack{left:10px;top:10px}
 }
 </style>
@@ -317,13 +341,15 @@ body.stars #modeBack{display:inline-flex}
     <p class="q" id="quote"></p>
     <div id="ph"><img id="pic" alt=""><small id="cr"></small></div>
     <div id="essay"></div>
+    <div class="mapRow"><a id="map" href="#" target="_blank" rel="noopener">카카오맵에서 보기</a></div>
     <button id="notesB" type="button"><span aria-hidden="true">✉</span> 다른 쿨스팟 쪽지 보기</button>
     <button id="starB" type="button"><span aria-hidden="true">✦</span> 별사탕 보기</button>
     <div class="row">
       <button id="close" class="back" type="button" aria-label="다른 비눗방울 고르기, 처음 화면으로 돌아가기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>다른 비눗방울 고르기</span></button>
       <button id="go" type="button">짜잔!</button>
-      <a id="map" href="#" target="_blank" rel="noopener">카카오맵에서 보기</a>
+      <button id="share" type="button" aria-label="쿨스팟 비긴즈 공유하기" title="공유하기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
+    <p id="shareMsg" role="status"></p>
   </div>
   <div id="box" role="region" aria-labelledby="boxT">
     <button id="boxBack" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>장소 카드로</button>
@@ -604,7 +630,7 @@ function open(i){
   setPic(i,false);
   card.style.setProperty('--pc', '#9fb4d8'); card.classList.remove('flip');
   go.style.display = ''; notesB.classList.remove('on'); starB.classList.remove('on'); ov.classList.remove('box');
-  document.getElementById('map').classList.remove('on');
+  document.getElementById('map').classList.remove('on'); shareB.classList.remove('on'); shareMsg.textContent = '';
   ov.classList.add('on'); go.focus();
 }
 function reveal(){
@@ -614,11 +640,25 @@ function reveal(){
   p.essay.forEach(t => { const el = document.createElement('p'); el.textContent = t; es.appendChild(el); });
   setPic(cur,true);
   card.style.setProperty('--pc', p.color); card.classList.remove('flip'); void card.offsetWidth; card.classList.add('flip');
-  const mp = document.getElementById('map'); mp.href = 'https://map.kakao.com/link/map/' + p.map; mp.classList.add('on');
+  const mp = document.getElementById('map'); mp.href = 'https://map.kakao.com/link/map/' + p.map; mp.classList.add('on'); shareB.classList.add('on');
   go.style.display = 'none'; notesB.classList.add('on'); starB.classList.add('on'); closeB.focus({preventScroll:true}); card.scrollTop = 0;
 }
 function shut(){ ov.classList.remove('on','box','star'); const m = curObj; curObj = null; cur = -1; if(m) setTimeout(() => respawn(m), 250); }
 go.addEventListener('click', reveal);
+/* 공유: 휴대폰(그리고 지원하는 컴퓨터)은 기본 공유창 → 카톡·문자·인스타그램·X 등. 공유창이 없으면 링크를 복사한다.
+   받는 쪽 링크 미리보기 제목은 <head>의 og:title("쿨스팟 비긴즈 : 제주 웹 아카이빙 사이트") */
+const SHARE_URL = 'https://coolspot-begins.vercel.app/', SHARE_TITLE = '쿨스팟 비긴즈 : 제주 웹 아카이빙 사이트';
+const shareB = document.getElementById('share'), shareMsg = document.getElementById('shareMsg');
+shareB.addEventListener('click', async () => {
+  shareMsg.textContent = '';
+  const data = {title: SHARE_TITLE, text: SHARE_TITLE, url: SHARE_URL};
+  if(navigator.share && (!navigator.canShare || navigator.canShare(data))){
+    try { await navigator.share(data); return; }
+    catch(e){ if(e.name === 'AbortError') return; }   /* 공유창을 닫은 것이면 그냥 끝 */
+  }
+  try { await navigator.clipboard.writeText(SHARE_TITLE + '\n' + SHARE_URL); shareMsg.textContent = '링크를 복사했어요. 카톡이나 문자에 붙여 넣어 주세요.'; }
+  catch(e){ shareMsg.textContent = '이 주소를 복사해 주세요: ' + SHARE_URL; }
+});
 closeB.addEventListener('click', shut);
 /* ===== 쪽지함 ===== */
 const ND = JSON.parse(document.getElementById('notesData').textContent);
