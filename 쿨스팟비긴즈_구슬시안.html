@@ -192,8 +192,12 @@ body.stars #modeBack{display:inline-flex}
 #rep .chips button[aria-pressed=true]{background:#9b2c5e;color:#fff}
 .slip.user{background:#fff0f6;box-shadow:0 2px 0 rgba(190,60,120,.18)}
 .slip.user .k{color:#9b2c5e}
-.spot.mine{box-shadow:inset 0 0 0 2px #9b2c5e,0 6px 16px -10px rgba(155,44,94,.55)}
-.spot .mineTag{display:inline-block;margin:0 0 6px;padding:3px 10px;border-radius:999px;background:#9b2c5e;color:#fff;font-size:13px}
+.spot.mine{box-shadow:inset 0 0 0 2px #e0b000,0 6px 16px -10px rgba(190,140,0,.6)}
+.spot .mineTag{display:inline-block;margin:0 0 6px;padding:3px 10px;border-radius:999px;background:#ffd84a;color:#4a3a00;font-size:13px}
+/* 내가 보낸 쪽지는 노란색, 다른 사람이 보낸 쪽지는 분홍색 */
+.slip.user.mine{background:#fff4c2;box-shadow:inset 0 0 0 1.5px #f0c419,0 2px 0 rgba(200,160,0,.25)}
+.slip.user.mine .k{color:#8a6a00}
+.spot.mine .rk{color:#a07800}
 #none{display:none;margin:8px 0 14px;padding:12px 14px;border-radius:12px;background:#f3f6fb;font-size:14px;color:#5d6886}
 
 
@@ -324,7 +328,7 @@ body.stars #modeBack{display:inline-flex}
   <div id="box" role="region" aria-labelledby="boxT">
     <button id="boxBack" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>장소 카드로</button>
     <h2 id="boxT">다른 쿨스팟 쪽지함</h2>
-    <p class="sub">분홍 쪽지는 가입한 사람이 직접 보낸 제보예요.</p>
+    <p class="sub">분홍 쪽지는 가입한 사람이 직접 보낸 제보예요.<span id="mineNote" hidden><br>노란 쪽지는 내가 보낸 제보예요.</span></p>
     <section id="rep" aria-labelledby="repT">
       <h3 id="repT">✎ 내 쿨스팟 제보하기</h3>
       <p class="rnote" id="repOff">제보 기능은 준비 중이야.</p>
@@ -673,6 +677,7 @@ function drawNotes(){
   const mine = g => g.ns.some(x => x.n.mine) ? 1 : 0;   /* 내가 제보한 곳은 늘 맨 위 */
   shown.sort((a, b) => mine(b) - mine(a) || b.score - a.score || b.ns.length - a.ns.length);
   list.innerHTML = '';
+  document.getElementById('mineNote').hidden = !D.notes.some(n => n.mine);
   let rank = 0;
   shown.forEach(g => {
     const my = mine(g), s = el('section', 'spot' + (my ? ' mine' : '')), h = el('h3');
@@ -680,8 +685,8 @@ function drawNotes(){
     h.append(el('span', 'rk', my ? '내 쿨스팟' : (++rank) + '위'), el('span', '', g.p.name), el('span', 'cnt', '쪽지 ' + g.ns.length + '장'));
     s.append(h, el('p', 'meta', [g.p.type, g.p.dong, g.p.area].filter(Boolean).join(' · ')));
     g.ns.slice().sort((a, b) => b.h - a.h).forEach(({n, h: hh}) => {
-      const d = el('div', 'slip' + (hh ? ' hit' : '') + (n.user ? ' user' : ''));
-      d.append(el('span', 'k', n.kind), document.createTextNode(n.text));
+      const d = el('div', 'slip' + (hh ? ' hit' : '') + (n.user ? ' user' : '') + (n.mine ? ' mine' : ''));
+      d.append(el('span', 'k', n.mine ? '내 제보' : n.kind), document.createTextNode(n.text));
       if(n.user){ d.append(el('span', 'src', '제보한 사람: ' + n.by + (n.mine ? ' (나)' : '') + (n.tags.length ? ' · #' + n.tags.join(' #') : ''))); }
       else { const src = el('span', 'src', '출처: '), a = el('a', '', n.source.title); a.href = n.source.url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); d.append(src); }
       if(n.verify.length){ const dt = el('details', 'chk'), sm = el('summary', '', '⚠ 확인 필요'), ul = el('ul'); n.verify.forEach(v => ul.append(el('li', '', v))); dt.append(sm, ul); d.append(dt); }
