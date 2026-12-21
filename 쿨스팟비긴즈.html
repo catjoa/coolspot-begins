@@ -180,9 +180,20 @@ body.stars #modeBack{display:inline-flex}
   border:1px solid rgba(255,255,255,.95);box-shadow:0 30px 60px -20px rgba(28,38,70,.45);font-family:'Gowun Dodum',sans-serif;animation:rise .35s cubic-bezier(.2,.9,.3,1.1)}
 #scPh{position:relative;aspect-ratio:4/3;margin:12px 0 16px;border-radius:16px;overflow:hidden;background:#eef2f8;box-shadow:inset 0 0 0 1px rgba(38,48,74,.06)}
 #scPh[hidden]{display:none}
-#scPic{display:block;width:100%;height:100%;object-fit:cover;filter:blur(16px) saturate(1.1);transform:scale(1.2);transition:filter .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
-#scPh.show #scPic{filter:none;transform:none}
-@media (prefers-reduced-motion: reduce){#scPic{transition:none}}
+/* 별사탕 사진: 여러 장이면 옆으로 밀어서(휴대폰) 또는 화살표로(컴퓨터) 넘긴다 */
+#scTrack{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#scTrack::-webkit-scrollbar{display:none}
+#scTrack img{display:block;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always}
+#scTrack{filter:blur(16px) saturate(1.1);transform:scale(1.2);transition:filter .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+#scPh.show #scTrack{filter:none;transform:none}
+@media (prefers-reduced-motion: reduce){#scTrack{transition:none}}
+.scNav{position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.82);color:#26304a;font:22px/36px sans-serif;cursor:pointer;box-shadow:0 4px 12px -4px rgba(0,0,0,.35);transition:opacity .2s}
+.scNav:disabled{opacity:0;pointer-events:none}
+.scNav[hidden]{display:none}
+#scPrev{left:8px} #scNext{right:8px}
+#scDots{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+#scDots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 3px rgba(0,0,0,.35);transition:background .2s,transform .2s}
+#scDots i.on{background:#fff;transform:scale(1.25)}
 #ov.star #card,#ov.star #box{display:none} #ov.star #sc{display:block}
 #sc h2{display:flex;align-items:center;gap:10px;font:26px/1.2 'Gowun Dodum',sans-serif;margin:4px 0 4px;color:#1b2340}
 #sc h2::before{content:'';flex:none;width:12px;height:12px;border-radius:50%;background:var(--pc,#c9b8ff);box-shadow:0 0 0 4px color-mix(in srgb,var(--pc,#c9b8ff) 25%,transparent)}
@@ -406,7 +417,7 @@ body.stars #modeBack{display:inline-flex}
     <div id="list"></div>
   </div>
   <div id="sc" role="region" aria-labelledby="scT">
-    <div id="scPh" hidden><img id="scPic" alt=""></div>
+    <div id="scPh" hidden><div id="scTrack"></div><button id="scPrev" class="scNav" type="button" aria-label="이전 사진">‹</button><button id="scNext" class="scNav" type="button" aria-label="다음 사진">›</button><div id="scDots" aria-hidden="true"></div></div>
     <h2 id="scT"></h2>
     <p class="meta" id="scMeta"></p>
     <div id="scNotes"></div>
@@ -787,14 +798,25 @@ document.getElementById('boxBack').addEventListener('click', () => { ov.classLis
    STAR_TALK_ALL: 모든 별사탕이 같이 쓰는 혼잣말 문장(가게 이름이나 가게별 문장은 말하지 않는다).
    별사탕 화면에서 별사탕들이 이 문장 중 하나를 골라 번갈아 혼잣말한다. 여기만 고치면 된다. */
 const STAR_TALK_ALL = ['적당한 음주를 지향합니다', '과음은 금물', '오늘도 마시냐는 나쁜 말은 ㄴㄴ', '원래 일 끝나면 한 잔 해야 합니다', '비 오면 비 와서 맑으면 맑다고', '술꾼은 술을 줄일지언정...', '술 마시는 데 시계가 왜 필요하나', '오늘은 마셔야지', '이것만 마시고 일어날 거예요', '술이 술술,', '간 파괴라는 나쁜 말은 ㄴㄴ'];
-/* 별사탕 카드 사진: 가게 이름 → 사진 파일, 보일 부분(가로% 세로%) */
+/* 별사탕 카드 사진: 가게 이름 → [사진 파일, 보일 부분(가로% 세로%)] 목록.
+   사진을 더 넣으려면 img 폴더에 넣고 그 가게 줄에 한 칸 더 적는다. 두 장 이상이면 옆으로 넘겨 볼 수 있다. */
 const STAR_PHOTOS = {
-  '바이트포엣츠': ['img/바이트포엣츠.jpg', '50% 55%'],
-  '중립': ['img/중립.jpg', '50% 28%'],
-  '코나카 제주시청': ['img/코나카.jpg', '50% 52%'],
-  '포티파이브': ['img/포티파이브.jpg', '50% 72%'],
-  '세리바': ['img/세리바.jpg', '50% 10%'],
+  '바이트포엣츠': [['img/바이트포엣츠.jpg', '50% 55%'], ['img/바이트포엣츠2.jpg', '50% 55%']],
+  '중립': [['img/중립.jpg', '50% 28%'], ['img/중립2.jpg', '50% 42%']],
+  '코나카 제주시청': [['img/코나카.jpg', '50% 52%'], ['img/코나카2.jpg', '50% 60%']],
+  '포티파이브': [['img/포티파이브.jpg', '50% 72%']],
+  '세리바': [['img/세리바.jpg', '50% 10%']],
 };
+const scTrack = document.getElementById('scTrack'), scPrev = document.getElementById('scPrev'), scNext = document.getElementById('scNext'), scDots = document.getElementById('scDots');
+const scAt = () => Math.round(scTrack.scrollLeft / (scTrack.clientWidth || 1));
+function scSync(){
+  const n = scTrack.children.length, k = scAt();
+  scPrev.disabled = k <= 0; scNext.disabled = k >= n - 1;
+  [...scDots.children].forEach((d, j) => d.classList.toggle('on', j === k));
+}
+scTrack.addEventListener('scroll', scSync, {passive: true});
+scPrev.addEventListener('click', () => scTrack.scrollBy({left: -scTrack.clientWidth, behavior: 'smooth'}));
+scNext.addEventListener('click', () => scTrack.scrollBy({left: scTrack.clientWidth, behavior: 'smooth'}));
 const STAR_COLORS = ['#ff9ec7','#ffd36e','#9fd8ff','#c5a8ff','#9ee6b8','#ffb38a','#f7a8e0'];
 const starB = document.getElementById('starB'), modeBack = document.getElementById('modeBack'), footSpan = document.querySelector('footer span');
 function candySVG(c, k){
@@ -913,9 +935,16 @@ function openStar(i){
   sc.style.setProperty('--pc', g.color);
   document.getElementById('scT').textContent = g.name;
   document.getElementById('scMeta').textContent = [g.type, g.dong, g.area].filter(Boolean).join(' · ');
-  const ph = STAR_PHOTOS[g.name], scPh = document.getElementById('scPh'), scPic = document.getElementById('scPic');
-  scPh.hidden = !ph; scPh.classList.remove('show');
-  if(ph){ scPic.src = ph[0]; scPic.style.objectPosition = ph[1]; scPic.alt = g.name + ' 사진'; setTimeout(() => scPh.classList.add('show'), 60); }
+  const ph = STAR_PHOTOS[g.name] || [], scPh = document.getElementById('scPh');
+  scPh.hidden = !ph.length; scPh.classList.remove('show');
+  scTrack.innerHTML = ''; scDots.innerHTML = '';
+  ph.forEach(([src, pos], j) => {
+    const im = el('img'); im.src = src; im.style.objectPosition = pos; im.draggable = false;
+    im.alt = g.name + ' 사진' + (ph.length > 1 ? ' ' + (j + 1) + '/' + ph.length : '');
+    scTrack.append(im); if(ph.length > 1) scDots.append(el('i'));
+  });
+  scPrev.hidden = scNext.hidden = ph.length < 2;
+  if(ph.length){ scTrack.scrollLeft = 0; scSync(); setTimeout(() => scPh.classList.add('show'), 60); }
   const box = document.getElementById('scNotes'); box.innerHTML = '';   /* 노란 예시 쪽지는 뺐다(2026-12-21) */
   if(g.verify.length){ const dt = el('details', 'chk'), sm = el('summary', '', '⚠ 이 장소 정보도 확인 필요'), ul = el('ul'); g.verify.forEach(v => ul.append(el('li', '', v))); dt.append(sm, ul); box.append(dt); }
   document.getElementById('scMap').href = g.kakao || g.map_search;
