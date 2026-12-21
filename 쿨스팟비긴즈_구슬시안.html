@@ -488,7 +488,8 @@ function step(){
 }
 function showTip(i, finger){
   if(i < 0){ tip.classList.remove('on'); return; }
-  tip.textContent = ACT[i].d.phrase || '✎ 한 줄 글귀가 들어갈 자리';
+  tip.textContent = ACT[i].star ? STAR_TALK_ALL[Math.random()*STAR_TALK_ALL.length|0]   /* 별사탕은 가게 이름 대신 공통 혼잣말 */
+    : (ACT[i].d.phrase || '✎ 한 줄 글귀가 들어갈 자리');
   if(finger){ const m = document.createElement('span'); m.className = 'more'; m.textContent = '한 번 더 톡 누르면 열려요'; tip.append(m); }
   tip.classList.add('on');
 }
@@ -705,15 +706,8 @@ const finger = () => matchMedia('(pointer:coarse)').matches;
 notesB.addEventListener('click', () => { ov.classList.add('box'); drawNotes(); document.getElementById('box').scrollTop = 0; (finger() ? document.getElementById('boxBack') : qIn).focus({preventScroll:true}); });
 document.getElementById('boxBack').addEventListener('click', () => { ov.classList.remove('box'); notesB.focus({preventScroll:true}); });
 /* ===== 별사탕 (술집) =====
-   STAR_TALK: 별사탕마다 혼잣말 문장. STAR_TALK_ALL: 모든 별사탕이 같이 쓰는 문장.
+   STAR_TALK_ALL: 모든 별사탕이 같이 쓰는 혼잣말 문장(가게 이름이나 가게별 문장은 말하지 않는다).
    별사탕 화면에서 별사탕들이 이 문장 중 하나를 골라 번갈아 혼잣말한다. 여기만 고치면 된다. */
-const STAR_TALK = {
-  '바이트포엣츠': ['간 파괴라는 나쁜 말은 ㄴㄴ'],
-  '중립': ['술이 술술,'],
-  '코나카 제주시청': ['이것만 마시고 일어날 거예요'],
-  '포티파이브': ['오늘은 마셔야지'],
-  '세리바': ['술 마시는 데 시계가 왜 필요하나'],
-};
 const STAR_TALK_ALL = ['적당한 음주를 지향합니다', '과음은 금물', '오늘도 마시냐는 나쁜 말은 ㄴㄴ', '원래 일 끝나면 한 잔 해야 합니다', '비 오면 비 와서 맑으면 맑다고', '술꾼은 술을 줄일지언정...', '술 마시는 데 시계가 왜 필요하나', '오늘은 마셔야지', '이것만 마시고 일어날 거예요', '술이 술술,', '간 파괴라는 나쁜 말은 ㄴㄴ'];
 /* 별사탕 카드 사진: 가게 이름 → 사진 파일, 보일 부분(가로% 세로%) */
 const STAR_PHOTOS = {
@@ -793,7 +787,7 @@ Q = ND.places.map((p, i) => {
 Q.forEach(m => {
   m.talk = document.createElement('div'); m.talk.className = 'talk'; m.talk.setAttribute('aria-hidden', 'true');
   field.appendChild(m.talk);
-  m.lines = [...new Set((STAR_TALK[m.d.name] || []).concat(STAR_TALK_ALL))];   /* 같은 문장이 두 번 들어가지 않게 */
+  m.lines = [...new Set(STAR_TALK_ALL)];   /* 공통 문장만. 같은 문장이 두 번 들어가지 않게 */
   m.said = ''; m.until = 0; m.rest = 0;
 });
 function hush(m){ m.talk.classList.remove('on'); m.until = 0; }
