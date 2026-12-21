@@ -648,21 +648,25 @@ function reveal(){
   const mp = document.getElementById('map'); mp.href = 'https://map.kakao.com/link/map/' + p.map; mp.classList.add('on'); shareB.classList.add('on');
   go.style.display = 'none'; notesB.classList.add('on'); starB.classList.add('on'); closeB.focus({preventScroll:true}); card.scrollTop = 0;
 }
-function shut(){ ov.classList.remove('on','box','star'); const m = curObj; curObj = null; cur = -1; if(m) setTimeout(() => respawn(m), 250); }
+function shut(){ if(location.search.includes('spot=')) history.replaceState(null, '', location.pathname);   /* 공유 링크로 들어왔다면 주소에서 장소 표시를 지운다 */
+  ov.classList.remove('on','box','star'); const m = curObj; curObj = null; cur = -1; if(m) setTimeout(() => respawn(m), 250); }
 go.addEventListener('click', reveal);
 /* 공유: 휴대폰(그리고 지원하는 컴퓨터)은 기본 공유창 → 카톡·문자·인스타그램·X 등. 공유창이 없으면 링크를 복사한다.
    받는 쪽 링크 미리보기 제목은 <head>의 og:title("쿨스팟 비긴즈 : 제주 웹 아카이빙 사이트") */
 const SHARE_URL = 'https://coolspot-begins.vercel.app/', SHARE_TITLE = '쿨스팟 비긴즈 : 제주 웹 아카이빙 사이트';
+/* 장소마다 링크 이름(사진 파일 이름): ?spot=gwandeokjeong 처럼 붙이면 그 장소 카드가 바로 열린다 */
+const SPOT_ID = p => p.img.split('/').pop().replace(/\.\w+$/, '');
+const spotUrl = () => cur >= 0 && P[cur] ? SHARE_URL + '?spot=' + SPOT_ID(P[cur]) : SHARE_URL;
 const shareB = document.getElementById('share'), shareMsg = document.getElementById('shareMsg');
 shareB.addEventListener('click', async () => {
   shareMsg.textContent = '';
-  const data = {title: SHARE_TITLE, text: SHARE_TITLE, url: SHARE_URL};
+  const url = spotUrl(), data = {title: SHARE_TITLE, text: SHARE_TITLE, url};
   if(navigator.share && (!navigator.canShare || navigator.canShare(data))){
     try { await navigator.share(data); return; }
     catch(e){ if(e.name === 'AbortError') return; }   /* 공유창을 닫은 것이면 그냥 끝 */
   }
-  try { await navigator.clipboard.writeText(SHARE_TITLE + '\n' + SHARE_URL); shareMsg.textContent = '링크를 복사했어요. 카톡이나 문자에 붙여 넣어 주세요.'; }
-  catch(e){ shareMsg.textContent = '이 주소를 복사해 주세요: ' + SHARE_URL; }
+  try { await navigator.clipboard.writeText(SHARE_TITLE + '\n' + url); shareMsg.textContent = '링크를 복사했어요. 카톡이나 문자에 붙여 넣어 주세요.'; }
+  catch(e){ shareMsg.textContent = '이 주소를 복사해 주세요: ' + url; }
 });
 closeB.addEventListener('click', shut);
 /* ===== 쪽지함 ===== */
@@ -931,6 +935,15 @@ document.getElementById('skip').focus();
 
 size();
 requestAnimationFrame(step);
+/* 공유 링크(?spot=장소)로 들어오면 오프닝을 건너뛰고 그 장소 카드를 '짜잔!' 뒤 모습으로 바로 연다 */
+(function(){
+  const want = new URLSearchParams(location.search).get('spot');
+  const i = want ? P.findIndex(p => SPOT_ID(p) === want) : -1;
+  if(i < 0) return;
+  intro.remove();
+  const m = M[i]; m.gone = true; m.el.classList.remove('grow','on'); m.el.classList.add('pop'); curObj = m;
+  open(i); reveal();
+})();
 }
 </script>
 <script>
