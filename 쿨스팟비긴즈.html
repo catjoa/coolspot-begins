@@ -251,7 +251,7 @@ body.stars #modeBack{display:inline-flex}
 #stars{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #stage{position:absolute;inset:0;perspective:360px;overflow:hidden}
 #stage::after{content:'';position:absolute;inset:0 0 auto;height:45%;background:linear-gradient(#050506 20%,transparent);pointer-events:none}
-#crawl{position:absolute;left:50%;top:100%;width:min(88vw,620px);margin-left:calc(min(88vw,620px)/-2);color:var(--acc);font:clamp(24px,4.6vw,38px)/1.6 'Galmuri11','Galmuri9',monospace;text-align:justify;transform-origin:50% 100%;animation:crawl 30s linear 9.6s both;word-break:keep-all;overflow-wrap:normal}
+#crawl{position:absolute;left:50%;top:100%;width:min(88vw,620px);margin-left:calc(min(88vw,620px)/-2);color:var(--acc);font:clamp(24px,4.6vw,38px)/1.6 'Galmuri11','Galmuri9',monospace;text-align:justify;transform-origin:50% 100%;opacity:0;animation:crawl 30s linear 9.6s both,crawlIn 1.2s ease-out 9.6s forwards;word-break:keep-all;overflow-wrap:normal}
 #pre,#logo{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;margin:0;pointer-events:none;opacity:0}
 #pre{color:#6fd3f0;font:clamp(20px,3.6vw,30px)/1.7 'Galmuri11','Galmuri9',monospace;animation:pre 6s ease-in-out .6s both}
 #logo svg{width:min(92vw,900px);height:auto;overflow:visible}
@@ -264,8 +264,11 @@ body.stars #modeBack{display:inline-flex}
 @keyframes logo{0%{opacity:0;transform:perspective(600px) translateZ(420px)}1%{opacity:1;transform:perspective(600px) translateZ(325px)}70%{opacity:1}100%{opacity:0;transform:perspective(600px) translateZ(-6000px)}}
 #crawl p{margin:0 0 1.4em}
 @keyframes crawl{0%{top:160%;transform:rotateX(32deg) translateZ(0)}100%{top:-170%;transform:rotateX(32deg) translateZ(-500px)}}
+/* 자막은 기울어져 있어서, 가로로 넓고 세로가 짧은 컴퓨터 화면에서는 시작 자리에서도 윗줄이 화면 아래에 걸려 보인다.
+   그래서 자막이 움직이기 시작할 때까지는 숨겨 두고, 그때 스르르 나타나게 한다. */
+@keyframes crawlIn{to{opacity:1}}
 #skip{position:absolute;right:16px;bottom:16px;z-index:2;font:16px 'Galmuri11',monospace;min-height:44px;padding:8px 18px;border:0;cursor:pointer;background:#d8d2c6;color:#1a1a1a;box-shadow:0 0 0 4px #0d0e0f,4px 4px 0 4px #0d0e0f}
-@media (prefers-reduced-motion:reduce){#crawl{animation:none;top:8%;transform:none}#stage::after,#pre,#logo{display:none}.cloud{animation:none}}
+@media (prefers-reduced-motion:reduce){#crawl{animation:none;top:8%;transform:none;opacity:1}#stage::after,#pre,#logo{display:none}.cloud{animation:none}}
 /* ===== 휴대폰·태블릿(손가락) ===== */
 #field,#intro{touch-action:manipulation;-webkit-tap-highlight-color:transparent}   /* 두 번 톡 눌러도 화면이 확대되지 않게 */
 #card,#box,#sc{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -972,7 +975,7 @@ function drawStars(){
 }
 const sro = new ResizeObserver(drawStars); sro.observe(intro);
 function endIntro(){ if(intro.classList.contains('out')) return; intro.classList.add('out'); setTimeout(() => intro.remove(), 900); }
-crawl.addEventListener('animationend', endIntro);
+crawl.addEventListener('animationend', e => { if(e.animationName === 'crawl') endIntro(); });
 document.getElementById('skip').addEventListener('click', endIntro);
 /* 오프닝 아무 곳이나 누르면 다음 장면으로: 첫 문장 → 쿨스팟 비긴즈 로고 → 흐르는 자막 → 본 화면
    세 장면은 한 시계로 움직이니, 시계를 다음 장면이 시작하는 때(ms)로 옮긴다. */
