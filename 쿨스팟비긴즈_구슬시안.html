@@ -45,6 +45,13 @@ header p{display:inline-block;margin:12px 0 0;padding:4px 16px;border-radius:999
 #tip::after{content:'';position:absolute;left:var(--ax,50%);bottom:-6px;width:12px;height:12px;margin-left:-6px;background:rgba(255,255,255,.85);border-right:1px solid rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.9);transform:rotate(45deg);border-bottom-right-radius:3px}
 #tip.on{opacity:1;transform:translate(var(--tx,-50%),calc(-100% - 16px))}
 @media(max-width:420px){#tip{white-space:normal;word-break:keep-all;text-align:center}}
+/* 별사탕 혼잣말 말풍선 */
+.talk{position:absolute;left:0;top:0;z-index:3;pointer-events:none;width:max-content;max-width:min(260px,calc(100vw - 32px));white-space:nowrap;padding:7px 14px 8px;border-radius:13px;
+  background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 22px -8px rgba(20,24,60,.5);color:#26304a;font:14px/1.35 'Gowun Dodum',sans-serif;
+  transform:translate(-50%,calc(-100% - 12px)) translateY(6px) scale(.92);opacity:0;transition:opacity .35s,transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.talk::after{content:'';position:absolute;left:var(--ax,50%);bottom:-5px;width:10px;height:10px;margin-left:-5px;background:rgba(255,255,255,.88);transform:rotate(45deg);border-bottom-right-radius:3px}
+.talk.on{opacity:1;transform:translate(-50%,calc(-100% - 12px))}
+@media(max-width:420px){.talk{white-space:normal;word-break:keep-all;text-align:center;max-width:170px;font-size:13px}}
 footer{position:absolute;left:0;right:0;bottom:16px;text-align:center;z-index:2;pointer-events:none;padding:0 16px}
 footer span{display:inline-block;padding:10px 20px 11px;border-radius:14px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 30px -10px rgba(40,60,110,.35),inset 0 1px 0 #fff;color:#26304a;font:15px/1.4 'Gowun Dodum',sans-serif;letter-spacing:.01em}
 #wand{position:fixed;left:0;top:0;width:104px;height:104px;pointer-events:none;z-index:6;opacity:0;transform:translate(-18px,-20px)}
@@ -369,7 +376,7 @@ body.stars #modeBack{display:inline-flex}
   </div>
 </div>
 <button id="modeBack" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>비눗방울로 돌아가기</button>
-<script id="notesData" type="application/json">{"places": [{"id": "p1", "name": "바이트포엣츠", "type": "와인바", "area": "원도심(관덕정 근처로 추정)", "address": "제주시 관덕로8길 30", "dong": "삼도이동", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EB%B0%94%EC%9D%B4%ED%8A%B8%ED%8F%AC%EC%97%A3%EC%B8%A0", "verify": ["영업시간·휴무는 약 1년 반 전 소개글 기준"]}, {"id": "p2", "name": "중립", "type": "칵테일바", "area": "제주시청 인근", "address": "제주시 서광로32길 38 2층", "dong": "이도이동", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%A4%91%EB%A6%BD", "verify": ["영업시간이 출처마다 다름(18시~02시·화요일 휴무 / 낮 커피 영업은 쉬는 중이라는 글)", "'원도심'에 속하는지 출처에 명시 없음"]}, {"id": "p3", "name": "코나카 제주시청", "type": "이자카야(심야식당)", "area": "제주시청 인근", "address": "제주시 서광로32길 37-5", "dong": "이도이동", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%BD%94%EB%82%98%EC%B9%B4%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%EC%B2%AD", "verify": ["주소·법정동은 카카오맵 장소 검색 결과(2026-12-21, 업종: 일식) — 영업시간·휴무일은 확인 필요"]}, {"id": "p4", "name": "포티파이브", "type": "칵테일바", "area": "확인 필요", "address": "제주시 도령로 18", "dong": "노형동", "kakao": null, "map_search": "https://map.kakao.com/link/search/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C", "verify": ["동네(원도심 여부)는 출처에 명시 없음", "후기가 5건뿐이고 방문 시기가 제각각"]}, {"id": "p6", "name": "세리바", "type": "위스키바", "area": "원도심(탑동사거리 근처 골목)", "address": "제주시 중앙로4길 1 1층(건입동)", "dong": "건입동", "kakao": null, "map_search": "https://map.kakao.com/link/search/%EC%84%B8%EB%A6%AC%EB%B0%94", "verify": ["일부 자료에는 '셰리바'로도 적혀 있음 — 같은 가게로 추정", "영업시간이 자료마다 다름"]}], "notes": [{"id": "n01", "place_id": "p1", "kind": "후기 요약", "text": "혼자 가기 좋은 와인바다. 와인 설명이 자세하다.", "tags": ["혼자", "와인", "차분"], "source": {"title": "픽제주 — 일이 허락된 술집 리스트", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=164500645"}, "verify": ["소개글 1건 기준"]}, {"id": "n02", "place_id": "p1", "kind": "후기 요약", "text": "내추럴 와인과 구하기 어려운 와인을 한다. 한가한 월·화에 가라는 팁이 있다.", "tags": ["와인", "내추럴와인", "한가한 요일"], "source": {"title": "픽제주 — 일이 허락된 술집 리스트", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=164500645"}, "verify": ["월·화가 한가하다는 건 작성 당시 기준"]}, {"id": "n03", "place_id": "p1", "kind": "위치·운영 정보", "text": "17시부터 새벽 1시까지, 일요일은 쉰다고 소개됐다. 제주북페일 기간엔 '창작과 파괴' 칵테일 1잔 혜택이 있다.", "tags": ["저녁", "심야", "일요일 휴무", "행사"], "source": {"title": "2026 제주북페일 협력사 혜택 목록", "url": "https://jejubookfail.com/perks/"}, "verify": ["영업시간은 약 1년 반 전 글 기준 — 확인 필요", "혜택은 행사 기간 한정 — 확인 필요"]}, {"id": "n04", "place_id": "p2", "kind": "후기 요약", "text": "프라이빗하고 분위기 좋은 칵테일바다. 타코와 토스트 같은 가벼운 안주가 있다.", "tags": ["프라이빗", "칵테일", "안주"], "source": {"title": "픽제주 — 저녁에 한잔하기 좋은 제주시 맛집(중립 소개글인지 확인 필요)", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=168747181"}, "verify": ["이 소개글이 '중립' 글이 맞는지 링크 확인 필요"]}, {"id": "n05", "place_id": "p2", "kind": "후기 요약", "text": "다이닝코드의 제주시청 칵테일바 15곳 중 1위(4.5점)로 올라 있다.", "tags": ["칵테일", "평점 높음", "시청 근처"], "source": {"title": "다이닝코드 — 제주시청 칵테일바 맛집 Top15", "url": "https://www.diningcode.com/list.dc?query=%EC%A0%9C%EC%A3%BC%EC%8B%9C%EC%B2%AD+%EC%B9%B5%ED%85%8C%EC%9D%BC%EB%B0%94"}, "verify": ["순위·점수는 조회 시점 기준 — 확인 필요"]}, {"id": "n06", "place_id": "p2", "kind": "위치·운영 정보", "text": "18시~새벽 2시, 화요일 휴무로 소개됐다. 낮 커피 영업은 쉬고 있다는 글도 있다.", "tags": ["저녁", "심야", "화요일 휴무"], "source": {"title": "블로그 — 제주 시청 분위기 넘치는 카페 칵테일바 중립", "url": "https://www.keyzard.cc/hjs38383/nb/223214800675"}, "verify": ["출처마다 영업시간이 다름 — 확인 필요"]}, {"id": "n07", "place_id": "p3", "kind": "후기 요약", "text": "혼술 메뉴가 있고 사케 종류가 많아 혼자 가기 좋다는 후기가 있다.", "tags": ["혼자", "사케", "이자카야"], "source": {"title": "Tripadvisor — Simya Sikdang Conaca 후기", "url": "https://www.tripadvisor.com/ShowUserReviews-g297885-d14982848-r604215613-Simya_Sikdang_Conaca-Jeju_Jeju_Island.html"}, "verify": ["후기 작성 시점 불명", "'코나카 제주시청'와 같은 가게인지 확인 필요"]}, {"id": "n08", "place_id": "p3", "kind": "후기 요약", "text": "저녁 7시 이후엔 손님이 많으니 일찍 가라는 팁이 있다. 사시미 구성은 매일 바뀐다.", "tags": ["저녁", "붐빔", "사시미"], "source": {"title": "Tripadvisor — Simya Sikdang Conaca 후기", "url": "https://www.tripadvisor.com/ShowUserReviews-g297885-d14982848-r604215613-Simya_Sikdang_Conaca-Jeju_Jeju_Island.html"}, "verify": ["후기 작성 시점 불명", "같은 가게인지 확인 필요"]}, {"id": "n09", "place_id": "p3", "kind": "후기 요약", "text": "사시미가 지나치게 숙성됐거나 메뉴가 짜다는 평도 있고 가격이 높다는 지적도 있다. 음식 종류와 서비스는 좋다는 평이 많다.", "tags": ["평 엇갈림", "가격 높음", "이자카야"], "source": {"title": "Wanderlog — 이자카야 코나카 conaca", "url": "https://wanderlog.com/place/details/2969443/이자카야-코나카-conaca"}, "verify": ["요약 페이지 기준", "폐업 표시가 있는 목록도 있음 — 영업 여부 확인 필요"]}, {"id": "n10", "place_id": "p4", "kind": "후기 요약", "text": "계절마다 술 목록이 바뀌어 갈 때마다 새롭다는 후기가 많다.", "tags": ["칵테일", "계절 메뉴", "재방문"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["후기 5건 기준 — 표본 적음"]}, {"id": "n11", "place_id": "p4", "kind": "후기 요약", "text": "칵테일마다 설명이 붙고 직원이 친절하다. 술 나오기 전에 양갱 같은 다과를 준다는 후기가 있다.", "tags": ["칵테일", "친절", "디저트 페어링"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["메뉴·다과는 방문 시기에 따라 다를 수 있음"]}, {"id": "n12", "place_id": "p4", "kind": "위치·운영 정보", "text": "테이블 차지가 인당 5,000원이라는 언급이 있고 가격이 부담스럽다는 의견도 있다. 주차 불가, 예약 가능으로 표시돼 있다.", "tags": ["예약 가능", "주차 불가", "가격 높음"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["테이블 차지 금액은 후기 한 건 기준 — 확인 필요", "주차·예약 표시는 변할 수 있음"]}, {"id": "n16", "place_id": "p6", "kind": "후기 요약", "text": "탑동사거리 근처 골목에 있는 아지트 같은 위스키 바라는 소개가 있다.", "tags": ["위스키", "아지트", "탑동"], "source": {"title": "다이닝코드 — 세리바", "url": "https://www.diningcode.com/profile.php?rid=glQbMgoW4b0V"}, "verify": ["일부 자료에는 '셰리바'로도 적혀 있음"]}, {"id": "n17", "place_id": "p6", "kind": "후기 요약", "text": "칵테일이 대표 메뉴다. 싱글몰트 위스키와 코냑이 다양하고 시가 후기도 있다.", "tags": ["칵테일", "위스키", "시가"], "source": {"title": "식신 — 세리바", "url": "https://www.siksinhot.com/P/1265839"}, "verify": ["메뉴 구성은 시기에 따라 변할 수 있음"]}, {"id": "n18", "place_id": "p6", "kind": "위치·운영 정보", "text": "영업시간이 자료마다 다르다. 19시 시작·월요일 휴무라는 곳도, 20시 시작·화요일 휴무라는 곳도 있다.", "tags": ["심야", "휴무일 확인"], "source": {"title": "다이닝코드 — 세리바", "url": "https://www.diningcode.com/profile.php?rid=glQbMgoW4b0V"}, "verify": ["영업시간·휴무일 모두 확인 필요(전화 확인 권장)"]}]}</script>
+<script id="notesData" type="application/json">{"places": [{"id": "p1", "name": "바이트포엣츠", "type": "와인바", "area": "원도심 · 관덕정에서 약 330m", "address": "제주시 관덕로8길 30", "dong": "삼도이동", "kakao": "https://place.map.kakao.com/1490215175", "map_search": "https://map.kakao.com/link/search/%EB%B0%94%EC%9D%B4%ED%8A%B8%ED%8F%AC%EC%97%A3%EC%B8%A0", "verify": []}, {"id": "p2", "name": "중립", "type": "칵테일바", "area": "제주시청에서 약 270m", "address": "제주시 서광로32길 38 2층", "dong": "이도이동", "kakao": "https://place.map.kakao.com/263626880", "map_search": "https://map.kakao.com/link/search/%EC%A4%91%EB%A6%BD", "verify": []}, {"id": "p3", "name": "코나카 제주시청", "type": "이자카야", "area": "제주시청에서 약 210m · 중립과 같은 골목", "address": "제주시 서광로32길 37-5", "dong": "이도이동", "kakao": "https://place.map.kakao.com/1225730051", "map_search": "https://map.kakao.com/link/search/%EC%BD%94%EB%82%98%EC%B9%B4%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%EC%B2%AD", "verify": []}, {"id": "p4", "name": "포티파이브", "type": "칵테일바", "area": "노형오거리·드림타워에서 약 200m", "address": "제주시 도령로 18", "dong": "노형동", "kakao": "https://place.map.kakao.com/1348888811", "map_search": "https://map.kakao.com/link/search/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C", "verify": []}, {"id": "p6", "name": "세리바", "type": "위스키·칵테일바", "area": "원도심 · 탑동사거리에서 약 100m", "address": "제주시 중앙로4길 1 1층", "dong": "건입동", "kakao": "https://place.map.kakao.com/2090016187", "map_search": "https://map.kakao.com/link/search/%EC%84%B8%EB%A6%AC%EB%B0%94", "verify": []}], "notes": [{"id": "n01", "place_id": "p1", "kind": "후기 요약", "text": "혼자 가기 좋은 와인바다. 와인 설명이 자세하다.", "tags": ["혼자", "와인", "차분"], "source": {"title": "픽제주 — 일이 허락된 술집 리스트", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=164500645"}, "verify": ["소개글 1건 기준"]}, {"id": "n02", "place_id": "p1", "kind": "후기 요약", "text": "내추럴 와인과 구하기 어려운 와인을 한다. 한가한 월·화에 가라는 팁이 있다.", "tags": ["와인", "내추럴와인", "한가한 요일"], "source": {"title": "픽제주 — 일이 허락된 술집 리스트", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=164500645"}, "verify": ["월·화가 한가하다는 건 작성 당시 기준"]}, {"id": "n03", "place_id": "p1", "kind": "위치·운영 정보", "text": "17시부터 새벽 1시까지, 일요일은 쉰다고 소개됐다. 제주북페일 기간엔 '창작과 파괴' 칵테일 1잔 혜택이 있다.", "tags": ["저녁", "심야", "일요일 휴무", "행사"], "source": {"title": "2026 제주북페일 협력사 혜택 목록", "url": "https://jejubookfail.com/perks/"}, "verify": ["영업시간은 약 1년 반 전 글 기준 — 확인 필요", "혜택은 행사 기간 한정 — 확인 필요"]}, {"id": "n04", "place_id": "p2", "kind": "후기 요약", "text": "프라이빗하고 분위기 좋은 칵테일바다. 타코와 토스트 같은 가벼운 안주가 있다.", "tags": ["프라이빗", "칵테일", "안주"], "source": {"title": "픽제주 — 저녁에 한잔하기 좋은 제주시 맛집(중립 소개글인지 확인 필요)", "url": "https://www.picjeju.com/jeju_life/?bmode=view&idx=168747181"}, "verify": ["이 소개글이 '중립' 글이 맞는지 링크 확인 필요"]}, {"id": "n05", "place_id": "p2", "kind": "후기 요약", "text": "다이닝코드의 제주시청 칵테일바 15곳 중 1위(4.5점)로 올라 있다.", "tags": ["칵테일", "평점 높음", "시청 근처"], "source": {"title": "다이닝코드 — 제주시청 칵테일바 맛집 Top15", "url": "https://www.diningcode.com/list.dc?query=%EC%A0%9C%EC%A3%BC%EC%8B%9C%EC%B2%AD+%EC%B9%B5%ED%85%8C%EC%9D%BC%EB%B0%94"}, "verify": ["순위·점수는 조회 시점 기준 — 확인 필요"]}, {"id": "n06", "place_id": "p2", "kind": "위치·운영 정보", "text": "18시~새벽 2시, 화요일 휴무로 소개됐다. 낮 커피 영업은 쉬고 있다는 글도 있다.", "tags": ["저녁", "심야", "화요일 휴무"], "source": {"title": "블로그 — 제주 시청 분위기 넘치는 카페 칵테일바 중립", "url": "https://www.keyzard.cc/hjs38383/nb/223214800675"}, "verify": ["출처마다 영업시간이 다름 — 확인 필요"]}, {"id": "n07", "place_id": "p3", "kind": "후기 요약", "text": "혼술 메뉴가 있고 사케 종류가 많아 혼자 가기 좋다는 후기가 있다.", "tags": ["혼자", "사케", "이자카야"], "source": {"title": "Tripadvisor — Simya Sikdang Conaca 후기", "url": "https://www.tripadvisor.com/ShowUserReviews-g297885-d14982848-r604215613-Simya_Sikdang_Conaca-Jeju_Jeju_Island.html"}, "verify": ["후기 작성 시점 불명", "'코나카 제주시청'와 같은 가게인지 확인 필요"]}, {"id": "n08", "place_id": "p3", "kind": "후기 요약", "text": "저녁 7시 이후엔 손님이 많으니 일찍 가라는 팁이 있다. 사시미 구성은 매일 바뀐다.", "tags": ["저녁", "붐빔", "사시미"], "source": {"title": "Tripadvisor — Simya Sikdang Conaca 후기", "url": "https://www.tripadvisor.com/ShowUserReviews-g297885-d14982848-r604215613-Simya_Sikdang_Conaca-Jeju_Jeju_Island.html"}, "verify": ["후기 작성 시점 불명", "같은 가게인지 확인 필요"]}, {"id": "n09", "place_id": "p3", "kind": "후기 요약", "text": "사시미가 지나치게 숙성됐거나 메뉴가 짜다는 평도 있고 가격이 높다는 지적도 있다. 음식 종류와 서비스는 좋다는 평이 많다.", "tags": ["평 엇갈림", "가격 높음", "이자카야"], "source": {"title": "Wanderlog — 이자카야 코나카 conaca", "url": "https://wanderlog.com/place/details/2969443/이자카야-코나카-conaca"}, "verify": ["요약 페이지 기준", "폐업 표시가 있는 목록도 있음 — 영업 여부 확인 필요"]}, {"id": "n10", "place_id": "p4", "kind": "후기 요약", "text": "계절마다 술 목록이 바뀌어 갈 때마다 새롭다는 후기가 많다.", "tags": ["칵테일", "계절 메뉴", "재방문"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["후기 5건 기준 — 표본 적음"]}, {"id": "n11", "place_id": "p4", "kind": "후기 요약", "text": "칵테일마다 설명이 붙고 직원이 친절하다. 술 나오기 전에 양갱 같은 다과를 준다는 후기가 있다.", "tags": ["칵테일", "친절", "디저트 페어링"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["메뉴·다과는 방문 시기에 따라 다를 수 있음"]}, {"id": "n12", "place_id": "p4", "kind": "위치·운영 정보", "text": "테이블 차지가 인당 5,000원이라는 언급이 있고 가격이 부담스럽다는 의견도 있다. 주차 불가, 예약 가능으로 표시돼 있다.", "tags": ["예약 가능", "주차 불가", "가격 높음"], "source": {"title": "폴레 — 포티파이브", "url": "https://polle.com/place/2oggpv/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C"}, "verify": ["테이블 차지 금액은 후기 한 건 기준 — 확인 필요", "주차·예약 표시는 변할 수 있음"]}, {"id": "n16", "place_id": "p6", "kind": "후기 요약", "text": "탑동사거리 근처 골목에 있는 아지트 같은 위스키 바라는 소개가 있다.", "tags": ["위스키", "아지트", "탑동"], "source": {"title": "다이닝코드 — 세리바", "url": "https://www.diningcode.com/profile.php?rid=glQbMgoW4b0V"}, "verify": ["일부 자료에는 '셰리바'로도 적혀 있음"]}, {"id": "n17", "place_id": "p6", "kind": "후기 요약", "text": "칵테일이 대표 메뉴다. 싱글몰트 위스키와 코냑이 다양하고 시가 후기도 있다.", "tags": ["칵테일", "위스키", "시가"], "source": {"title": "식신 — 세리바", "url": "https://www.siksinhot.com/P/1265839"}, "verify": ["메뉴 구성은 시기에 따라 변할 수 있음"]}, {"id": "n18", "place_id": "p6", "kind": "위치·운영 정보", "text": "영업시간이 자료마다 다르다. 19시 시작·월요일 휴무라는 곳도, 20시 시작·화요일 휴무라는 곳도 있다.", "tags": ["심야", "휴무일 확인"], "source": {"title": "다이닝코드 — 세리바", "url": "https://www.diningcode.com/profile.php?rid=glQbMgoW4b0V"}, "verify": ["영업시간·휴무일 모두 확인 필요(전화 확인 권장)"]}]}</script>
 
 <script>
 {
@@ -472,6 +479,7 @@ function step(){
     tip.style.left = cx + 'px'; tip.style.top = (ACT[show].y - S/2) + 'px';
     tip.style.setProperty('--ax', Math.max(14, Math.min(w - 14, w/2 + x - cx)) + 'px');
   }
+  if(mode === 'star') placeTalk();
   requestAnimationFrame(step);
 }
 function showTip(i, finger){
@@ -692,14 +700,16 @@ const finger = () => matchMedia('(pointer:coarse)').matches;
 notesB.addEventListener('click', () => { ov.classList.add('box'); drawNotes(); document.getElementById('box').scrollTop = 0; (finger() ? document.getElementById('boxBack') : qIn).focus({preventScroll:true}); });
 document.getElementById('boxBack').addEventListener('click', () => { ov.classList.remove('box'); notesB.focus({preventScroll:true}); });
 /* ===== 별사탕 (술집) =====
-   STAR_PHRASES: 별사탕에 마우스를 대면 뜨는 한 줄 글귀. 비어 있으면 '글귀가 들어갈 자리'가 보인다. 여기만 고치면 된다. */
-const STAR_PHRASES = {
-  '바이트포엣츠': '',
-  '중립': '',
-  '코나카 제주시청': '',
-  '포티파이브': '',
-  '세리바': '',
+   STAR_TALK: 별사탕마다 혼잣말 문장. STAR_TALK_ALL: 모든 별사탕이 같이 쓰는 문장.
+   별사탕 화면에서 별사탕들이 이 문장 중 하나를 골라 번갈아 혼잣말한다. 여기만 고치면 된다. */
+const STAR_TALK = {
+  '바이트포엣츠': ['간 파괴라는 나쁜 말은 ㄴㄴ'],
+  '중립': ['술이 술술,'],
+  '코나카 제주시청': ['이것만 마시고 일어날 거예요'],
+  '포티파이브': ['오늘은 마셔야지'],
+  '세리바': ['술 마시는 데 시계가 왜 필요하나'],
 };
+const STAR_TALK_ALL = ['적당한 음주를 지향합니다', '과음은 금물'];
 /* 별사탕 카드 사진: 가게 이름 → 사진 파일, 보일 부분(가로% 세로%) */
 const STAR_PHOTOS = {
   '바이트포엣츠': ['img/바이트포엣츠.jpg', '50% 55%'],
@@ -770,10 +780,45 @@ Q = ND.places.map((p, i) => {
   const c = STAR_COLORS[i % STAR_COLORS.length];
   el.innerHTML = '<div class="cand">' + candySVG(c, Math.random()) + '</div>';
   field.appendChild(el);
-  return {i, star:true, d:{...p, color:c, phrase:STAR_PHRASES[p.name] || ''}, el, bub:el.firstChild, x:0, y:0, a:Math.random()*Math.PI*2, v:.3+Math.random()*.3, t:Math.random()*6, w:Math.random()*6, ws:R(.02,.04), gone:false};
+  return {i, star:true, d:{...p, color:c, phrase:p.name}, el, bub:el.firstChild, x:0, y:0, a:Math.random()*Math.PI*2, v:.3+Math.random()*.3, t:Math.random()*6, w:Math.random()*6, ws:R(.02,.04), gone:false};
 });
+/* 혼잣말: 0.7초마다 살펴서, 말하는 별사탕이 적으면 하나를 골라 문장을 띄운다.
+   휴대폰은 2개, 넓은 화면은 3개까지. 말풍선끼리 겹치지 않게 서로 떨어진 별사탕만 고른다.
+   마우스를 대거나 누른 별사탕, 카드가 열린 동안에는 조용하다. */
+Q.forEach(m => {
+  m.talk = document.createElement('div'); m.talk.className = 'talk'; m.talk.setAttribute('aria-hidden', 'true');
+  field.appendChild(m.talk);
+  m.lines = (STAR_TALK[m.d.name] || []).concat(STAR_TALK_ALL);
+  m.said = ''; m.until = 0; m.rest = 0;
+});
+function hush(m){ m.talk.classList.remove('on'); m.until = 0; }
+function talkTick(){
+  const now = performance.now();
+  const quiet = mode !== 'star' || ov.classList.contains('on') || document.hidden;
+  Q.forEach(m => { if(m.until && (now > m.until || quiet || m.gone || m.i === hover || m.i === armed)){ hush(m); m.rest = now + R(2500, 6000); } });
+  if(quiet) return;
+  const on = Q.filter(m => m.until), narrowW = W < 480, max = narrowW ? 2 : 3, gap = narrowW ? 150 : 220;
+  if(on.length >= max || (on.length && Math.random() < .35)) return;
+  const can = Q.filter(m => !m.until && !m.gone && m.lines.length && now > m.rest && m.i !== hover && m.i !== armed && on.every(o => Math.abs(o.x - m.x) > gap));
+  if(!can.length) return;
+  const m = can[Math.random()*can.length|0];
+  const pool = m.lines.length > 1 ? m.lines.filter(t => t !== m.said) : m.lines;
+  m.said = pool[Math.random()*pool.length|0];
+  m.talk.textContent = m.said;
+  m.until = now + 2600 + m.said.length*90;
+  m.talk.classList.add('on');
+}
+setInterval(talkTick, 700);
+function placeTalk(){
+  Q.forEach(m => {
+    if(!m.until) return;
+    const w = m.talk.offsetWidth, cx = Math.max(12 + w/2, Math.min(W - 12 - w/2, m.x));
+    m.talk.style.left = cx + 'px'; m.talk.style.top = (m.y - S/2 + (still ? 0 : Math.sin(m.t)*5)) + 'px';
+    m.talk.style.setProperty('--ax', Math.max(14, Math.min(w - 14, w/2 + m.x - cx)) + 'px');
+  });
+}
 function setMode(m){
-  hover = -1; armed = -1; showTip(-1);
+  hover = -1; armed = -1; showTip(-1); Q.forEach(hush);
   mode = m; ACT = m === 'star' ? Q : M;
   document.body.classList.toggle('stars', m === 'star');
   M.forEach(b => b.el.style.display = m === 'star' ? 'none' : '');

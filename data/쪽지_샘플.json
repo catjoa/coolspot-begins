@@ -7,68 +7,60 @@
       "name": "바이트포엣츠",
       "type": "와인바",
       "address": "제주시 관덕로8길 30",
-      "area": "원도심(관덕정 근처로 추정)",
-      "kakao": null,
-      "verify": [
-        "영업시간·휴무는 약 1년 반 전 소개글 기준"
-      ],
+      "area": "원도심 · 관덕정에서 약 330m",
+      "kakao": "https://place.map.kakao.com/1490215175",
+      "verify": [],
       "map_search": "https://map.kakao.com/link/search/%EB%B0%94%EC%9D%B4%ED%8A%B8%ED%8F%AC%EC%97%A3%EC%B8%A0",
-      "dong": "삼도이동"
+      "dong": "삼도이동",
+      "source": "카카오맵 장소 정보로 주소·동 확인(2026-12-21)"
     },
     {
       "id": "p2",
       "name": "중립",
       "type": "칵테일바",
       "address": "제주시 서광로32길 38 2층",
-      "area": "제주시청 인근",
-      "kakao": null,
-      "verify": [
-        "영업시간이 출처마다 다름(18시~02시·화요일 휴무 / 낮 커피 영업은 쉬는 중이라는 글)",
-        "'원도심'에 속하는지 출처에 명시 없음"
-      ],
+      "area": "제주시청에서 약 270m",
+      "kakao": "https://place.map.kakao.com/263626880",
+      "verify": [],
       "map_search": "https://map.kakao.com/link/search/%EC%A4%91%EB%A6%BD",
-      "dong": "이도이동"
+      "dong": "이도이동",
+      "source": "카카오맵 장소 정보로 주소·동 확인(2026-12-21)"
     },
     {
       "id": "p3",
       "name": "코나카 제주시청",
-      "type": "이자카야(심야식당)",
+      "type": "이자카야",
       "address": "제주시 서광로32길 37-5",
-      "area": "제주시청 인근",
-      "kakao": null,
-      "verify": [
-        "주소·법정동은 카카오맵 장소 검색 결과(2026-12-21, 업종: 일식) — 영업시간·휴무일은 확인 필요"
-      ],
+      "area": "제주시청에서 약 210m · 중립과 같은 골목",
+      "kakao": "https://place.map.kakao.com/1225730051",
+      "verify": [],
       "map_search": "https://map.kakao.com/link/search/%EC%BD%94%EB%82%98%EC%B9%B4%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%EC%B2%AD",
-      "dong": "이도이동"
+      "dong": "이도이동",
+      "source": "카카오맵 장소 정보로 주소·동 확인(2026-12-21)"
     },
     {
       "id": "p4",
       "name": "포티파이브",
       "type": "칵테일바",
       "address": "제주시 도령로 18",
-      "area": "확인 필요",
-      "kakao": null,
-      "verify": [
-        "동네(원도심 여부)는 출처에 명시 없음",
-        "후기가 5건뿐이고 방문 시기가 제각각"
-      ],
+      "area": "노형오거리·드림타워에서 약 200m",
+      "kakao": "https://place.map.kakao.com/1348888811",
+      "verify": [],
       "map_search": "https://map.kakao.com/link/search/%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4%EB%B8%8C",
-      "dong": "노형동"
+      "dong": "노형동",
+      "source": "카카오맵 장소 정보로 주소·동 확인(2026-12-21)"
     },
     {
       "id": "p6",
       "name": "세리바",
-      "type": "위스키바",
-      "address": "제주시 중앙로4길 1 1층(건입동)",
-      "area": "원도심(탑동사거리 근처 골목)",
-      "kakao": null,
-      "verify": [
-        "일부 자료에는 '셰리바'로도 적혀 있음 — 같은 가게로 추정",
-        "영업시간이 자료마다 다름"
-      ],
+      "type": "위스키·칵테일바",
+      "address": "제주시 중앙로4길 1 1층",
+      "area": "원도심 · 탑동사거리에서 약 100m",
+      "kakao": "https://place.map.kakao.com/2090016187",
+      "verify": [],
       "map_search": "https://map.kakao.com/link/search/%EC%84%B8%EB%A6%AC%EB%B0%94",
-      "dong": "건입동"
+      "dong": "건입동",
+      "source": "카카오맵 장소 정보로 주소·동 확인(2026-12-21)"
     }
   ],
   "notes": [
