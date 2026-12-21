@@ -1,5 +1,26 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/%EC%BF%A8%EC%8A%A4%ED%8C%9F%EB%B9%84%EA%B8%B4%EC%A6%88_%EA%B5%AC%EC%8A%AC%EC%8B%9C%EC%95%88.html", "permanent": false }
+    {
+      "source": "/",
+      "missing": [{ "type": "query", "key": "spot" }, { "type": "query", "key": "star" }],
+      "destination": "/%EC%BF%A8%EC%8A%A4%ED%8C%9F%EB%B9%84%EA%B8%B4%EC%A6%88_%EA%B5%AC%EC%8A%AC%EC%8B%9C%EC%95%88.html",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "spot", "value": "(?<s>gwandeokjeong|hyangsadang|sanjicheon|yongyeon|eoyeong)" }],
+      "destination": "/s/spot-:s.html"
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "star", "value": "(?<s>bytepoets|jungnip|konaka|fortyfive|seribar)" }],
+      "destination": "/s/star-:s.html"
+    },
+    {
+      "source": "/",
+      "destination": "/%EC%BF%A8%EC%8A%A4%ED%8C%9F%EB%B9%84%EA%B8%B4%EC%A6%88_%EA%B5%AC%EC%8A%AC%EC%8B%9C%EC%95%88.html"
+    }
   ]
 }

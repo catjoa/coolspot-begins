@@ -684,17 +684,19 @@ const SHARE_URL = 'https://coolspot-begins.vercel.app/', SHARE_TITLE = '쿨스�
 const SPOT_ID = p => p.img.split('/').pop().replace(/\.\w+$/, '');
 const spotUrl = () => cur >= 0 && P[cur] ? SHARE_URL + '?spot=' + SPOT_ID(P[cur]) : SHARE_URL;
 const shareB = document.getElementById('share'), shareMsg = document.getElementById('shareMsg');
-async function shareLink(url, msgEl){
+/* 장소 이름이 있으면 '쿨스팟 비긴즈 : 용연계곡 정자'처럼 공유 문구에 넣는다 */
+async function shareLink(url, msgEl, name){
   msgEl.textContent = '';
-  const data = {title: SHARE_TITLE, text: SHARE_TITLE, url};
+  const title = name ? '쿨스팟 비긴즈 : ' + name : SHARE_TITLE;
+  const data = {title, text: title, url};
   if(navigator.share && (!navigator.canShare || navigator.canShare(data))){
     try { await navigator.share(data); return; }
     catch(e){ if(e.name === 'AbortError') return; }   /* 공유창을 닫은 것이면 그냥 끝 */
   }
-  try { await navigator.clipboard.writeText(SHARE_TITLE + '\n' + url); msgEl.textContent = '링크를 복사했어요. 카톡이나 문자에 붙여 넣어 주세요.'; }
+  try { await navigator.clipboard.writeText(title + '\n' + url); msgEl.textContent = '링크를 복사했어요. 카톡이나 문자에 붙여 넣어 주세요.'; }
   catch(e){ msgEl.textContent = '이 주소를 복사해 주세요: ' + url; }
 }
-shareB.addEventListener('click', () => shareLink(spotUrl(), shareMsg));
+shareB.addEventListener('click', () => shareLink(spotUrl(), shareMsg, cur >= 0 && P[cur] ? P[cur].name : ''));
 closeB.addEventListener('click', shut);
 /* ===== 쪽지함 ===== */
 const ND = JSON.parse(document.getElementById('notesData').textContent);
@@ -935,7 +937,7 @@ document.getElementById('scBack').addEventListener('click', shut);
 /* 별사탕 링크 이름: ?star=bytepoets 처럼 붙이면 그 별사탕 카드가 바로 열린다 */
 const STAR_SLUG = {'바이트포엣츠': 'bytepoets', '중립': 'jungnip', '코나카 제주시청': 'konaka', '포티파이브': 'fortyfive', '세리바': 'seribar'};
 const STAR_ID = d => STAR_SLUG[d.name] || d.id;
-document.getElementById('scShare').addEventListener('click', () => shareLink(SHARE_URL + (cur >= 0 && Q[cur] ? '?star=' + STAR_ID(Q[cur].d) : ''), document.getElementById('scShareMsg')));
+document.getElementById('scShare').addEventListener('click', () => shareLink(SHARE_URL + (cur >= 0 && Q[cur] ? '?star=' + STAR_ID(Q[cur].d) : ''), document.getElementById('scShareMsg'), cur >= 0 && Q[cur] ? Q[cur].d.name : ''));
 
 
 ov.addEventListener('click', e => { if(e.target === ov) shut(); });
