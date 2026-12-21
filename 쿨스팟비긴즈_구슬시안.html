@@ -108,8 +108,8 @@ footer span{display:inline-block;padding:10px 20px 11px;border-radius:14px;backg
 #map{min-height:42px;padding:0 18px}
 #card #share{display:none;width:46px;padding:0;border-radius:50%}
 #card #share.on{display:inline-flex}
-#shareMsg{margin:10px 0 0;min-height:0;text-align:right;font:14px 'Gowun Dodum',sans-serif;color:#26304a}
-#shareMsg:empty{display:none}
+#shareMsg,.shareMsg{margin:10px 0 0;min-height:0;text-align:right;font:14px 'Gowun Dodum',sans-serif;color:#26304a}
+#shareMsg:empty,.shareMsg:empty{display:none}
 #card button.alt{background:transparent;color:#26304a;box-shadow:inset 0 0 0 1px rgba(38,48,74,.22)}
 #card button.alt:hover{background:rgba(38,48,74,.05)}
 #card button.back{background:transparent;box-shadow:none;color:#26304a;padding:0 12px 0 6px;gap:4px;margin-left:-6px}
@@ -185,7 +185,10 @@ body.stars #modeBack{display:inline-flex}
 #sc h2::before{content:'';flex:none;width:12px;height:12px;border-radius:50%;background:var(--pc,#c9b8ff);box-shadow:0 0 0 4px color-mix(in srgb,var(--pc,#c9b8ff) 25%,transparent)}
 #sc .meta{margin:0 0 6px;color:#5d6886;font-size:14px}
 #sc .scRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
-#sc .scRow a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#fee500;color:#191600;text-decoration:none;font-size:15px}
+#sc .scMapRow{display:flex;justify-content:flex-end;margin-top:16px}
+#sc .scMapRow a{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:12px;background:#fee500;color:#191600;text-decoration:none;font-size:15px;box-shadow:0 8px 18px -10px rgba(140,120,0,.7)}
+#scShare{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;cursor:pointer;background:#1f2a4a;color:#fff;box-shadow:0 8px 18px -8px rgba(31,42,74,.6)}
+#scShare:hover{background:#2c3a63} #scShare:focus-visible{outline:2px solid #1f2a4a;outline-offset:3px}
 #scBack{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:15px;color:#26304a;padding:8px 12px 8px 6px;border-radius:10px}
 #scBack:hover{background:rgba(38,48,74,.07)} #scBack:focus-visible{outline:2px solid #1f2a4a}
 #rep{margin:0 0 16px;padding:14px 16px;border-radius:16px;background:#fff4f8;box-shadow:inset 0 0 0 1px #ffd3e4}
@@ -404,10 +407,12 @@ body.stars #modeBack{display:inline-flex}
     <h2 id="scT"></h2>
     <p class="meta" id="scMeta"></p>
     <div id="scNotes"></div>
+    <div class="scMapRow"><a id="scMap" href="#" target="_blank" rel="noopener">카카오맵에서 보기</a></div>
     <div class="scRow">
       <button id="scBack" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>다른 별사탕 고르기</button>
-      <a id="scMap" href="#" target="_blank" rel="noopener">카카오맵에서 보기</a>
+      <button id="scShare" type="button" aria-label="쿨스팟 비긴즈 공유하기" title="공유하기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
+    <p id="scShareMsg" class="shareMsg" role="status"></p>
   </div>
 </div>
 <button id="modeBack" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>비눗방울로 돌아가기</button>
@@ -648,7 +653,7 @@ function reveal(){
   const mp = document.getElementById('map'); mp.href = 'https://map.kakao.com/link/map/' + p.map; mp.classList.add('on'); shareB.classList.add('on');
   go.style.display = 'none'; notesB.classList.add('on'); starB.classList.add('on'); closeB.focus({preventScroll:true}); card.scrollTop = 0;
 }
-function shut(){ if(location.search.includes('spot=')) history.replaceState(null, '', location.pathname);   /* 공유 링크로 들어왔다면 주소에서 장소 표시를 지운다 */
+function shut(){ if(/[?&](spot|star)=/.test(location.search)) history.replaceState(null, '', location.pathname);   /* 공유 링크로 들어왔다면 주소에서 장소 표시를 지운다 */
   ov.classList.remove('on','box','star'); const m = curObj; curObj = null; cur = -1; if(m) setTimeout(() => respawn(m), 250); }
 go.addEventListener('click', reveal);
 /* 공유: 휴대폰(그리고 지원하는 컴퓨터)은 기본 공유창 → 카톡·문자·인스타그램·X 등. 공유창이 없으면 링크를 복사한다.
@@ -658,16 +663,17 @@ const SHARE_URL = 'https://coolspot-begins.vercel.app/', SHARE_TITLE = '쿨스�
 const SPOT_ID = p => p.img.split('/').pop().replace(/\.\w+$/, '');
 const spotUrl = () => cur >= 0 && P[cur] ? SHARE_URL + '?spot=' + SPOT_ID(P[cur]) : SHARE_URL;
 const shareB = document.getElementById('share'), shareMsg = document.getElementById('shareMsg');
-shareB.addEventListener('click', async () => {
-  shareMsg.textContent = '';
-  const url = spotUrl(), data = {title: SHARE_TITLE, text: SHARE_TITLE, url};
+async function shareLink(url, msgEl){
+  msgEl.textContent = '';
+  const data = {title: SHARE_TITLE, text: SHARE_TITLE, url};
   if(navigator.share && (!navigator.canShare || navigator.canShare(data))){
     try { await navigator.share(data); return; }
     catch(e){ if(e.name === 'AbortError') return; }   /* 공유창을 닫은 것이면 그냥 끝 */
   }
-  try { await navigator.clipboard.writeText(SHARE_TITLE + '\n' + url); shareMsg.textContent = '링크를 복사했어요. 카톡이나 문자에 붙여 넣어 주세요.'; }
-  catch(e){ shareMsg.textContent = '이 주소를 복사해 주세요: ' + url; }
-});
+  try { await navigator.clipboard.writeText(SHARE_TITLE + '\n' + url); msgEl.textContent = '링크를 복사했어요. 카톡이나 문자에 붙여 넣어 주세요.'; }
+  catch(e){ msgEl.textContent = '이 주소를 복사해 주세요: ' + url; }
+}
+shareB.addEventListener('click', () => shareLink(spotUrl(), shareMsg));
 closeB.addEventListener('click', shut);
 /* ===== 쪽지함 ===== */
 const ND = JSON.parse(document.getElementById('notesData').textContent);
@@ -897,12 +903,17 @@ function openStar(i){
   const box = document.getElementById('scNotes'); box.innerHTML = '';   /* 노란 예시 쪽지는 뺐다(2026-12-21) */
   if(g.verify.length){ const dt = el('details', 'chk'), sm = el('summary', '', '⚠ 이 장소 정보도 확인 필요'), ul = el('ul'); g.verify.forEach(v => ul.append(el('li', '', v))); dt.append(sm, ul); box.append(dt); }
   document.getElementById('scMap').href = g.kakao || g.map_search;
+  document.getElementById('scShareMsg').textContent = '';
   ov.classList.remove('box'); ov.classList.add('on', 'star'); sc.scrollTop = 0;
   document.getElementById('scBack').focus({preventScroll:true});
 }
 starB.addEventListener('click', () => { shut(); setMode('star'); });
 modeBack.addEventListener('click', () => { if(ov.classList.contains('on')) shut(); setMode('bubble'); });
 document.getElementById('scBack').addEventListener('click', shut);
+/* 별사탕 링크 이름: ?star=bytepoets 처럼 붙이면 그 별사탕 카드가 바로 열린다 */
+const STAR_SLUG = {'바이트포엣츠': 'bytepoets', '중립': 'jungnip', '코나카 제주시청': 'konaka', '포티파이브': 'fortyfive', '세리바': 'seribar'};
+const STAR_ID = d => STAR_SLUG[d.name] || d.id;
+document.getElementById('scShare').addEventListener('click', () => shareLink(SHARE_URL + (cur >= 0 && Q[cur] ? '?star=' + STAR_ID(Q[cur].d) : ''), document.getElementById('scShareMsg')));
 
 
 ov.addEventListener('click', e => { if(e.target === ov) shut(); });
@@ -943,6 +954,15 @@ requestAnimationFrame(step);
   intro.remove();
   const m = M[i]; m.gone = true; m.el.classList.remove('grow','on'); m.el.classList.add('pop'); curObj = m;
   open(i); reveal();
+})();
+/* 별사탕 공유 링크(?star=가게)로 들어오면 오프닝을 건너뛰고 별사탕 화면에서 그 카드를 연다 */
+(function(){
+  const want = new URLSearchParams(location.search).get('star');
+  const i = want ? Q.findIndex(m => STAR_ID(m.d) === want) : -1;
+  if(i < 0) return;
+  intro.remove(); setMode('star');
+  const m = Q[i]; m.gone = true; m.el.classList.remove('grow','on'); m.el.classList.add('pop'); curObj = m;
+  openStar(i);
 })();
 }
 </script>
