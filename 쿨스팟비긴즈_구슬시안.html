@@ -658,7 +658,7 @@ function allNotes(){
     const ck = CHECKED_PLACES[key(r.place)];
     if(!p && ck && !r.dong){ r = Object.assign({}, r, {dong: ck.dong, address: ck.address}); }
     if(!p){ p = {id: 'u' + r.id, name: r.place, type: '이용자 제보 장소', dong: r.dong || '', address: r.address || '', area: r.address || (r.dong ? '' : '동네 찾는 중'), kakao: r.kakao_id ? 'https://place.map.kakao.com/' + r.kakao_id : null, map_search: 'https://map.kakao.com/link/search/' + encodeURIComponent(r.place), verify: []}; places.push(p); }
-    notes.push({id: 'r' + r.id, place_id: p.id, kind: '이용자 제보', text: r.reason, tags: r.tags || [], by: r.username, verify: [], user: true, mine: !!ME_ID && r.user_id === ME_ID});
+    notes.push({id: 'r' + r.id, place_id: p.id, kind: '이용자 제보', text: r.reason, tags: r.tags || [], by: r.username, verify: [], user: true, mine: !!ME_ID && r.user_id === ME_ID, at: Date.parse(r.created_at) || 0});
   });
   return {places, notes};
 }
@@ -675,20 +675,27 @@ function drawNotes(){
   none.style.display = 'none';
   if(!groups.length){ none.textContent = '아직 제보된 쿨스팟이 없어요.'; none.style.display = 'block'; }
   else if(ws.length && !shown.length){ none.textContent = '여기서 제보된 쿨스팟은 아직 없어요. 대신 전체 제보를 보여 줄게요.'; none.style.display = 'block'; shown = groups; }
-  const mine = g => g.ns.some(x => x.n.mine) ? 1 : 0;   /* 내가 제보한 곳은 늘 맨 위 */
-  shown.sort((a, b) => mine(b) - mine(a) || b.score - a.score || b.ns.length - a.ns.length);
+  /* 순서: 내가 제보한 곳 → 여러 명(2명 이상)이 제보한 곳(사람 수 순위) → 나머지는 최신 제보순.
+     순위(1위, 2위…)는 2명 이상이 제보한 곳에만 붙인다. 같은 수면 같은 순위. 계정당 제보 1건이라 쪽지 수 = 사람 수 */
+  const mine = g => g.ns.some(x => x.n.mine) ? 1 : 0;
+  const many = g => g.ns.length >= 2 ? 1 : 0;
+  groups.forEach(g => { g.last = Math.max(0, ...g.ns.map(x => x.n.at)); });
+  const counts = groups.filter(many).map(g => g.ns.length).sort((a, b) => b - a);
+  groups.forEach(g => { g.rank = many(g) ? counts.indexOf(g.ns.length) + 1 : 0; });
+  shown.sort((a, b) => mine(b) - mine(a) || b.score - a.score || many(b) - many(a) || (many(a) && b.ns.length - a.ns.length) || b.last - a.last);
   list.innerHTML = '';
   document.getElementById('mineNote').hidden = !D.notes.some(n => n.mine);
-  let rank = 0;
   shown.forEach(g => {
     const my = mine(g), s = el('section', 'spot' + (my ? ' mine' : '')), h = el('h3');
     if(my) s.append(el('p', 'mineTag', '✦ 내가 제보한 쿨스팟이에요'));
-    h.append(el('span', 'rk', my ? '내 쿨스팟' : (++rank) + '위'), el('span', '', g.p.name), el('span', 'cnt', '쪽지 ' + g.ns.length + '장'));
+    const rk = [my ? '내 쿨스팟' : '', g.rank ? g.rank + '위' : ''].filter(Boolean).join(' · ');
+    if(rk) h.append(el('span', 'rk', rk));
+    h.append(el('span', '', g.p.name), el('span', 'cnt', many(g) ? g.ns.length + '명이 제보했어요' : '쪽지 1장'));
     s.append(h, el('p', 'meta', [g.p.type, g.p.dong, g.p.area].filter(Boolean).join(' · ')));
-    g.ns.slice().sort((a, b) => b.h - a.h).forEach(({n, h: hh}) => {
+    g.ns.slice().sort((a, b) => b.h - a.h || b.n.at - a.n.at).forEach(({n, h: hh}) => {   /* 한 장소 안에서도 최신 쪽지가 위 */
       const d = el('div', 'slip' + (hh ? ' hit' : '') + (n.user ? ' user' : '') + (n.mine ? ' mine' : ''));
       d.append(el('span', 'k', n.mine ? '내 제보' : n.kind), document.createTextNode(n.text));
-      if(n.user){ d.append(el('span', 'src', '제보한 사람: ' + n.by + (n.mine ? ' (나)' : '') + (n.tags.length ? ' · #' + n.tags.join(' #') : ''))); }
+      if(n.user){ const day = n.at ? new Date(n.at).toLocaleDateString('ko-KR', {month: 'long', day: 'numeric'}) : ''; d.append(el('span', 'src', '제보한 사람: ' + n.by + (n.mine ? ' (나)' : '') + (day ? ' · ' + day : '') + (n.tags.length ? ' · #' + n.tags.join(' #') : ''))); }
       else { const src = el('span', 'src', '출처: '), a = el('a', '', n.source.title); a.href = n.source.url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); d.append(src); }
       if(n.verify.length){ const dt = el('details', 'chk'), sm = el('summary', '', '⚠ 확인 필요'), ul = el('ul'); n.verify.forEach(v => ul.append(el('li', '', v))); dt.append(sm, ul); d.append(dt); }
       s.append(d);
