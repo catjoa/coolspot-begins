@@ -96,7 +96,6 @@ button:focus-visible,#map:focus-visible{outline:2px solid #1f2a4a;outline-offset
 .ex{display:inline-block;font-size:12px;background:#ffe9f2;color:#b0306a;border-radius:999px;padding:3px 10px;margin-bottom:6px}
 #boxBack{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:14px;color:#26304a;padding:4px 8px 4px 2px;border-radius:8px}
 #boxBack:hover{background:rgba(38,48,74,.07)} #boxBack:focus-visible{outline:2px solid #1f2a4a}
-.qlab{display:none;margin:0 0 6px;font-size:15px;color:#1b2340}
 #q{width:100%;box-sizing:border-box;min-height:46px;border:1px solid #c5d3ea;border-radius:12px;padding:0 14px;font:15px 'Gowun Dodum',sans-serif;background:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 .chips button{all:unset;cursor:pointer;font-size:13px;padding:5px 11px;border-radius:999px;background:#eef4ff;color:#2a4a8a}
@@ -218,7 +217,6 @@ body.stars #modeBack{display:inline-flex}
 @media (hover:none){#field{cursor:pointer}}   /* 아이폰은 '누를 수 있는 곳'으로 표시해야 톡을 전해 준다 */
 @media (pointer:coarse){#q,#rep input,#rep textarea{font-size:16px}}   /* 16px보다 작으면 아이폰이 입력할 때 화면을 확대한다 */
 @media (max-width:480px){
-  .qlab{display:block}   /* 휴대폰: 질문은 검색칸 위에, 칸 안에는 '다른 쿨스팟 위치 검색하기'만 (한 줄에 다 안 들어가서) */
   #ov{padding:10px}
   #card{padding:22px 18px 20px;border-radius:20px}
   #box,#sc{padding:20px 16px 18px;border-radius:20px}
@@ -354,7 +352,6 @@ body.stars #modeBack{display:inline-flex}
       </div>
       <p class="rmsg" id="repMsg" role="status" aria-live="polite"></p>
     </section>
-    <label class="qlab" for="q">잠들기 좋은 스팟은 쿨쿨 스팟?</label>
     <input id="q" type="search" placeholder="잠들기 좋은 스팟은 쿨쿨 스팟? (다른 쿨스팟 위치 검색하기)" aria-label="장소 이름이나 동네로 검색">
     <div class="chips" id="chips"></div>
     <div id="none"></div>
