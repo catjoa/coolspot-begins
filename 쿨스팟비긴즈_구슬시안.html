@@ -977,7 +977,7 @@ const REPORT_TAGS = ['혼자','칵테일','위스키','와인','심야','프라�
   async function loadReports(){
     const {data, error} = await sb.from('reports').select('*').order('created_at', {ascending: false}).limit(500);
     if(error) return;
-    REPORTS = data;
+    REPORTS = data.filter(r => !r.hidden);   /* 관리자가 숨긴 제보는 쪽지함에 넣지 않는다(admin.html) */
     const redraw = () => { if(document.getElementById('ov').classList.contains('box')) drawNotes(); };
     redraw();
     if(!KAKAO_JS_KEY) return;
@@ -1045,7 +1045,7 @@ const REPORT_TAGS = ['혼자','칵테일','위스키','와인','심야','프라�
       return msg('보내지 못했어. 잠시 뒤 다시 해 줘.');
     }
     $('rPlace').value = $('rWhy').value = ''; picked = null; $('rPicked').hidden = true;
-    msg('제보를 보냈어! 아래 쪽지함에 분홍 쪽지로 보여.');
+    msg('제보를 보냈어! 아래 쪽지함에 노란 쪽지로 보여.');
     await refresh(); await loadReports();
   };
   const lib = document.createElement('script');
