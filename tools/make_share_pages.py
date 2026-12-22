@@ -3,6 +3,7 @@
 # 보여 주려면 장소마다 제목이 적힌 작은 페이지가 따로 있어야 한다.
 # Vercel에서는 vercel.json이 https://coolspot-begins.vercel.app/?spot=yongyeon 같은 주소를
 # 이 페이지로 연결하고, 사람이 열면 페이지가 바로 본체의 그 장소 카드로 넘겨 준다.
+# '카드 열기' 글자는 넘어가는 동안 보이지 않게 숨기고, 4초가 지나도 못 넘어갔을 때만 나타난다.
 # 장소 이름·한 줄 글귀·별사탕 가게 정보를 고친 뒤에는 이 파일을 다시 실행한다:
 #   python -X utf8 tools/make_share_pages.py
 import html, json, re, pathlib, urllib.parse
@@ -41,7 +42,7 @@ PAGE = '''<!DOCTYPE html>
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{img}">
-<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#050506;color:#f2ede3;font:16px sans-serif}}a{{color:#ffd23f}}</style>
+<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#050506;color:#f2ede3;font:16px sans-serif}}a{{color:#ffd23f}}p{{opacity:0;animation:late 0s 4s forwards}}@keyframes late{{to{{opacity:1}}}}</style>
 </head>
 <body>
 <p><a id="go" href="{go}">{name} 카드 열기</a></p>
