@@ -224,6 +224,8 @@ body.stars #modeBack{display:inline-flex}
 #rep .rtabs button:focus-visible,#rep .link:focus-visible{outline:2px solid #1f2a4a}
 #rep .link{all:unset;cursor:pointer;color:#2370cd;text-decoration:underline;font-size:13px}
 #rep .chips{margin:6px 0 0}
+#rep .rtip{margin:4px 0 0;font-size:12px}
+#rep #tagAddB{background:#9b2c5e;color:#fff}
 #rep .rfind{display:flex;gap:6px;align-items:stretch}
 #rep .rfind input{flex:1;margin-top:4px}
 #rep .rfind button{flex:none;margin-top:4px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:#fee500;color:#191600;font:14px 'Gowun Dodum',sans-serif;cursor:pointer}
@@ -404,6 +406,8 @@ body.stars #modeBack{display:inline-flex}
           <label>이 장소를 고른 이유 <textarea id="rWhy" maxlength="300" rows="3" placeholder="5자 이상, 300자까지"></textarea></label>
           <span class="rlab" id="tagLab">분위기 태그 (5개까지)</span>
           <div class="chips" id="rTags" role="group" aria-labelledby="tagLab"></div>
+          <div class="rfind"><input id="rTagIn" maxlength="40" placeholder="#노을 #조용한 (보기에 없는 태그 달기)" autocomplete="off" aria-label="보기에 없는 태그를 #으로 달기"><button type="button" id="tagAddB">태그 달기</button></div>
+          <p class="rnote rtip">직접 단 태그는 제보를 보내면 다음 사람의 보기에도 생겨요.</p>
           <button type="submit" id="sendGo">제보 보내기</button>
           <p class="rwarn">보내면 바로 쪽지함에 공개되고, 고치거나 다시 보낼 수 없어.</p>
         </form>
@@ -1064,16 +1068,41 @@ const REPORT_TAGS = ['혼자','칵테일','위스키','와인','심야','프라�
   const show = which => ['repOff','repAuth','repForm','repDone'].forEach(k => { $(k).hidden = k !== which; });
   if(!SB_URL || !SB_KEY) return;
   let sb = null, signUp = false;
-  const tagSet = new Set();
-  REPORT_TAGS.forEach(t => {
-    const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
-    b.onclick = () => {
-      if(tagSet.has(t)) tagSet.delete(t);
-      else { if(tagSet.size >= 5){ msg('태그는 5개까지 고를 수 있어.'); return; } tagSet.add(t); }
-      b.setAttribute('aria-pressed', String(tagSet.has(t))); msg('');
-    };
-    $('rTags').append(b);
-  });
+  const tagSet = new Set(), typed = [];
+  /* 보기 태그 = 기본 태그 + 다른 사람들이 제보에 직접 단 태그(많이 쓴 순) + 지금 직접 단 태그.
+     관리자가 숨긴 제보의 태그는 REPORTS에 없어서 보기에 나오지 않는다. */
+  function drawTags(){
+    const cnt = new Map();
+    REPORTS.forEach(r => (r.tags || []).forEach(t => { if(!REPORT_TAGS.includes(t)) cnt.set(t, (cnt.get(t) || 0) + 1); }));
+    const shared = [...cnt.keys()].sort((a, b) => cnt.get(b) - cnt.get(a) || a.localeCompare(b, 'ko'));
+    const all = [...new Set([...REPORT_TAGS, ...shared, ...typed, ...tagSet])];
+    $('rTags').innerHTML = '';
+    all.forEach(t => {
+      const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(tagSet.has(t)));
+      b.onclick = () => {
+        if(tagSet.has(t)) tagSet.delete(t);
+        else { if(tagSet.size >= 5){ msg('태그는 5개까지 고를 수 있어.'); return; } tagSet.add(t); }
+        b.setAttribute('aria-pressed', String(tagSet.has(t))); msg('');
+      };
+      $('rTags').append(b);
+    });
+  }
+  /* '#노을 #조용한' → ['노을','조용한']. 한글·영어·숫자·_ 로 1~12자 (supabase/setup.sql의 tags_ok와 같은 규칙) */
+  function addTyped(){
+    const raw = $('rTagIn').value.trim();
+    if(!raw) return true;
+    const ws = [...new Set(raw.split(/[\s,#]+/).filter(Boolean))];
+    const bad = ws.find(w => !/^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9_]{1,12}$/.test(w));
+    if(bad){ msg('"' + bad + '"는 태그로 쓸 수 없어. 한글·영어·숫자로 12자까지, 띄어쓰기 없이 적어 줘.'); return false; }
+    const add = ws.filter(w => !tagSet.has(w));
+    if(tagSet.size + add.length > 5){ msg('태그는 5개까지 고를 수 있어. 고른 태그를 눌러 빼고 다시 달아 줘.'); return false; }
+    add.forEach(w => { tagSet.add(w); if(!typed.includes(w)) typed.push(w); });
+    $('rTagIn').value = ''; drawTags(); msg('');
+    return true;
+  }
+  drawTags();
+  $('tagAddB').onclick = addTyped;
+  $('rTagIn').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); addTyped(); } });
   function setTab(up){
     signUp = up;
     $('tabIn').setAttribute('aria-selected', String(!up)); $('tabUp').setAttribute('aria-selected', String(up));
@@ -1106,6 +1135,7 @@ const REPORT_TAGS = ['혼자','칵테일','위스키','와인','심야','프라�
     const {data, error} = await sb.from('reports').select('*').order('created_at', {ascending: false}).limit(500);
     if(error) return;
     REPORTS = data.filter(r => !r.hidden);   /* 관리자가 숨긴 제보는 쪽지함에 넣지 않는다(admin.html) */
+    drawTags();
     const redraw = () => { if(document.getElementById('ov').classList.contains('box')) drawNotes(); };
     redraw();
     if(!KAKAO_JS_KEY) return;
@@ -1149,8 +1179,7 @@ const REPORT_TAGS = ['혼자','칵테일','위스키','와인','심야','프라�
     await refresh();
   };
   async function out(){
-    await sb.auth.signOut(); tagSet.clear();
-    [...$('rTags').children].forEach(b => b.setAttribute('aria-pressed', 'false'));
+    await sb.auth.signOut(); tagSet.clear(); typed.length = 0; $('rTagIn').value = ''; drawTags();
     msg('로그아웃했어.'); await refresh();
   }
   $('outB').onclick = out; $('outB2').onclick = out;
@@ -1160,6 +1189,7 @@ const REPORT_TAGS = ['혼자','칵테일','위스키','와인','심야','프라�
     if(!place) return msg('장소 이름을 적어 줘.');
     if(KAKAO_JS_KEY && !picked) return msg('"카카오맵에서 찾기"를 눌러 장소를 골라 줘. 동네가 함께 붙어.');
     if(reason.length < 5) return msg('고른 이유를 5자 이상 적어 줘.');
+    if(!addTyped()) return;   /* 태그 칸에 적어 두고 '태그 달기'를 안 눌렀어도 함께 보낸다 */
     $('sendGo').disabled = true; msg('보내는 중…');
     const row = {place, reason, tags: [...tagSet]};
     if(picked){ row.place = picked.name.slice(0, 40); row.address = picked.address.slice(0, 120); row.dong = picked.dong || null; if(picked.id) row.kakao_id = String(picked.id); }
@@ -1172,7 +1202,7 @@ const REPORT_TAGS = ['혼자','칵테일','위스키','와인','심야','프라�
       if(error.code === '23505'){ msg('이 계정은 이미 제보했어. 계정 하나에 한 번만 할 수 있어.'); return refresh(); }
       return msg('보내지 못했어. 잠시 뒤 다시 해 줘.');
     }
-    $('rPlace').value = $('rWhy').value = ''; picked = null; $('rPicked').hidden = true;
+    $('rPlace').value = $('rWhy').value = ''; picked = null; $('rPicked').hidden = true; tagSet.clear(); typed.length = 0;
     msg('제보를 보냈어! 아래 쪽지함에 노란 쪽지로 보여.');
     await refresh(); await loadReports();
   };

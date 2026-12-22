@@ -11,10 +11,7 @@ create table if not exists public.reports (
   username   text not null check (username <> ''),
   place      text not null check (char_length(btrim(place)) between 1 and 40),
   reason     text not null check (char_length(btrim(reason)) between 5 and 300),
-  tags       text[] not null default '{}'
-             check (cardinality(tags) <= 5
-                    and tags <@ array['혼자','칵테일','위스키','와인','심야','프라이빗','이자카야',
-                                      '차분','바다','산책','야경','데이트','친구랑','비 오는 날']::text[]),
+  tags       text[] not null default '{}' check (cardinality(tags) <= 5),   -- 태그 규칙은 아래 tags_ok
   created_at timestamptz not null default now()
 );
 
@@ -27,6 +24,20 @@ alter table public.reports add column if not exists kakao_id text check (kakao_i
 alter table public.reports add column if not exists hidden        boolean not null default false;
 alter table public.reports add column if not exists hidden_reason text check (hidden_reason is null or char_length(hidden_reason) <= 100);
 alter table public.reports add column if not exists edited_at     timestamptz;
+
+-- 2026-12-22 바꿈: 분위기 태그를 보기에서만 고르던 것 → '#노을'처럼 직접 단 태그도 받는다.
+-- 직접 단 태그는 한글·영어·숫자·_ 로 1~12자(띄어쓰기 없음). 원래 보기 14개는 그대로 쓸 수 있다('비 오는 날'처럼 띄어쓰기 있는 것 포함).
+-- 이상한 태그가 달린 제보는 admin.html에서 숨기면 보기에서도 사라진다.
+create or replace function public.tags_ok(t text[]) returns boolean
+language sql immutable set search_path = '' as $$
+  select cardinality(t) <= 5 and coalesce(bool_and(
+           x = any (array['혼자','칵테일','위스키','와인','심야','프라이빗','이자카야',
+                          '차분','바다','산책','야경','데이트','친구랑','비 오는 날']::text[])
+           or x ~ '^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9_]{1,12}$'), true)
+  from unnest(t) as x
+$$;
+alter table public.reports drop constraint if exists reports_tags_check;
+alter table public.reports add constraint reports_tags_check check (public.tags_ok(tags));
 
 -- 누가 썼는지는 화면이 아니라 로그인 정보로 채운다(남의 이름으로 못 쓰게).
 create or replace function public.reports_fill() returns trigger
