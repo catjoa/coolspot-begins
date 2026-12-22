@@ -23,6 +23,7 @@ h1{margin:4px 0 6px;font:400 clamp(28px,4.6vw,44px)/1.2 'Jua','Malgun Gothic',sa
 .legend i.s{background:var(--sky)}
 .legend i.t{background:var(--star);}
 .legend i.d{background:#fff;border-style:dashed}
+.legend i.p{background:var(--pink)}
 .why{margin-top:26px;background:#fff;border-radius:18px;padding:20px 26px;box-shadow:0 18px 40px -30px rgba(38,48,74,.5)}
 .why h2{margin:0 0 6px;font:400 20px/1.3 'Jua','Malgun Gothic',sans-serif}
 .why p{margin:8px 0 0}
@@ -33,26 +34,25 @@ text{font-family:'Gowun Dodum','Malgun Gothic',sans-serif;fill:var(--navy)}
 .lane{font-size:13px;fill:#6b7794}
 .edge{fill:none;stroke:var(--navy);stroke-width:2.2}
 .edge.d{stroke-dasharray:7 6}
-.elabel{font-size:12.5px;fill:#4a5578}
 body.embed{background:#fff;min-height:0}
 body.embed main{padding:8px 10px}
 body.embed .eyebrow,body.embed h1,body.embed .sub,body.embed .why{display:none}
 body.embed .board{box-shadow:none;padding:4px 0 0;overflow:hidden}
 body.embed .board svg{max-height:424px;margin:0 auto}
 body.embed{overflow:hidden}
-body.embed .legend{margin-top:6px}
+body.embed .legend{margin-top:6px;font-size:12.5px;gap:6px 16px}
 @media print{body{background:#fff}.board,.why{box-shadow:none}}
 </style>
 </head>
 <body>
 <script>if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');</script>
 <main>
-  <p class="eyebrow">쿨스팟 비긴즈 · 꼭 필요한 기능 4개 + 있으면 좋음 1개</p>
+  <p class="eyebrow">쿨스팟 비긴즈 · 2026-12-22 지금 사이트 모습</p>
   <h1>메뉴 구조도</h1>
-  <p class="sub">핵심 페르소나 하은이 저녁에 숙소에서 스마트폰으로 내일 갈 곳을 고르는 순서를 따라 그렸어요.</p>
+  <p class="sub">핵심 페르소나 하은이 저녁에 숙소에서 스마트폰으로 내일 갈 곳을 고르는 순서를 따라 그렸어요. 지금 사이트에서 실제로 이어지는 화면이에요.</p>
 
   <div class="board">
-    <svg id="flow" viewBox="0 0 1210 640" role="img" aria-label="쿨스팟 비긴즈 메뉴 구조도. 하늘 첫 화면에서 비눗방울 탭과 별사탕 탭으로 갈라진다.">
+    <svg id="flow" viewBox="0 0 1210 640" role="img" aria-label="쿨스팟 비긴즈 메뉴 구조도. 오프닝, 비눗방울 고르기, 첫 카드, 장소 카드로 이어지고, 장소 카드에서 쪽지함과 별사탕으로 갈라진다. 공유 링크로 들어오면 카드가 바로 열린다.">
       <defs>
         <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#26304a"/></marker>
       </defs>
@@ -60,17 +60,18 @@ body.embed .legend{margin-top:6px}
   </div>
 
   <div class="legend">
-    <span><i class="s"></i>실선: 꼭 필요한 기능 (비눗방울 길)</span>
-    <span><i class="t"></i>실선: 꼭 필요한 기능 (별사탕 길)</span>
-    <span><i class="d"></i>점선: 있으면 좋음 (쿨스팟 제보)</span>
+    <span><i class="s"></i>파랑: 비눗방울 길 (쿨스팟 다섯 곳, 쪽지함)</span>
+    <span><i class="t"></i>노랑: 별사탕 길 (술집 다섯 곳)</span>
+    <span><i class="d"></i>점선: 로그인해야 할 수 있는 것 (제보)</span>
+    <span><i class="p"></i>분홍: 공유 링크로 바로 들어오는 길</span>
   </div>
 
   <section class="why">
     <h2>왜 이렇게 구성했나요</h2>
-    <p>하은이 저녁에 숙소에서 한 손으로 쓰는 장면이라, 메뉴를 늘리지 않고 '하늘' 한 화면에서 비눗방울 탭과 별사탕 탭 두 갈래로만 나눴어요. 사용하는 순서가 곧 메뉴 구조라서 가지가 오른쪽으로 뻗는 나무 모양으로 그렸어요.</p>
-    <p>장소 카드 끝에 '다른 쿨스팟 보기'를 붙여서 다섯 곳을 다 본 하은이 다음 장소로 넘어가게 했고, 제보는 그 쪽지함 안의 '쪽지 남기기'로 두어 점선(있으면 좋음)으로 표시했어요.</p>
-    <p>별사탕은 비눗방울과 같은 고르기 방식이라 새로 배울 게 없고, 쉴 곳이 장소와 섞이지 않게 별도 탭으로 나눴어요.</p>
-    <p class="note">'내가 이곳을 고른 이유'는 새 화면이 아니라 장소 카드 안에서 비눗방울 글귀를 이어 보여 줘요. '나중에' 단계인 지도에 핀 꽂기는 이 그림에 넣지 않았어요. 근거와 단계는 docs/기능목록.md에 있어요.</p>
+    <p>하은이 저녁에 숙소에서 한 손으로 쓰는 장면이라, 첫 화면에는 비눗방울만 두고 메뉴를 늘리지 않았어요. 더 볼거리는 장소 카드를 연 다음에 버튼 두 개로 이어져요.</p>
+    <p>장소 카드의 '다른 쿨스팟 쪽지 보기'를 누르면 다른 사람들이 제보한 곳을 볼 수 있어요. 제보하기는 그 쪽지함 맨 위에 있고, 아이디로 로그인해야 해서 점선으로 표시했어요.</p>
+    <p>'✦ 별사탕 보기'를 누르면 같은 풍경이 밤으로 바뀌고 술집 다섯 곳을 고를 수 있어요. 비눗방울과 같은 고르기 방식이라 새로 배울 게 없어요. '비눗방울로 돌아가기'로 언제든 첫 화면에 돌아와요.</p>
+    <p class="note">공유 링크를 받은 사람은 오프닝을 건너뛰고 그 장소의 카드를 바로 봐요. 이용자에게 보이지 않는 관리자 화면과, 만들지 않은 '지도에 핀 꽂기'는 이 그림에 넣지 않았어요. 근거와 단계는 docs/기능목록.md에 있어요.</p>
   </section>
 </main>
 
@@ -84,50 +85,48 @@ body.embed .legend{margin-top:6px}
     parent.appendChild(el);
     return el;
   };
-  const FILL = { sky: '#dff4ff', star: '#fff3bf', home: '#26304a', plain: '#f4f6fb', note: '#ffffff' };
+  const FILL = { sky: '#dff4ff', star: '#fff3bf', home: '#26304a', plain: '#f4f6fb', note: '#ffffff', link: '#ffe3ee' };
 
   // 노드 내용 (위치는 가로/세로 배치마다 따로)
   const T = {
-    open:   { kind: 'plain', title: '오프닝 자막',    lines: ['건너뛰기 버튼', '으로 바로 시작'] },
-    sky:    { kind: 'home',  title: '하늘 (홈)',      lines: ['비눗방울이', '떠다니는 첫 화면'] },
-    tabB:   { kind: 'sky',   title: '비눗방울 탭',    lines: ['장소 다섯 곳 고르기'] },
-    phrase: { kind: 'sky',   title: '글귀 → 터뜨리기', lines: ['요술봉을 대면', '글귀 한 줄이 뜸'] },
-    card:   { kind: 'sky',   title: '장소 카드',      lines: ['여기 어딘지 알아? →', '짜잔! 하고 열림', '· 내가 이곳을 고른 이유', '· 사진 · 짧은 에세이', '· 카카오맵에서 보기'] },
-    box:    { kind: 'sky',   title: '다른 쿨스팟 보기', lines: ['(익명 쪽지함)', '· 제보 많은 순서', '· 장소마다 한 줄 코멘트', '· 제보한 사람 n명', '· 장소 → 카카오맵'] },
-    report: { kind: 'note',  dashed: true, title: '쿨스팟 제보하기', lines: ['익명 쪽지 + 한 줄 코멘트'] },
-    tabS:   { kind: 'star',  title: '별사탕 탭',      lines: ['근처 쉴 곳·카페 고르기'] },
-    star:   { kind: 'star',  title: '별사탕 고르기',  lines: ['비눗방울처럼', '끌리는 별을 고름'] },
-    spot:   { kind: 'star',  title: '쉴 곳·카페 카드', lines: ['내가 가 본 곳', '· 카카오맵에서 보기'] }
+    open:   { kind: 'plain', title: '오프닝',          lines: ['화면을 누르면', '다음 장면으로', "'건너뛰기' 버튼"] },
+    sky:    { kind: 'home',  title: '비눗방울 고르기', lines: ['낮 하늘, 첫 화면', '장소 다섯 곳', '먼저 글귀 한 줄이 뜸'] },
+    tease:  { kind: 'sky',   title: '첫 카드',         lines: ["'내가 이 장소를", "고른 이유'", '흐린 사진과 글귀', "→ '짜잔!' 버튼"] },
+    card:   { kind: 'sky',   title: '장소 카드',       lines: ['사진 · 짧은 에세이', '· 카카오맵에서 보기', '· 공유하기'] },
+    box:    { kind: 'sky',   title: '쿨스팟 쪽지함',   lines: ['다른 사람들의 제보', '· 동네 · 장소로 찾기', '· 2명 이상이면 순위', '· 카카오맵에서 보기'] },
+    report: { kind: 'note',  dashed: true, title: '내 쿨스팟 제보하기', lines: ['아이디로 로그인', '· 카카오맵에서 찾기', '· 고른 이유 · 태그', '· 한 번만, 바로 공개'] },
+    star:   { kind: 'star',  title: '별사탕 고르기',   lines: ['같은 풍경의 밤', '술집 다섯 곳'] },
+    spot:   { kind: 'star',  title: '별사탕 카드',     lines: ['가게 사진 · 동네', '· 카카오맵에서 보기', '· 공유하기'] },
+    link:   { kind: 'link',  title: '공유 링크',       lines: ['받은 사람이 누르면', '그 카드가 바로 열림'] }
   };
 
   // 가로 배치 (넓은 화면): 사용 순서가 왼쪽 → 오른쪽
-  const C = [16, 186, 366, 571, 766, 991], W = [140, 150, 175, 165, 195, 205];
+  const C = [16, 189, 387, 577, 783, 999], W = [138, 164, 156, 172, 182, 195];
   const WIDE = {
     vb: [1210, 640], dir: 'h',
     pos: {
-      open: [C[0], 285, W[0], 80], sky: [C[1], 275, W[1], 100],
-      tabB: [C[2], 80, W[2], 90], phrase: [C[3], 80, W[3], 90], card: [C[4], 32, W[4], 190], box: [C[5], 32, W[5], 190],
-      report: [C[5], 290, W[5], 90],
-      tabS: [C[2], 470, W[2], 90], star: [C[3], 470, W[3], 90], spot: [C[4], 455, W[4], 120]
+      open: [C[0], 227, W[0], 116], sky: [C[1], 227, W[1], 116], tease: [C[2], 216, W[2], 138], card: [C[3], 227, W[3], 116],
+      box: [C[4], 56, W[4], 138], report: [C[5], 56, W[5], 138],
+      star: [C[4], 393, W[4], 94], spot: [C[5], 382, W[5], 116],
+      link: [C[3], 520, W[3], 94]
     },
-    lanes: [['비눗방울 길 · 장소 다섯 곳', 386, 52], ['별사탕 길 · 근처 쉴 곳·카페', 386, 612]]
+    lanes: [['쪽지함 길 · 함께 채우는 곳', C[4] + 2, 44], ['별사탕 길 · 술집 다섯 곳', C[4] + 2, 372]]
   };
-  // 세로 배치 (좁은 화면): 위 → 아래, 왼쪽이 비눗방울 길, 오른쪽이 별사탕 길
+  // 세로 배치 (좁은 화면): 위 → 아래, 장소 카드 다음에 왼쪽이 쪽지함 길, 오른쪽이 별사탕 길
   const TALL = {
-    vb: [420, 1110], dir: 'v',
+    vb: [420, 1010], dir: 'v',
     pos: {
-      open: [110, 8, 200, 84], sky: [110, 128, 200, 92],
-      tabB: [8, 280, 192, 84], tabS: [220, 280, 192, 84],
-      phrase: [8, 410, 192, 90], star: [220, 410, 192, 90],
-      card: [8, 546, 192, 190], spot: [220, 546, 192, 120],
-      box: [8, 790, 192, 190], report: [8, 1030, 192, 72]
+      open: [110, 8, 200, 116], sky: [110, 160, 200, 116], tease: [110, 312, 200, 138],
+      card: [8, 494, 186, 116], link: [214, 505, 180, 94],
+      box: [8, 670, 186, 138], star: [214, 670, 180, 94],
+      report: [8, 858, 186, 138], spot: [214, 858, 180, 116]
     },
     lanes: []
   };
 
   const E = [
-    ['open', 'sky'], ['sky', 'tabB'], ['sky', 'tabS'], ['tabB', 'phrase'], ['phrase', 'card'],
-    ['card', 'box', null], ['box', 'report', '쪽지 남기기', true], ['tabS', 'star'], ['star', 'spot']
+    ['open', 'sky'], ['sky', 'tease'], ['tease', 'card'], ['card', 'box'], ['card', 'star'],
+    ['box', 'report', true], ['star', 'spot'], ['link', 'card'], ['link', 'spot']
   ];
 
   function draw(L) {
@@ -141,17 +140,23 @@ body.embed .legend{margin-top:6px}
 
     L.lanes.forEach(([txt, x, y]) => { const t = mk('text', { x, y, class: 'lane' }); t.textContent = txt; });
 
-    E.forEach(([a, b, label, dashed]) => {
-      let d, lx, ly;
-      const vertical = L.dir === 'v' || (a === 'box');
-      if (!vertical) {
+    E.forEach(([a, b, dashed]) => {
+      let d;
+      const wide = L.dir === 'h';
+      if (a === 'link' && b === 'spot') {          // 별사탕 고르기를 비켜서 돌아가는 길
+        const [x1, y1] = side(a, 'r');
+        if (wide) { const [x2, y2] = side(b, 'b'); d = `M${x1 + 2} ${y1} H${x2 - 20} Q${x2} ${y1} ${x2} ${y1 - 20} V${y2 + 4}`; }
+        else { const [x2, y2] = side(b, 'r'), gx = 412; d = `M${x1 + 2} ${y1} Q${gx} ${y1} ${gx} ${y1 + 18} V${y2 - 18} Q${gx} ${y2} ${x2 + 4} ${y2}`; }
+      } else if (a === 'link') {                   // 공유 링크 → 장소 카드
+        if (wide) { const [x1, y1] = side(a, 't'), [x2, y2] = side(b, 'b'); d = `M${x1} ${y1 - 2} L${x2} ${y2 + 4}`; }
+        else { const [x1, y1] = side(a, 'l'), [x2, y2] = side(b, 'r'); d = `M${x1 - 2} ${y1} L${x2 + 4} ${y2}`; }
+      } else if (wide) {
         const [x1, y1] = side(a, 'r'), [x2, y2] = side(b, 'l'), mx = (x1 + x2) / 2;
-        d = `M${x1 + 2} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2 - 4} ${y2}`; lx = mx - 22; ly = y1 - 8;
+        d = `M${x1 + 2} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2 - 4} ${y2}`;
       } else {
         const [x1, y1] = side(a, 'b'), [x2, y2] = side(b, 't'), my = (y1 + y2) / 2;
-        d = `M${x1} ${y1 + 2} C${x1} ${my} ${x2} ${my} ${x2} ${y2 - 4}`; lx = x1 + 10; ly = my + 4;
+        d = `M${x1} ${y1 + 2} C${x1} ${my} ${x2} ${my} ${x2} ${y2 - 4}`;
       }
-      if (label) { const t = mk('text', { x: lx, y: ly, class: 'elabel' }); t.textContent = label; }
       mk('path', { d, class: 'edge' + (dashed ? ' d' : ''), 'marker-end': 'url(#arr)' });
     });
 
